@@ -4,12 +4,14 @@
 [![CSS](https://img.shields.io/badge/CSS-23.2%25-563d7c)]()
 [![JavaScript](https://img.shields.io/badge/JavaScript-16.8%25-f7df1e)]()
 [![Less](https://img.shields.io/badge/Less-14.5%25-1d365d)]()
-[![Version](https://img.shields.io/badge/Version-1.7.3-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.7.3)
+[![Version](https://img.shields.io/badge/Version-1.8.0-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.8.0)
 [![License](https://img.shields.io/badge/License-MIT-green)]()
 
 **Personal Website Navigation Landing Page**
 
 A quiet personal navigation page with paper tones, a full-height brush-edged landscape, and daily poetry. The current design uses compact four-column cards on desktop and thumbnail rows on phones, preserving all original images and destinations.
+
+The [Project Gallery](https://projects.lcean.com/?lang=en) runs separately on Cloudflare Pages. Its static source lives in `projects/`.
 
 [中文](./README.md)
 
@@ -211,7 +213,7 @@ Issues and Pull Requests are welcome!
 ---
 
 **Last Updated:** 2026-04-04
-**Version:** 1.7.3
+**Version:** 1.8.0
 
 ---
 

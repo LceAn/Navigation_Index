@@ -31,6 +31,8 @@ const english = {
     "脚本云托管平台": "Script hosting platform",
     "默默看书": "Quiet reading",
     "我的新导航": "My new navigation",
+    "项目展厅": "Project Gallery",
+    "五个为日常而做的 GitHub 项目": "Five GitHub projects for everyday workflows",
     "Let's go it!": "Let's go!",
     "生活": "Life",
     "开发": "Dev",

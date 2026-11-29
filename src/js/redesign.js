@@ -1,5 +1,5 @@
-import configData from "../cfg/config.js?20261126v2";
-import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261126v1";
+import configData from "../cfg/config.js?20261129v1";
+import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261129v1";
 
 const state = {
     currentView: "directory",
@@ -29,7 +29,7 @@ const pageMap = {
         eyebrow: "About LceAn"
     },
     timeline: {
-        path: "./src/b_html/timeline.html?20261126v1",
+        path: "./src/b_html/timeline.html?20261129v1",
         title: "时间线",
         eyebrow: "Timeline"
     },
@@ -78,6 +78,11 @@ function updateCardLabels() {
         const item = configData.weblists[Number(card.dataset.index)];
         const title = t(item.title);
         const description = t(item.description);
+        if (item.passLanguage) {
+            const url = new URL(item.url);
+            url.searchParams.set("lang", language);
+            card.href = url.href;
+        }
         card.setAttribute("aria-label", language === "en"
             ? `${title}: ${description} (opens in a new tab)`
             : `${title}：${description}（新窗口打开）`);

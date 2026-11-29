@@ -15,7 +15,7 @@ const configData = {
         beian: '皖ICP2020017839号-1',
         copyright: '© 2020 by LceAn',
         githubRepo: 'https://github.com/LceAn/Navigation_Index',
-        version: '1.7.3',
+        version: '1.8.0',
     },
 
     // ==================== 功能开关 ====================
@@ -175,6 +175,16 @@ const configData = {
             title: '导航',
             category: 'tools',
             description: '我的新导航'
+        },
+        {
+            url: 'https://projects.lcean.com/',
+            alt: '项目展厅',
+            img_url: 'src/img/cards/projects.svg',
+            span: 'Projects',
+            title: '项目展厅',
+            category: 'dev',
+            passLanguage: true,
+            description: '五个为日常而做的 GitHub 项目'
         },
     ],
 

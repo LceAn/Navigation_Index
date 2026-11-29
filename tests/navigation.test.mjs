@@ -8,9 +8,9 @@ import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
 const root = new URL("../", import.meta.url);
 const read = (file) => readFile(new URL(file, root), "utf8");
 
-test("all 15 existing destinations remain unique and use HTTPS", () => {
-    assert.equal(config.weblists.length, 15);
-    assert.equal(new Set(config.weblists.map((item) => item.url)).size, 15);
+test("all 16 destinations remain unique and use HTTPS", () => {
+    assert.equal(config.weblists.length, 16);
+    assert.equal(new Set(config.weblists.map((item) => item.url)).size, 16);
     for (const item of config.weblists) {
         assert.equal(new URL(item.url).protocol, "https:");
         assert.ok(item.title && item.description);
@@ -25,7 +25,7 @@ test("every card has a valid filter category", () => {
         assert.ok(Object.hasOwn(counts, item.category));
         counts[item.category]++;
     }
-    assert.deepEqual(counts, { life: 4, dev: 7, tools: 4 });
+    assert.deepEqual(counts, { life: 4, dev: 8, tools: 4 });
 });
 
 test("every R2 card image has an identical local fallback filename", async () => {
@@ -41,6 +41,10 @@ test("every R2 card image has an identical local fallback filename", async () =>
         const file = new URL(`src/img/cards/${filename}`, root);
         await access(file);
         const data = await readFile(file);
+        if (filename === "projects.svg") {
+            assert.match(data.toString(), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+            continue;
+        }
         assert.equal(data.subarray(0, 4).toString(), "RIFF");
         assert.equal(data.subarray(8, 12).toString(), "WEBP");
     }
@@ -55,11 +59,11 @@ test("all local homepage source references resolve", async () => {
     assert.match(html, /redesign\.js\?\d{8}v\d+"/);
 });
 
-test("timeline records the journal revision and keeps previous milestones", async () => {
+test("timeline records the project gallery and keeps previous milestones", async () => {
     const timeline = await read("src/b_html/timeline.html");
     const dates = [...timeline.matchAll(/datetime="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(dates.slice(0, 7), ["2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
-    assert.equal(dates.length, 33);
+    assert.deepEqual(dates.slice(0, 8), ["2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
+    assert.equal(dates.length, 34);
 });
 
 test("homepage IDs are unique and required controls exist", async () => {
@@ -80,7 +84,7 @@ test("theme icons are inline SVG and never require an external icon font", async
 });
 
 test("displayed version and documentation agree with the current release", async () => {
-    assert.equal(config.site.version, "1.7.3");
+    assert.equal(config.site.version, "1.8.0");
     for (const file of ["README.md", "README.en.md"]) {
         assert.ok((await read(file)).includes(`releases/tag/v${config.site.version}`));
     }
@@ -113,6 +117,21 @@ test("both header surfaces expose the same native language buttons", async () =>
         assert.equal([...html.matchAll(new RegExp(`<button type="button" data-language="${language}"`, "g"))].length, 2);
     }
     assert.doesNotMatch(html, /createNavLangBtn|nav-lang-toggle|setTimeout\(retry/);
+});
+
+test("the standalone gallery ships local assets and only links to public repositories", async () => {
+    const html = await read("projects/index.html");
+    const entries = [...html.matchAll(/<article class="project [^"]+" id="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens"]);
+    assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
+    for (const match of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {
+        await access(new URL(`projects/${match[1].split("?")[0]}`, root));
+    }
+    const repos = [...html.matchAll(/href="https:\/\/github\.com\/LceAn\/([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(repos, ["LocalNavigationPage", "RSS-Reader", "TokenTracker"]);
+    const card = config.weblists.find(item => item.url === "https://projects.lcean.com/");
+    assert.equal(card.passLanguage, true);
+    assert.equal(translate(card.title, "en"), "Project Gallery");
 });
 
 test("the secondary navigation retains its original Sakura stylesheet and layout", async () => {

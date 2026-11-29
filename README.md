@@ -1,12 +1,14 @@
 # Navigation Index
 
-[![Version](https://img.shields.io/badge/Version-1.7.3-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.7.3)
+[![Version](https://img.shields.io/badge/Version-1.8.0-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.8.0)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/预览-lcean.com-5e6ad2)](https://www.lcean.com)
 
 > 🌐 在线预览：**[https://www.lcean.com](https://www.lcean.com)**
 
 **个人网站导航入口页** — 以暖纸白、灰绿与山水笔触呈现个人数字花园。当前版本采用轻量四列导航和手机图文列表，保留原始图片、全高山水与每日诗句。
+
+[项目展厅](https://projects.lcean.com/)独立部署在 Cloudflare Pages，源码位于 `projects/`，可直接作为静态站点发布。
 
 [English](./README.en.md)
 

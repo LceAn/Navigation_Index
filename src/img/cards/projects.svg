@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="background" x2="960" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#294745"/><stop offset="1" stop-color="#28283d"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#518d83" stop-opacity=".65"/><stop offset="1" stop-color="#518d83" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="260" y1="143" x2="676" y2="426" gradientUnits="userSpaceOnUse"><stop stop-color="#c7eddb" stop-opacity=".77"/><stop offset=".4" stop-color="#85c2b8" stop-opacity=".22"/><stop offset=".7" stop-color="#8e99c0" stop-opacity=".39"/><stop offset="1" stop-color="#d0d1ee" stop-opacity=".85"/></linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h960v540H0z"/>
+  <ellipse cx="396" cy="237" rx="430" ry="280" fill="url(#light)"/>
+  <g stroke="#c6e5de" stroke-opacity=".2"><path d="M93 270h774M480 44v452"/><ellipse cx="473" cy="266" rx="329" ry="177" transform="rotate(-9 473 266)"/></g>
+  <g transform="rotate(-18 480 270)" stroke="url(#glass)" stroke-width="3">
+    <rect x="273" y="167" width="446" height="259" rx="111" fill="url(#glass)" fill-opacity=".27"/>
+    <rect x="256" y="150" width="446" height="259" rx="111" fill="url(#glass)" fill-opacity=".42"/>
+    <rect x="238" y="133" width="446" height="259" rx="111" fill="url(#glass)" fill-opacity=".72"/>
+    <rect x="249" y="144" width="424" height="237" rx="100" stroke-opacity=".75"/>
+    <path d="M274 282c99-164 200-80 385-69M274 295c99-164 200-80 385-69M274 308c99-164 200-80 385-69M274 321c99-164 200-80 385-69" stroke-opacity=".8"/>
+  </g>
+  <path d="M738 124v27m-13-14h26M220 373v22m-11-11h22" stroke="#d1f1e1" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>

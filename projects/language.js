@@ -1,0 +1,32 @@
+(() => {
+    const url = new URL(location.href);
+    const valid = value => value === "zh" || value === "en";
+    const controls = document.querySelector(".language");
+    const buttons = [...controls.querySelectorAll("[data-lang]")];
+    const texts = [...document.querySelectorAll("[data-en]")].map(node => [node, node.textContent]);
+    const homeLinks = document.querySelectorAll("[data-home]");
+    let stored;
+    try { stored = localStorage.getItem("projectLang"); } catch { /* Storage is optional. */ }
+
+    function setLanguage(language) {
+        document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+        document.title = language === "en" ? "Project Gallery · LceAn" : "项目展厅 · LceAn";
+        for (const [node, zh] of texts) node.textContent = language === "en" ? node.dataset.en : zh;
+        for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+        for (const link of homeLinks) link.href = "https://www.lcean.com/?lang=" + language;
+    }
+
+    const query = url.searchParams.get("lang");
+    setLanguage(valid(query) ? query : valid(stored) ? stored : /^zh(?:-|$)/i.test(navigator.language) ? "zh" : "en");
+    controls.hidden = false;
+    for (const button of buttons) {
+        button.addEventListener("click", () => {
+            const language = button.dataset.lang;
+            setLanguage(language);
+            try { localStorage.setItem("projectLang", language); } catch { /* Storage is optional. */ }
+            url.searchParams.set("lang", language);
+            url.hash = location.hash;
+            history.replaceState(null, "", url);
+        });
+    }
+})();

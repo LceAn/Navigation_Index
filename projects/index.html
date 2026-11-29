@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>项目展厅 · LceAn</title>
+    <meta name="description" content="LceAn 的项目展厅：个人资产管理、本地导航、电子器件看板、RSS 监控订阅与 AI 用量统计。">
+    <meta name="theme-color" content="#11181e">
+    <meta property="og:title" content="项目展厅 · LceAn">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://projects.lcean.com/">
+    <link rel="canonical" href="https://projects.lcean.com/">
+    <link rel="icon" type="image/svg+xml" href="./mark.svg">
+    <link rel="stylesheet" href="./glass.css?v=20261129">
+    <script defer src="./language.js?v=20261129"></script>
+</head>
+<body>
+    <a class="skip" href="#work" data-en="Skip to projects">跳到项目列表</a>
+    <header class="shell masthead">
+        <a class="brand" href="./">
+            <img src="./mark.svg" width="34" height="34" alt="">
+            <span>LceAn<span class="brand-dot">.</span></span>
+            <span class="brand-label" data-en="Projects">项目展厅</span>
+        </a>
+        <div class="masthead-actions">
+            <a class="home" data-home href="https://www.lcean.com/" data-en="Home">主站</a>
+            <div class="language" hidden>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="true">中</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+            </div>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero" aria-labelledby="intro">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span><span data-en="THE PROJECT GALLERY">THE PROJECT GALLERY</span></p>
+                <h1 id="intro"><span data-en="Small tools for">把复杂的事，</span><span data-en="complex things.">做成顺手的工具。</span></h1>
+                <p class="intro" data-en="From keeping track of what I own to making sense of what I read and build, these are the tools I keep coming back to.">从盘点手头的东西，到整理每天读到的内容、看清开发时的 AI 开销。这里是我为日常做的几件工具。</p>
+                <div class="hero-links">
+                    <a class="button" href="#work" data-en="Explore projects">浏览项目</a>
+                    <a class="profile" href="https://github.com/LceAn">GitHub <span aria-hidden="true">/</span> LceAn</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 560 410" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="rim" x1="82" y1="52" x2="420" y2="373" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#daf3e7" stop-opacity=".84"/><stop offset=".36" stop-color="#a2d9ca" stop-opacity=".18"/><stop offset=".67" stop-color="#b7b5eb" stop-opacity=".48"/><stop offset="1" stop-color="#e8ecff" stop-opacity=".88"/>
+                        </linearGradient>
+                        <linearGradient id="pane" x1="85" y1="54" x2="426" y2="347" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#d0f5df" stop-opacity=".37"/><stop offset=".33" stop-color="#3f887e" stop-opacity=".16"/><stop offset=".61" stop-color="#314957" stop-opacity=".42"/><stop offset="1" stop-color="#8793ba" stop-opacity=".55"/>
+                        </linearGradient>
+                        <linearGradient id="edge" x1="56" y1="103" x2="466" y2="329" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#c5feed" stop-opacity=".7"/><stop offset=".4" stop-color="#7bcdc1" stop-opacity=".16"/><stop offset=".73" stop-color="#6972ad" stop-opacity=".13"/><stop offset="1" stop-color="#c8d1fd" stop-opacity=".72"/>
+                        </linearGradient>
+                        <radialGradient id="halo">
+                            <stop stop-color="#69cbb1" stop-opacity=".42"/><stop offset="1" stop-color="#69cbb1" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="halo2">
+                            <stop stop-color="#9791de" stop-opacity=".33"/><stop offset="1" stop-color="#9791de" stop-opacity="0"/>
+                        </radialGradient>
+                        <clipPath id="lens"><rect x="80" y="78" width="377" height="254" rx="105"/></clipPath>
+                    </defs>
+                    <ellipse cx="207" cy="168" rx="202" ry="160" fill="url(#halo)"/>
+                    <ellipse cx="389" cy="252" rx="159" ry="137" fill="url(#halo2)"/>
+                    <g stroke="#bfd8d3" stroke-opacity=".15">
+                        <path d="M10 205h540M282 12v386M62 73h436M62 337h436"/>
+                        <ellipse cx="280" cy="205" rx="251" ry="147" transform="rotate(-12 280 205)"/>
+                        <circle cx="480" cy="73" r="3" fill="#b5e5d2"/>
+                        <circle cx="104" cy="337" r="3" fill="#c0c6ed"/>
+                    </g>
+                    <g transform="rotate(-18 280 205)">
+                        <rect x="99" y="104" width="376" height="254" rx="105" fill="url(#pane)" stroke="url(#rim)" stroke-opacity=".56"/>
+                        <rect x="89" y="91" width="377" height="254" rx="105" fill="url(#edge)" fill-opacity=".27" stroke="url(#edge)"/>
+                        <rect x="80" y="78" width="377" height="254" rx="105" fill="url(#pane)" stroke="url(#rim)" stroke-width="1.5"/>
+                        <g clip-path="url(#lens)" stroke="url(#edge)">
+                            <path d="M34 258C135 40 301 133 489 142M33 266C135 51 304 141 491 152M36 278C155 59 300 151 493 161M39 290C167 68 304 162 494 171M43 302C173 79 310 172 496 181M51 311C182 92 315 180 499 191M54 323C188 104 321 189 503 202M59 333C196 117 324 200 506 211"/>
+                            <path d="M71 344C200 132 327 208 506 223M74 354C207 146 331 219 509 235M79 365C214 157 335 229 513 247"/>
+                        </g>
+                        <rect x="90" y="88" width="357" height="234" rx="97" stroke="url(#rim)" stroke-opacity=".6"/>
+                        <path d="M133 106c15-8 34-13 56-13h161M407 304c-13 10-29 16-46 19" stroke="#e6fff4" stroke-opacity=".65" stroke-linecap="round"/>
+                    </g>
+                    <path d="M475 98v18m-9-9h18M97 306v12m-6-6h12" stroke="#d8f8e7" stroke-opacity=".7" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="collection" id="work" aria-labelledby="work-title" tabindex="-1">
+            <div class="collection-head">
+                <div>
+                    <h2 id="work-title" data-en="Selected projects">精选项目</h2>
+                    <p data-en="What each tool is for, and where you can try it.">每个工具用来做什么，又能在哪里体验。</p>
+                </div>
+                <span class="diagram-note" data-en="Illustrative previews">配图为界面示意</span>
+            </div>
+            <div class="project-grid">
+                <article class="project wide assets" id="assets">
+                    <div class="diagram asset-diagram" aria-hidden="true">
+                        <div class="asset-card asset-shadow"></div>
+                        <div class="asset-card asset-face">
+                            <i></i><span></span><span></span>
+                            <svg viewBox="0 0 190 42" fill="none"><path d="M0 37c29 0 27-13 52-13s22 4 36 0S108 8 125 8s21 9 33 9 20-11 32-14"/></svg>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="category" data-en="PERSONAL INVENTORY">个人管理</p>
+                        <h3 data-en="Personal Asset Manager">个人资产管理</h3>
+                        <p data-en="Keep an inventory of the things you own, so you can find and review them without digging through scattered notes.">给手头的东西建一份清单。需要查找或盘点时，不用再翻散落的笔记。</p>
+                        <span class="availability" data-en="Source not public">源码暂未公开</span>
+                    </div>
+                </article>
+                <article class="project wide local" id="local">
+                    <div class="diagram local-diagram" aria-hidden="true">
+                        <div class="nav-board">
+                            <div class="board-top"><span></span><span></span><span></span><i></i></div>
+                            <div class="board-tiles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="category" data-en="LOCAL WORKSPACE">本地工作台</p>
+                        <h3 data-en="Local Navigation Page">本地导航页</h3>
+                        <p data-en="A no-build start page for LAN services, local AI models, MCP servers and skills.">不用构建，把局域网服务、本地 AI 模型、MCP 和 Skills 放在同一个入口。</p>
+                        <a class="project-link" href="https://github.com/LceAn/LocalNavigationPage" data-en="View repository">查看仓库</a>
+                    </div>
+                </article>
+                <article class="project components" id="components">
+                    <div class="diagram component-diagram" aria-hidden="true">
+                        <div class="component-board">
+                            <span><i></i><b></b><em></em></span><span><i></i><b></b><em></em></span><span><i></i><b></b><em></em></span>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="category" data-en="COMPONENT INVENTORY">器件库存</p>
+                        <h3 data-en="Electronics Dashboard">电子器件看板</h3>
+                        <p data-en="Look up parts by model and keep track of available stock in one place.">按型号查找器件，把有哪些零件、还剩多少集中在一处看。</p>
+                        <span class="availability" data-en="Source not public">源码暂未公开</span>
+                    </div>
+                </article>
+                <article class="project rss" id="rss">
+                    <div class="diagram rss-diagram" aria-hidden="true">
+                        <div class="mail-stack">
+                            <span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="category" data-en="SUBSCRIPTIONS">信息订阅</p>
+                        <h3 data-en="RSS Monitor">RSS 监控订阅</h3>
+                        <p data-en="Follow RSS, Atom and JSON feeds. Set title keywords to get notified about updates that matter.">集中订阅 RSS、Atom 和 JSON Feed，用标题关键词筛出值得推送的更新。</p>
+                        <a class="project-link" href="https://github.com/LceAn/RSS-Reader" data-en="View repository">查看仓库</a>
+                    </div>
+                </article>
+                <article class="project tokens" id="tokens">
+                    <div class="diagram token-diagram" aria-hidden="true">
+                        <div class="token-board"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="category" data-en="AI USAGE · COMMUNITY FORK">AI 用量 · 社区衍生</p>
+                        <h3>TokenTracker</h3>
+                        <p data-en="Track token usage and see where your AI coding budget goes over time.">统计 AI 编码用掉的 Token，看看花费主要去了哪里、随时间怎么变化。</p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://github.com/LceAn/TokenTracker" data-en="View repository">查看仓库</a>
+                            <a class="project-link" href="https://token.lcean.com/" data-en="Visit instance">访问站点</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="shell footer">
+        <span>LceAn<span class="brand-dot">.</span> <span data-en="Project Gallery">项目展厅</span></span>
+        <a href="https://www.lcean.com/" data-home data-en="Back to LceAn.com">返回 LceAn.com</a>
+    </footer>
+</body>
+</html>
