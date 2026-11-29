@@ -1,5 +1,6 @@
-import configData from "../cfg/config.js?20261129v1";
+import configData from "../cfg/config.js?20261129v2";
 import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261129v1";
+import { startHeroIntro } from "./hero-intro.js?20261129v1";
 
 const state = {
     currentView: "directory",
@@ -29,7 +30,7 @@ const pageMap = {
         eyebrow: "About LceAn"
     },
     timeline: {
-        path: "./src/b_html/timeline.html?20261129v1",
+        path: "./src/b_html/timeline.html?20261129v2",
         title: "时间线",
         eyebrow: "Timeline"
     },
@@ -535,6 +536,7 @@ function init() {
     bindNavigation();
     renderDirectory();
     applyLanguage();
+    startHeroIntro();
     const deferNonCritical = window.requestIdleCallback
         ? (callback) => window.requestIdleCallback(callback, { timeout: 1500 })
         : (callback) => window.setTimeout(callback, 0);

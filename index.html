@@ -23,6 +23,18 @@
             document.documentElement.classList.toggle("theme-dark", useDarkTheme);
             document.querySelector('meta[name="theme-color"]').content = useDarkTheme ? "#111d1b" : "#f6f4ed";
         } catch {}
+        // Prepare the decorative reveal before first paint; always fail open.
+        try {
+            if ((!location.hash || location.hash === "#home")
+                && performance.getEntriesByType("navigation")[0]?.type !== "back_forward"
+                && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+                const root = document.documentElement;
+                root.dataset.heroIntro = "armed";
+                setTimeout(() => {
+                    if (root.dataset.heroIntro === "armed") delete root.dataset.heroIntro;
+                }, 1100);
+            }
+        } catch {}
     </script>
     <link rel="canonical" href="https://www.lcean.com/">
     <link rel="icon" type="image/webp" href="src/img/logoTM.webp?v=20260731v1">
@@ -32,7 +44,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/css/iconfont.css">
     <link rel="stylesheet" href="src/css/redesign.css?20260731v2">
-    <link rel="stylesheet" href="src/css/garden.css?20261126v2">
+    <link rel="stylesheet" href="src/css/garden.css?20261129v2">
 </head>
 
 <body>
@@ -172,6 +184,6 @@
         </div>
     </footer>
 
-    <script type="module" src="src/js/redesign.js?20261129v1"></script>
+    <script type="module" src="src/js/redesign.js?20261129v2"></script>
 </body>
 </html>

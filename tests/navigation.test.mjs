@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 import { parseContributions, serveContributions } from "../projects/_worker.js";
 import config from "../src/cfg/config.js";
 import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
+import { startHeroIntro } from "../src/js/hero-intro.js";
 
 const root = new URL("../", import.meta.url);
 const read = (file) => readFile(new URL(file, root), "utf8");
@@ -61,11 +62,11 @@ test("all local homepage source references resolve", async () => {
     assert.match(html, /redesign\.js\?\d{8}v\d+"/);
 });
 
-test("timeline records the project gallery and keeps previous milestones", async () => {
+test("timeline records the landscape reveal and keeps previous milestones", async () => {
     const timeline = await read("src/b_html/timeline.html");
     const dates = [...timeline.matchAll(/datetime="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(dates.slice(0, 8), ["2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
-    assert.equal(dates.length, 34);
+    assert.deepEqual(dates.slice(0, 9), ["2026-11-29", "2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
+    assert.equal(dates.length, 35);
 });
 
 test("homepage IDs are unique and required controls exist", async () => {
@@ -86,11 +87,80 @@ test("theme icons are inline SVG and never require an external icon font", async
 });
 
 test("displayed version and documentation agree with the current release", async () => {
-    assert.equal(config.site.version, "1.8.0");
+    assert.equal(config.site.version, "1.8.1");
     for (const file of ["README.md", "README.en.md"]) {
         assert.ok((await read(file)).includes(`releases/tag/v${config.site.version}`));
     }
     assert.ok((await read("CHANGELOG.md")).includes(`(v${config.site.version})`));
+});
+
+test("homepage only arms the unroll for top-of-page visits with motion enabled", async () => {
+    const html = await read("index.html");
+    const css = await read("src/css/garden.css");
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    function visit({ hash = "", type = "navigate", motion = true } = {}) {
+        let reset;
+        const root = { dataset: {} };
+        runInNewContext(script, {
+            document: { documentElement: root },
+            location: { hash },
+            performance: { getEntriesByType: () => [{ type }] },
+            matchMedia: () => ({ matches: motion }),
+            setTimeout: fn => { reset = fn; }
+        });
+        return { root, reset };
+    }
+    const normal = visit();
+    assert.equal(normal.root.dataset.heroIntro, "armed");
+    normal.reset();
+    assert.equal(normal.root.dataset.heroIntro, undefined);
+    assert.equal(visit({ hash: "#directory" }).root.dataset.heroIntro, undefined);
+    assert.equal(visit({ motion: false }).root.dataset.heroIntro, undefined);
+    assert.equal(visit({ type: "back_forward" }).root.dataset.heroIntro, undefined);
+    assert.match(css, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*garden-unroll-wide/);
+    assert.doesNotMatch(css, /garden-art-reveal/);
+});
+
+test("landscape unroll waits for the active image and does not replay after input", async () => {
+    function setup({ dark = false, reduced = false } = {}) {
+        const root = { dataset: { heroIntro: "armed" }, classList: { contains: () => dark } };
+        const view = new EventTarget();
+        const doc = new EventTarget();
+        const art = new EventTarget();
+        let decode;
+        let selected;
+        const image = Object.assign(new EventTarget(), { naturalWidth: 1536, decode: () => new Promise(resolve => { decode = resolve; }) });
+        const motion = Object.assign(new EventTarget(), { matches: reduced });
+        const callbacks = new Set();
+        art.querySelector = selector => { selected = selector; return image; };
+        doc.querySelector = () => art;
+        Object.assign(view, {
+            document: doc, location: { hash: "" }, scrollY: 0, matchMedia: () => motion,
+            setTimeout(fn) { callbacks.add(fn); return fn; }, clearTimeout(fn) { callbacks.delete(fn); }
+        });
+        startHeroIntro(root, view);
+        return { root, view, art, callbacks, decode: () => decode(), selected };
+    }
+
+    const ready = setup({ dark: true });
+    assert.equal(ready.selected, ".hero-image-night");
+    assert.equal(ready.root.dataset.heroIntro, "armed");
+    ready.decode();
+    await Promise.resolve();
+    assert.equal(ready.root.dataset.heroIntro, "playing");
+    ready.art.dispatchEvent(Object.assign(new Event("animationend"), { animationName: "garden-unroll-wide" }));
+    assert.equal(ready.root.dataset.heroIntro, undefined);
+    assert.equal(ready.callbacks.size, 0);
+
+    const interrupted = setup();
+    interrupted.view.dispatchEvent(new Event("pointerdown"));
+    interrupted.decode();
+    await Promise.resolve();
+    assert.equal(interrupted.root.dataset.heroIntro, undefined);
+    assert.equal(setup({ reduced: true }).root.dataset.heroIntro, undefined);
+    const slow = setup();
+    for (const fn of slow.callbacks) fn();
+    assert.equal(slow.root.dataset.heroIntro, undefined);
 });
 
 test("language selection respects explicit links and ignores invalid stored values", () => {
