@@ -1,4 +1,13 @@
-# Project activity snapshot
+# Project activity data
+
+The calendar uses the Cloudflare Pages Worker in `projects/_worker.js`. Only
+`/api/contributions` invokes it. It fetches the logged-out GitHub profile
+calendar without credentials, reuses a successful result for up to 30 seconds
+at the edge, and labels older cached data if GitHub is unavailable. The activity
+view checks on load, once a minute while visible, and on returning to the tab.
+
+For the repository list and the calendar's bundled fallback, refresh the snapshot
+manually:
 
 Run from the repository root:
 
@@ -11,7 +20,7 @@ This refreshes `projects/activity/github.json` from the logged-out view of
 LceAn's GitHub contribution calendar and GitHub's public repository API.
 It needs no token and does not collect private repository names or copy GitHub
 HTML into the site. Inspect and commit the updated snapshot, then deploy the
-`projects/` subtree to the existing Cloudflare Pages project. Visitors see
-the saved snapshot date and do not make GitHub API requests when loading the
-activity view. If the public calendar format changes or its response is
-incomplete, the refresh fails without replacing the prior snapshot.
+`projects/` subtree using Pages Direct Upload with Worker support. The
+`_worker.js` and `_routes.json` files must be deployment configuration parts,
+not static assets. If GitHub returns an incomplete or unrecognizable calendar,
+the refresh fails without overwriting the prior snapshot.

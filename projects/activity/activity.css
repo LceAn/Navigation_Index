@@ -73,6 +73,7 @@
 .snapshot-meta, .calendar-help, .calendar-legend, #calendar-range, #repo-status { color: var(--muted); font-size: 13px; }
 .calendar-help { margin-block: 8px 0; }
 .snapshot-meta { border-top: 1px solid var(--line); margin-top: 19px; padding-top: 12px; min-height: 35px; }
+#calendar-sync[data-state="live"] { color: var(--accent); }
 .snapshot-meta a:hover, .repo-more a:hover { color: var(--accent); }
 
 .repository-section { padding-block: clamp(42px, 6vw, 76px) 52px; }

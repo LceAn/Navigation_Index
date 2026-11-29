@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
-import { parseContributions } from "../scripts/refresh-gallery-activity.mjs";
+import { parseContributions, serveContributions } from "../projects/_worker.js";
 import config from "../src/cfg/config.js";
 import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
 
@@ -146,6 +146,54 @@ test("contribution parsing uses GitHub's exact counts, not approximate intensity
     assert.deepEqual(parseContributions(sample), [["2026-11-27", 0, 0], ["2026-11-28", 1234, 4]]);
     assert.throws(() => parseContributions(sample.replace("data-level=\"4\"", "data-level=\"5\"")), /validate/);
     assert.throws(() => parseContributions(sample.replace("2026-11-27", "2026-11-25")), /discontinuous/);
+});
+
+test("live contribution endpoint fetches public GitHub, caches briefly, and labels stale data", async () => {
+    const start = Date.parse(new Date().toISOString().slice(0, 10)) - 364 * 86_400_000;
+    const html = Array.from({ length: 365 }, (_, index) => {
+        const date = new Date(start + index * 86_400_000).toISOString().slice(0, 10);
+        return `<td data-date="${date}" id="day-${index}" data-level="1"></td><tool-tip for="day-${index}">1 contribution on ${date}.</tool-tip>`;
+    }).join("");
+    const request = new Request("https://projects.lcean.com/api/contributions?irrelevant=1");
+    const sideEffects = [];
+    const context = { waitUntil: task => sideEffects.push(task) };
+    const store = new Map();
+    const cache = {
+        async match(key) { return store.get(key.url)?.clone(); },
+        async put(key, response) { store.set(key.url, response); }
+    };
+    let hits = 0;
+    const fetcher = async (url, options) => {
+        hits++;
+        assert.equal(url, "https://github.com/users/LceAn/contributions");
+        assert.ok(!options.headers.Authorization && !options.headers.Cookie);
+        return new Response(html);
+    };
+    const live = await serveContributions(request, context, { cache, fetcher });
+    assert.equal(live.status, 200);
+    assert.equal(live.headers.get("X-Calendar-Status"), "live");
+    assert.equal(live.headers.get("Cache-Control"), "no-store");
+    const payload = await live.json();
+    assert.equal(payload.days.length, 365);
+    await Promise.all(sideEffects);
+    const cacheKey = "https://projects.lcean.com/api/contributions";
+    const entry = store.get(cacheKey);
+    assert.ok(entry);
+    const next = await serveContributions(new Request(cacheKey), context, { cache, fetcher });
+    assert.equal((await next.json()).updatedAt, payload.updatedAt);
+    assert.equal(hits, 1);
+    const oldHeaders = new Headers(entry.headers);
+    oldHeaders.set("Last-Modified", new Date(Date.now() - 60_000).toUTCString());
+    store.set(cacheKey, new Response(entry.body, { headers: oldHeaders }));
+    const unavailable = async () => new Response(null, { status: 503 });
+    const stale = await serveContributions(request, context, { cache, fetcher: unavailable });
+    assert.equal(stale.headers.get("X-Calendar-Status"), "stale");
+    assert.equal((await stale.json()).updatedAt, payload.updatedAt);
+    const cold = await serveContributions(request, context, { fetcher: unavailable });
+    assert.equal(cold.status, 503);
+    const method = await serveContributions(new Request(cacheKey, { method: "POST" }), context, { cache, fetcher });
+    assert.equal(method.status, 405);
+    assert.deepEqual(JSON.parse(await read("projects/_routes.json")).include, ["/api/contributions"]);
 });
 
 test("the activity view has a valid year of public contributions and minimal repository metadata", async () => {

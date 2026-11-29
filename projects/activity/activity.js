@@ -34,6 +34,14 @@ const note = {
 };
 
 let snapshot;
+let days = [];
+let calendarTime;
+let syncState = "loading";
+let liveFinished = false;
+let snapshotFinished = false;
+let checking = false;
+let lastAttempt = 0;
+const syncInterval = 60_000;
 let filter = "all";
 let activeIndex;
 let buttons = [];
@@ -48,19 +56,23 @@ function selectDay(index, focus = false) {
     activeIndex = index;
     buttons[index].tabIndex = 0;
     buttons[index].setAttribute("aria-pressed", "true");
-    const [date, count] = snapshot.days[index];
+    const [date, count] = days[index];
     get("calendar-day").textContent = `${formatDate(date)} · ${contributionLabel(count)}`;
     if (focus) buttons[index].focus();
 }
 
-function renderCalendar() {
+function renderCalendar(chosenDate) {
     const grid = get("calendar-grid");
-    const days = snapshot.days;
+    const scroller = get("calendar-scroll");
+    const scrollLeft = scroller.scrollLeft;
+    const followLatest = !buttons.length || scroller.scrollWidth - scroller.clientWidth - scrollLeft < 12;
+    const hadFocus = grid.contains(document.activeElement);
     const initialOffset = new Date(days[0][0]).getUTCDay();
     grid.style.setProperty("--weeks", Math.ceil((days.length + initialOffset) / 7));
     const nodes = document.createDocumentFragment();
     let lastMonthCol = -3;
     let lastMonth = "";
+    monthLabels = [];
     buttons = days.map(([date, , shade], index) => {
         const slot = index + initialOffset;
         const week = Math.floor(slot / 7) + 1;
@@ -100,26 +112,67 @@ function renderCalendar() {
     });
     grid.replaceChildren(nodes);
     get("calendar-content").hidden = false;
-    activeIndex = days.length - 1;
+    const preservedIndex = chosenDate ? days.findIndex(([date]) => date === chosenDate) : -1;
+    activeIndex = preservedIndex < 0 ? days.length - 1 : preservedIndex;
     updateCalendarLabels();
-    const scroller = get("calendar-scroll");
-    scroller.scrollLeft = scroller.scrollWidth;
+    scroller.scrollLeft = followLatest ? scroller.scrollWidth : scrollLeft;
+    if (hadFocus) buttons[activeIndex]?.focus({ preventScroll: true });
 }
 
 function updateCalendarLabels() {
-    const days = snapshot.days;
     get("calendar-range").textContent = `${formatDate(days[0][0])} – ${formatDate(days.at(-1)[0])} · UTC`;
     get("calendar-count").textContent = contributionLabel(days.reduce((acc, [, n]) => acc + n, 0));
     for (const [date, label] of monthLabels) label.textContent = formatDate(date, { month: "short" });
+    const dayLabel = new Intl.DateTimeFormat(locale(), { dateStyle: "long", timeZone: "UTC" });
     for (const [index, button] of buttons.entries()) {
-        const [date, count] = days[index];
-        const text = `${formatDate(date, { dateStyle: "long" })} · ${contributionLabel(count)}`;
+        const [date, count, shade] = days[index];
+        const text = `${dayLabel.format(new Date(date))} · ${contributionLabel(count)}`;
         button.title = text;
+        button.dataset.level = shade;
         button.setAttribute("aria-label", text);
     }
     selectDay(activeIndex);
-    const timestamp = new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "Asia/Shanghai" }).format(new Date(snapshot.generated));
-    get("snapshot-date").textContent = say(`快照更新：${timestamp}`, `Snapshot: ${timestamp}`);
+}
+
+function renderSyncStatus() {
+    const status = get("calendar-sync");
+    const noData = !days.length;
+    const finished = liveFinished && snapshotFinished;
+    get("activity-loading").hidden = !noData || finished;
+    get("activity-error").hidden = !noData || !finished;
+    status.dataset.state = syncState;
+    if (!calendarTime) {
+        status.textContent = "";
+        return;
+    }
+    const stamp = new Intl.DateTimeFormat(locale(), {
+        dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Shanghai"
+    }).format(new Date(calendarTime));
+    if (syncState === "live") {
+        status.textContent = say(`已与 GitHub 同步 · ${stamp}（北京时间）`, `Synced with GitHub · ${stamp} (UTC+8)`);
+    } else if (syncState === "loading") {
+        status.textContent = say("正在同步 GitHub · 暂显上次数据", "Syncing with GitHub · showing saved data");
+    } else {
+        status.textContent = say(`暂未同步 · 上次数据 ${stamp}（北京时间）`, `Sync unavailable · last data ${stamp} (UTC+8)`);
+    }
+}
+
+function showCalendar(nextDays, timestamp, state) {
+    if (!Array.isArray(nextDays) || nextDays.length < 360 || nextDays.length > 372
+        || !Number.isFinite(Date.parse(timestamp)) || nextDays.some(day => !Array.isArray(day)
+            || !/^\d{4}-\d{2}-\d{2}$/.test(day[0]) || !Number.isSafeInteger(day[1])
+            || !Number.isInteger(day[2]) || day[2] < 0 || day[2] > 4)) {
+        throw new Error("Invalid calendar data");
+    }
+    const dateChanged = days.length !== nextDays.length || days.some(([date], i) => date !== nextDays[i][0]);
+    const valuesChanged = dateChanged || days.some(([, count, shade], i) => count !== nextDays[i][1] || shade !== nextDays[i][2]);
+    const chosenDate = activeIndex === days.length - 1 ? null : days[activeIndex]?.[0];
+    days = nextDays;
+    calendarTime = timestamp;
+    syncState = state;
+    if (dateChanged) renderCalendar(chosenDate);
+    else if (valuesChanged) updateCalendarLabels();
+    renderSyncStatus();
 }
 
 function node(tag, text, cls) {
@@ -173,11 +226,11 @@ function renderRepos() {
         : say("没有匹配的项目，试试其他关键词或分类。", "No matching projects. Try a different search or filter.");
 }
 
-async function init() {
+async function loadSnapshot() {
     const response = await fetch(new URL("./github.json?v=20261129", import.meta.url));
     if (!response.ok) throw new Error("Snapshot unavailable");
     snapshot = await response.json();
-    renderCalendar();
+    if (!days.length) showCalendar(snapshot.days, snapshot.generated, liveFinished ? "stale" : "loading");
     get("repository-tools").hidden = false;
     renderRepos();
     get("repo-search").addEventListener("input", renderRepos);
@@ -187,11 +240,43 @@ async function init() {
             renderRepos();
         });
     }
-    document.addEventListener("projectlanguagechange", () => {
-        updateCalendarLabels();
-        renderRepos();
-    });
 }
 
-init().catch(() => { get("activity-error").hidden = false; })
-    .finally(() => { get("activity-loading").hidden = true; });
+async function refreshCalendar() {
+    if (checking || document.hidden) return;
+    checking = true;
+    lastAttempt = Date.now();
+    try {
+        const response = await fetch("/api/contributions", { cache: "no-store", signal: AbortSignal.timeout(13_000) });
+        if (!response.ok) throw new Error("Live calendar unavailable");
+        const { days: latestDays, updatedAt } = await response.json();
+        const live = response.headers.get("X-Calendar-Status") === "live";
+        if (!calendarTime || Date.parse(updatedAt) >= Date.parse(calendarTime)) {
+            showCalendar(latestDays, updatedAt, live ? "live" : "stale");
+        } else {
+            syncState = "stale";
+        }
+    } catch {
+        syncState = "stale";
+    } finally {
+        checking = false;
+        liveFinished = true;
+        renderSyncStatus();
+    }
+}
+
+document.addEventListener("projectlanguagechange", () => {
+    if (days.length) updateCalendarLabels();
+    if (snapshot) renderRepos();
+    renderSyncStatus();
+});
+
+loadSnapshot().catch(() => {}).finally(() => {
+    snapshotFinished = true;
+    renderSyncStatus();
+});
+refreshCalendar();
+setInterval(refreshCalendar, syncInterval);
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - lastAttempt >= 30_000) refreshCalendar();
+});

@@ -10,9 +10,9 @@
     <link rel="icon" type="image/svg+xml" href="../mark.svg">
     <script src="../theme.js?v=20261129v2"></script>
     <link rel="stylesheet" href="../glass.css?v=20261129v3">
-    <link rel="stylesheet" href="./activity.css?v=20261129">
+    <link rel="stylesheet" href="./activity.css?v=20261129v2">
     <script defer src="../language.js?v=20261129v3"></script>
-    <script type="module" src="./activity.js?v=20261129"></script>
+    <script type="module" src="./activity.js?v=20261129v2"></script>
 </head>
 <body class="activity-page">
     <a class="skip" href="#contributions" data-en="Skip to activity">跳到贡献日历</a>
@@ -55,9 +55,9 @@
                 </div>
                 <p class="calendar-count" id="calendar-count"></p>
             </div>
-            <p id="activity-loading" role="status" data-en="Loading the latest saved snapshot…">正在加载最近一次的数据快照…</p>
+            <p id="activity-loading" role="status" data-en="Connecting to GitHub…">正在连接 GitHub…</p>
             <p id="activity-error" hidden>
-                <span data-en="The snapshot could not load.">快照暂不可用。</span>
+                <span data-en="The calendar could not load.">贡献日历暂不可用。</span>
                 <a href="https://github.com/LceAn" data-en="View the calendar on GitHub">到 GitHub 查看日历</a>
             </p>
             <div id="calendar-content" hidden>
@@ -73,7 +73,7 @@
                 <p class="calendar-help" id="calendar-help" data-en="Select a day for its count. Use the arrow keys, or swipe to browse the year.">选中日期查看当天次数。可以用方向键，或左右滑动查看全年。</p>
             </div>
             <div class="snapshot-meta">
-                <span id="snapshot-date"></span>
+                <span id="calendar-sync"></span>
                 <a href="https://github.com/LceAn#contribution-graph" data-en="Source: public GitHub profile">来源：GitHub 公开主页</a>
             </div>
             <noscript><p>查看 <a href="https://github.com/LceAn">GitHub 日历</a>与<a href="https://github.com/LceAn?tab=repositories">公开仓库</a>。</p></noscript>
@@ -82,7 +82,7 @@
             <div class="collection-head">
                 <div>
                     <h2 id="repo-title" data-en="Public projects">公开项目</h2>
-                    <p data-en="Sorted by latest push. Recent means a push within 90 days of this snapshot, not a support promise.">按最近推送排序。「近期更新」指快照时过去 90 天内有推送，不代表维护承诺。</p>
+                    <p data-en="The repository list is a snapshot, sorted by last push. Recent means a push in the preceding 90 days.">仓库清单为快照，按最近推送排序。「近期更新」指快照前 90 天内有推送。</p>
                 </div>
             </div>
             <div class="repository-tools" id="repository-tools" hidden>
