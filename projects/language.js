@@ -5,15 +5,20 @@
     const buttons = [...controls.querySelectorAll("[data-lang]")];
     const texts = [...document.querySelectorAll("[data-en]")].map(node => [node, node.textContent]);
     const homeLinks = document.querySelectorAll("[data-home]");
+    const pageLinks = document.querySelectorAll("[data-local-page]");
     let stored;
     try { stored = localStorage.getItem("projectLang"); } catch { /* Storage is optional. */ }
 
     function setLanguage(language) {
         document.documentElement.lang = language === "en" ? "en" : "zh-CN";
-        document.title = language === "en" ? "Project Gallery · LceAn" : "项目展厅 · LceAn";
         for (const [node, zh] of texts) node.textContent = language === "en" ? node.dataset.en : zh;
         for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.lang === language));
         for (const link of homeLinks) link.href = "https://www.lcean.com/?lang=" + language;
+        for (const link of pageLinks) {
+            const target = new URL(link.href);
+            target.searchParams.set("lang", language);
+            link.href = target.href;
+        }
         document.dispatchEvent(new Event("projectlanguagechange"));
     }
 

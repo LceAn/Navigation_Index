@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
+import { parseContributions } from "../scripts/refresh-gallery-activity.mjs";
 import config from "../src/cfg/config.js";
 import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
 
@@ -123,17 +124,54 @@ test("both header surfaces expose the same native language buttons", async () =>
 test("the standalone gallery ships local assets and only links to public repositories", async () => {
     const html = await read("projects/index.html");
     const entries = [...html.matchAll(/<article class="project [^"]+" id="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens"]);
+    assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens", "network", "repair"]);
+    assert.match(html, /href="\.\/activity\/"[^>]*>维护总览</);
     assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
     for (const match of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {
         await access(new URL(`projects/${match[1].split("?")[0]}`, root));
     }
     const repos = [...html.matchAll(/href="https:\/\/github\.com\/LceAn\/([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker"]);
+    assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker", "netpanel", "FixStoreApps"]);
     assert.equal([...html.matchAll(/class="availability"/g)].length, 1);
     const card = config.weblists.find(item => item.url === "https://projects.lcean.com/");
     assert.equal(card.passLanguage, true);
     assert.equal(translate(card.title, "en"), "Project Gallery");
+});
+
+test("contribution parsing uses GitHub's exact counts, not approximate intensity", () => {
+    const sample = [
+        '<td data-date="2026-11-28" id="b" data-level="4"></td><tool-tip for="b">1,234 contributions on November 28th.</tool-tip>',
+        '<td data-date="2026-11-27" id="a" data-level="0"></td><tool-tip for="a">No contributions on November 27th.</tool-tip>'
+    ].join("");
+    assert.deepEqual(parseContributions(sample), [["2026-11-27", 0, 0], ["2026-11-28", 1234, 4]]);
+    assert.throws(() => parseContributions(sample.replace("data-level=\"4\"", "data-level=\"5\"")), /validate/);
+    assert.throws(() => parseContributions(sample.replace("2026-11-27", "2026-11-25")), /discontinuous/);
+});
+
+test("the activity view has a valid year of public contributions and minimal repository metadata", async () => {
+    const html = await read("projects/activity/index.html");
+    const data = JSON.parse(await read("projects/activity/github.json"));
+    assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/activity\/"/);
+    for (const [, path] of html.matchAll(/(?:src|href)="((?:\.\.\/|\.\/)[^"]+)"/g)) {
+        await access(new URL(path.split("?")[0], new URL("projects/activity/", root)));
+    }
+    assert.equal(data.owner, "LceAn");
+    assert.ok(Number.isFinite(Date.parse(data.generated)));
+    assert.ok(data.days.length >= 360 && data.days.length <= 372);
+    for (const [index, [date, count, shade]] of data.days.entries()) {
+        assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+        assert.ok(Number.isInteger(count) && count >= 0);
+        assert.equal(count === 0, shade === 0);
+        assert.ok(Number.isInteger(shade) && shade >= 0 && shade <= 4);
+        if (index > 0) assert.equal(Date.parse(date) - Date.parse(data.days[index - 1][0]), 86_400_000);
+    }
+    const names = data.repositories.map(repo => repo.name.toLowerCase());
+    assert.equal(new Set(names).size, names.length);
+    assert.ok(["bot_list", "netpanel", "fixstoreapps"].every(name => names.includes(name)));
+    assert.ok(!names.includes("personal-erp-ios"));
+    for (const repo of data.repositories) {
+        assert.deepEqual(Object.keys(repo).sort(), ["archived", "fork", "language", "name", "pushed"]);
+    }
 });
 
 test("gallery follows the system until a theme is chosen, and retains that choice", async () => {
