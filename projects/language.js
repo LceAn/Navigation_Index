@@ -14,6 +14,7 @@
         for (const [node, zh] of texts) node.textContent = language === "en" ? node.dataset.en : zh;
         for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.lang === language));
         for (const link of homeLinks) link.href = "https://www.lcean.com/?lang=" + language;
+        document.dispatchEvent(new Event("projectlanguagechange"));
     }
 
     const query = url.searchParams.get("lang");

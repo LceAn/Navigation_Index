@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { runInNewContext } from "node:vm";
 import config from "../src/cfg/config.js";
 import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
 
@@ -128,10 +129,71 @@ test("the standalone gallery ships local assets and only links to public reposit
         await access(new URL(`projects/${match[1].split("?")[0]}`, root));
     }
     const repos = [...html.matchAll(/href="https:\/\/github\.com\/LceAn\/([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(repos, ["LocalNavigationPage", "RSS-Reader", "TokenTracker"]);
+    assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker"]);
+    assert.equal([...html.matchAll(/class="availability"/g)].length, 1);
     const card = config.weblists.find(item => item.url === "https://projects.lcean.com/");
     assert.equal(card.passLanguage, true);
     assert.equal(translate(card.title, "en"), "Project Gallery");
+});
+
+test("gallery follows the system until a theme is chosen, and retains that choice", async () => {
+    const code = await read("projects/theme.js");
+    const stored = new Map([["projectTheme", "invalid"]]);
+
+    function load(matches, storage = stored) {
+        const root = { dataset: {}, lang: "zh-CN" };
+        const meta = { content: "" };
+        const events = {};
+        const system = {
+            matches,
+            addEventListener(_event, run) { this.changed = run; }
+        };
+        const toggle = {
+            hidden: true,
+            setAttribute(_name, label) { this.label = label; },
+            addEventListener(_event, run) { this.click = run; }
+        };
+        runInNewContext(code, {
+            document: {
+                documentElement: root,
+                querySelector: selector => selector === ".theme-toggle" ? toggle : meta,
+                addEventListener: (name, run) => { events[name] = run; }
+            },
+            matchMedia: () => system,
+            localStorage: {
+                getItem: key => storage.get(key),
+                setItem: (key, value) => storage.set(key, value)
+            }
+        });
+        return { root, meta, events, system, toggle };
+    }
+
+    const view = load(false);
+    assert.equal(view.root.dataset.theme, "light");
+    assert.equal(view.meta.content, "#edf4f0");
+    view.events.DOMContentLoaded();
+    assert.equal(view.toggle.hidden, false);
+    assert.equal(view.toggle.label, "切换到夜间模式");
+    view.system.matches = true;
+    view.system.changed();
+    assert.equal(view.root.dataset.theme, "dark");
+    view.toggle.click();
+    assert.equal(view.root.dataset.theme, "light");
+    assert.equal(stored.get("projectTheme"), "light");
+    view.system.changed();
+    assert.equal(view.root.dataset.theme, "light");
+    view.root.lang = "en";
+    view.events.projectlanguagechange();
+    assert.equal(view.toggle.label, "Switch to dark mode");
+    assert.equal(load(true).root.dataset.theme, "light");
+
+    const noStorage = load(true, {
+        get() { throw new Error("Storage blocked"); },
+        set() { throw new Error("Storage blocked"); }
+    });
+    noStorage.events.DOMContentLoaded();
+    noStorage.toggle.click();
+    assert.equal(noStorage.root.dataset.theme, "light");
 });
 
 test("the secondary navigation retains its original Sakura stylesheet and layout", async () => {
