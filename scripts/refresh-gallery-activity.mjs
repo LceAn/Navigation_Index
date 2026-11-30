@@ -3,8 +3,8 @@ import { pathToFileURL } from "node:url";
 import { fetchPublicContributions } from "../projects/_worker.js";
 
 const owner = "LceAn";
-// The profile README and security experiments are outside this project catalogue.
-const excluded = new Set(["lcean", "solve-ai-ctf"]);
+// The profile README is not a project.
+const excluded = new Set(["lcean"]);
 const headers = { "User-Agent": "LceAn project gallery snapshot" };
 
 async function get(url, accept) {

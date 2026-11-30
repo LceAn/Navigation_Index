@@ -13,6 +13,7 @@ const note = {
     TokenTracker: ["AI 编码用量与成本统计；社区分支。", "AI coding usage and cost tracking; community fork."],
     netpanel: ["自托管的局域网设备与交换机管理面板。", "Self-hosted management for LAN devices and switches."],
     FixStoreApps: ["排查无法启动的 Microsoft Store 应用。", "Repair Microsoft Store apps that fail to launch."],
+    "solve-ai-ctf": ["面向 CTF 比赛与练习的解题工作台。", "A workbench for CTF competitions and practice."],
     "RSS-Reader": ["自托管订阅与关键词通知。", "Self-hosted feed subscriptions and keyword notifications."],
     BOT_list: ["把器件型号、库存和项目采购清单放在一起。", "One place for part numbers, stock levels and project bills of materials."],
     "UTools-Beautifier": ["UFI-TOOLS 的界面与插件管理扩展。", "UI and plugin-management tweaks for UFI-TOOLS."],
@@ -203,7 +204,9 @@ function renderRepos() {
         const details = node("div");
         const heading = node("h3");
         const link = node("a", repo.name);
-        link.href = `https://github.com/LceAn/${encodeURIComponent(repo.name)}`;
+        link.href = repo.name === "solve-ai-ctf"
+            ? `../?lang=${say("zh", "en")}#solve-ai-ctf`
+            : `https://github.com/LceAn/${encodeURIComponent(repo.name)}`;
         heading.append(link);
         details.append(heading);
         if (Object.hasOwn(note, repo.name)) details.append(node("p", say(...note[repo.name])));
@@ -227,7 +230,7 @@ function renderRepos() {
 }
 
 async function loadSnapshot() {
-    const response = await fetch(new URL("./github.json?v=20261129", import.meta.url));
+    const response = await fetch(new URL("./github.json?v=20261130", import.meta.url));
     if (!response.ok) throw new Error("Snapshot unavailable");
     snapshot = await response.json();
     if (!days.length) showCalendar(snapshot.days, snapshot.generated, liveFinished ? "stale" : "loading");

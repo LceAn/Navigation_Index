@@ -194,7 +194,8 @@ test("both header surfaces expose the same native language buttons", async () =>
 test("the standalone gallery ships local assets and only links to public repositories", async () => {
     const html = await read("projects/index.html");
     const entries = [...html.matchAll(/<article class="project [^"]+" id="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens", "network", "repair"]);
+    assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens", "network", "repair", "solve-ai-ctf"]);
+    assert.match(html, /CTF 解题工作台/);
     assert.match(html, /href="\.\/activity\/"[^>]*>维护总览</);
     assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
     for (const match of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {
@@ -285,7 +286,7 @@ test("the activity view has a valid year of public contributions and minimal rep
     }
     const names = data.repositories.map(repo => repo.name.toLowerCase());
     assert.equal(new Set(names).size, names.length);
-    assert.ok(["bot_list", "netpanel", "fixstoreapps"].every(name => names.includes(name)));
+    assert.ok(["bot_list", "netpanel", "fixstoreapps", "solve-ai-ctf"].every(name => names.includes(name)));
     assert.ok(!names.includes("personal-erp-ios"));
     for (const repo of data.repositories) {
         assert.deepEqual(Object.keys(repo).sort(), ["archived", "fork", "language", "name", "pushed"]);

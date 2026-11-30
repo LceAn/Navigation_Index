@@ -190,8 +190,10 @@ h1 span + span { color: var(--accent); }
 .token-board span:nth-child(7) { height: 94%; }
 .network { --tint: #a9dfe0; }
 .repair { --tint: #d9c6ef; }
+.ctf { --tint: #efd2b5; scroll-margin-top: 24px; }
 .network-diagram { background: radial-gradient(ellipse at 50% 80%, #45757d, #253540 74%); }
 .repair-diagram { background: radial-gradient(ellipse at 50% 80%, #67557a, #323344 75%); }
+.ctf-diagram { background: radial-gradient(ellipse at 50% 85%, #665245, #322f36 78%); }
 .network-board, .repair-board {
     width: min(54%, 230px);
     padding: 15px;
@@ -250,6 +252,7 @@ h1 span + span { color: var(--accent); }
 [data-theme="light"] .tokens { --tint: #245d48; --panel-a: #ebf8ee; --panel-b: #c4e0ce; }
 [data-theme="light"] .network { --tint: #285c64; --panel-a: #e5f7f6; --panel-b: #bddce2; }
 [data-theme="light"] .repair { --tint: #63457d; --panel-a: #f4eff8; --panel-b: #dacbe8; }
+[data-theme="light"] .ctf { --tint: #74452d; --panel-a: #f9f0eb; --panel-b: #e7d1c4; }
 [data-theme="light"] .diagram {
     background:
         radial-gradient(ellipse 50% 85% at 47% 66%, #fff9, transparent),
