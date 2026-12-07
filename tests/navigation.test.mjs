@@ -206,7 +206,8 @@ test("the standalone gallery ships local assets and only links to public reposit
         await access(url);
     }
     const repos = [...html.matchAll(/href="https:\/\/github\.com\/LceAn\/([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker", "netpanel", "FixStoreApps"]);
+    assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker", "netpanel", "FixStoreApps", "solve-ai-ctf"]);
+    assert.match(html, /id="solve-ai-ctf"[^]*?href="https:\/\/github\.com\/LceAn\/solve-ai-ctf" data-en="View repository">查看仓库<\/a>[^]*?<\/article>/);
     assert.equal([...html.matchAll(/class="availability"/g)].length, 1);
     assert.equal([...html.matchAll(/class="project-icon"/g)].length, entries.length);
     assert.match(html, /href="\.\/studio\.css\?[^"]+"/);
