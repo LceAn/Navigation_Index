@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#11181e">
+    <title data-en="Maintenance Desk · LceAn">项目维护台 · LceAn</title>
+    <link rel="icon" type="image/svg+xml" href="../mark.svg">
+    <script src="../theme.js?v=20261129v2"></script>
+    <link rel="stylesheet" href="../glass.css?v=20261207">
+    <link rel="stylesheet" href="./desk.css?v=1">
+    <script defer src="../language.js?v=20261129v3"></script>
+    <script type="module" src="./desk.mjs?v=1"></script>
+</head>
+<body class="maintenance">
+    <a class="skip" href="#queue" data-en="Skip to review queue">跳到回访队列</a>
+    <header class="shell masthead">
+        <a class="brand" href="../" data-local-page>
+            <img src="../mark.svg" width="34" height="34" alt="">
+            <span>LceAn<span class="brand-dot">.</span></span>
+            <span class="brand-label" data-en="Workspace">工作台</span>
+        </a>
+        <div class="masthead-actions">
+            <a class="home view-link" data-local-page href="../" data-en="Gallery">项目展厅</a>
+            <div class="language" hidden>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="true">中</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="切换到日间模式" hidden>
+                <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m-9.5-9.5h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+                <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15a8.6 8.6 0 0 1-11.6-11.5A8.8 8.8 0 1 0 20.5 15Z"/><path d="M17.5 4v4m-2-2h4"/></svg>
+            </button>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="desk-intro" aria-labelledby="desk-title">
+            <p class="eyebrow"><span></span><span data-en="PRIVATE WORKSPACE">仅所有者可访问</span></p>
+            <h1 id="desk-title" data-en="Maintenance desk">项目维护台</h1>
+            <p data-en="See what needs a review, record the next action, and decide what can stay paused.">看清哪些仓库该回访，记下下一步，把暂不维护的项目移出待办。</p>
+            <div class="desk-actions">
+                <button type="button" class="desk-button primary" id="connect-private" data-en="Connect private repositories">接入私有仓库</button>
+                <button type="button" class="desk-button" id="refresh-repos" data-en="Refresh GitHub">刷新 GitHub</button>
+            </div>
+            <div class="desk-sync" aria-live="polite"><span id="public-sync"></span><span id="private-sync"></span></div>
+        </section>
+        <section class="queue-panel" id="queue" aria-labelledby="queue-title">
+            <div class="queue-head">
+                <div><h2 id="queue-title" data-en="Review queue">回访队列</h2><p data-en="A review date is a reminder, not a claim that a project is abandoned.">回访到期只是提醒，不代表项目已经无人维护。</p></div>
+                <label class="desk-search"><span data-en="Find a project">搜索项目</span><input id="desk-search" type="search" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <div class="desk-tabs" id="desk-tabs" role="group" aria-labelledby="queue-title">
+                <button type="button" class="desk-tab" data-filter="due" aria-pressed="true"><span data-en="Due">待回访</span><strong id="count-due">—</strong></button>
+                <button type="button" class="desk-tab" data-filter="soon" aria-pressed="false"><span data-en="Next 7 days">未来 7 天</span><strong id="count-soon">—</strong></button>
+                <button type="button" class="desk-tab" data-filter="ok" aria-pressed="false"><span data-en="Not due">未到期</span><strong id="count-ok">—</strong></button>
+                <button type="button" class="desk-tab" data-filter="inactive" aria-pressed="false"><span data-en="Not tracked">不跟踪</span><strong id="count-inactive">—</strong></button>
+                <button type="button" class="desk-tab" data-filter="all" aria-pressed="false"><span data-en="All">全部</span><strong id="count-all">—</strong></button>
+            </div>
+            <p id="queue-state" class="queue-state" role="status"></p>
+            <ul id="desk-list" class="desk-list"></ul>
+        </section>
+        <details class="desk-rules">
+            <summary data-en="How review dates are set">回访日期怎么算？</summary>
+            <p data-en="By default a project is due 60 days after its last push. Once you review it, the next date uses your review date, even if another push arrives. You can change the cadence or defer an item. Archived or disabled repositories stay out of the queue, and forks are tracked only if you opt in.">默认从最近一次推送起算 60 天。标记已回访后，改从你的回访日算，不会因为一次新推送自动清除提醒。可以逐个改周期或延后。归档、禁用和手动暂停不计入待回访；Fork 默认不跟踪，可单独开启。</p>
+            <p data-en="The GitHub count covers open issues and pull requests. It is context, not a priority score. Dates use Asia/Shanghai.">GitHub 的待处理数包含未关闭的 Issue 和 PR，只作参考。日期按北京时间计算。</p>
+        </details>
+        <section class="desk-local" aria-labelledby="desk-local-title">
+            <div>
+                <h2 id="desk-local-title" data-en="Local review records">本机回访记录</h2>
+                <p data-en="Review dates and notes stay in this browser. Export them if you want a backup or to move to another device. Nothing is written to GitHub.">回访日期、维护决定和备注只保存在这个浏览器；可导出备份或搬到另一台设备。不会写回 GitHub。</p>
+            </div>
+            <div class="desk-actions">
+                <button type="button" class="desk-button" id="export-plans" data-en="Export">导出记录</button>
+                <button type="button" class="desk-button" id="import-plans" data-en="Import">导入记录</button>
+                <input type="file" id="plan-file" accept=".json,application/json" hidden>
+            </div>
+        </section>
+        <p id="desk-feedback" class="desk-feedback" role="status" hidden></p>
+    </main>
+    <footer class="shell footer">
+        <span>LceAn<span class="brand-dot">.</span></span>
+        <a href="../activity/" data-local-page data-en="Public GitHub activity">公开 GitHub 活动</a>
+    </footer>
+
+    <dialog id="edit-dialog" aria-labelledby="edit-title">
+        <form id="edit-form">
+            <div class="dialog-head"><h2 id="edit-title"></h2><button type="button" class="desk-button" data-close="edit-dialog" data-en="Close">关闭</button></div>
+            <p id="edit-facts"></p>
+            <div class="desk-fields">
+                <label><span data-en="Tracking status">跟踪方式</span><select id="plan-mode"><option value="default" data-en="Default">默认</option><option value="track" data-en="Track">跟踪</option><option value="paused" data-en="Paused">暂停</option></select></label>
+                <label><span data-en="Review every (days)">回访周期（天）</span><select id="plan-period"><option>14</option><option>30</option><option selected>60</option><option>90</option><option>180</option></select></label>
+                <label><span data-en="Defer until">不早于此日回访</span><input type="date" id="plan-snooze"></label>
+            </div>
+            <label><span data-en="Next action / notes">下一步 / 备注</span><textarea id="plan-note" rows="3" maxlength="500"></textarea></label>
+            <div class="desk-actions">
+                <button type="submit" class="desk-button primary" data-en="Save plan">保存计划</button>
+                <button type="submit" class="desk-button" name="review" data-en="Reviewed today">今天已回访</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="private-dialog" aria-labelledby="private-title">
+        <form id="private-form">
+            <div class="dialog-head"><h2 id="private-title" data-en="Connect private repositories">接入私有仓库</h2><button type="button" class="desk-button" data-close="private-dialog" data-en="Close">关闭</button></div>
+            <p data-en="Use a fine-grained GitHub token for only the repositories you want to track. Metadata read-only is enough.">请使用 GitHub 细粒度令牌，只选你要跟踪的仓库；权限仅需 Metadata 只读。</p>
+            <p data-en="The browser sends it directly to GitHub. It is not stored or sent to this site, and is cleared on reload.">浏览器只将令牌发往 GitHub，不会保存，也不会传给本站；刷新后需要重连。</p>
+            <label><span data-en="Fine-grained GitHub token">GitHub 细粒度令牌</span><input id="private-token" type="password" autocomplete="off" spellcheck="false" required></label>
+            <p id="private-error" class="private-error" role="alert" hidden></p>
+            <div class="desk-actions">
+                <button type="submit" class="desk-button primary" id="private-submit" data-en="Read private repositories">读取私有仓库</button>
+                <button type="button" class="desk-button" id="forget-private" data-en="Disconnect">断开连接</button>
+                <a class="profile" href="https://github.com/settings/personal-access-tokens/new" data-en="Create token on GitHub">到 GitHub 创建令牌</a>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

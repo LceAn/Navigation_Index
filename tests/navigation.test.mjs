@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
-import { parseContributions, serveContributions } from "../projects/_worker.js";
+import worker, { parseContributions, serveContributions, verifyMaintenanceJWT, fetchPublicRepositories } from "../projects/_worker.js";
+import { classify, normalizePlans, orderRows, privateRepository } from "../projects/maintenance/model.mjs";
 import config from "../src/cfg/config.js";
 import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
 import { startHeroIntro } from "../src/js/hero-intro.js";
@@ -196,7 +197,8 @@ test("the standalone gallery ships local assets and only links to public reposit
     const entries = [...html.matchAll(/<article class="project [^"]+" id="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens", "network", "repair", "solve-ai-ctf"]);
     assert.match(html, /CTF 解题工作台/);
-    assert.match(html, /href="\.\/activity\/"[^>]*>维护总览</);
+    assert.match(html, /href="\.\/activity\/"[^>]*>活动总览</);
+    assert.match(html, /href="\.\/maintenance\/"[^>]*>项目维护台</);
     assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
     for (const match of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {
         await access(new URL(`projects/${match[1].split("?")[0]}`, root));
@@ -264,7 +266,68 @@ test("live contribution endpoint fetches public GitHub, caches briefly, and labe
     assert.equal(cold.status, 503);
     const method = await serveContributions(new Request(cacheKey, { method: "POST" }), context, { cache, fetcher });
     assert.equal(method.status, 405);
-    assert.deepEqual(JSON.parse(await read("projects/_routes.json")).include, ["/api/contributions"]);
+    assert.deepEqual(JSON.parse(await read("projects/_routes.json")).include, ["/api/contributions", "/maintenance", "/maintenance/*"]);
+});
+
+test("review dates distinguish recent pushes, completed reviews, deferred plans and excluded repos", () => {
+    const today = "2026-12-07";
+    const base = { pushedAt: "2026-10-08T18:00:00Z", openWork: 1, name: "sample" };
+    assert.deepEqual([classify(base, {}, today).status, classify(base, {}, today).due], ["soon", "2026-12-08"]);
+    assert.equal(classify(base, { period: 30 }, today).status, "due");
+    const reviewed = classify({ ...base, pushedAt: "2026-12-07T08:00:00Z" }, { reviewed: "2026-11-01", period: 30 }, today);
+    assert.equal(reviewed.due, "2026-12-01");
+    assert.equal(reviewed.reason, "reviewed");
+    assert.equal(classify(base, { snooze: "2026-12-21" }, today).reason, "deferred");
+    assert.equal(classify(base, { mode: "paused" }, today).status, "inactive");
+    assert.equal(classify({ ...base, archived: true }, { mode: "track" }, today).reason, "archived");
+    assert.equal(classify({ ...base, fork: true }, {}, today).reason, "fork");
+    assert.equal(classify({ ...base, fork: true }, { mode: "track" }, today).status, "soon");
+    assert.equal(classify({ ...base, pushedAt: null }, {}, today).reason, "unknown");
+    assert.equal(orderRows([{ repo: base, ...reviewed }, { repo: base, ...classify(base, {}, today) }])[0].status, "due");
+    assert.deepEqual(Object.keys(normalizePlans(JSON.parse('{"__proto__":{},"123":{"period":3}}'))), ["123"]);
+});
+
+test("maintenance list fetches only public owned metadata and private rows are opt-in", async () => {
+    const common = { id: 1, name: "public-demo", private: false, visibility: "public", owner: { login: "LceAn" }, open_issues_count: 2 };
+    const hidden = { ...common, id: 2, name: "private-demo", private: true, visibility: "private", omitted: "unused field" };
+    const { repositories } = await fetchPublicRepositories(async (url, options) => {
+        assert.match(url, /^https:\/\/api\.github\.com\/users\/LceAn\/repos\?/);
+        assert.ok(!options.headers.Authorization);
+        return Response.json([common, hidden, { ...common, id: 3, owner: { login: "other" } }]);
+    });
+    assert.deepEqual(repositories.map(x => x.name), ["public-demo"]);
+    assert.equal(repositories[0].openWork, 2);
+    assert.equal(privateRepository(common), null);
+    assert.equal(privateRepository(hidden).name, "private-demo");
+    assert.equal(privateRepository(hidden).omitted, undefined);
+    assert.equal(privateRepository({ ...hidden, owner: { login: "other" } }), null);
+    const saved = JSON.parse(await read("projects/maintenance/snapshot.json"));
+    assert.ok(saved.repositories.length > 0 && saved.repositories.every(x => x.private === false));
+});
+
+test("maintenance JWT verifies signatures and denies anonymous and preview routes", async () => {
+    const config = { issuer: "https://example.cloudflareaccess.com", audience: "maintenance-test" };
+    const pair = await crypto.subtle.generateKey({
+        name: "RSASSA-PKCS1-v1_5", hash: "SHA-256", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1])
+    }, true, ["sign", "verify"]);
+    const jwk = await crypto.subtle.exportKey("jwk", pair.publicKey);
+    const pack = data => Buffer.from(JSON.stringify(data)).toString("base64url");
+    const now = Math.floor(Date.now() / 1000);
+    const raw = `${pack({ alg: "RS256", kid: "test-key" })}.${pack({
+        iss: config.issuer, aud: [config.audience], type: "app", sub: "account", exp: now + 60
+    })}`;
+    const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", pair.privateKey, Buffer.from(raw));
+    const assertion = raw + "." + Buffer.from(signature).toString("base64url");
+    const lookup = id => id === "test-key" ? jwk : null;
+    assert.equal(await verifyMaintenanceJWT(assertion, config, lookup, now), true);
+    assert.equal(await verifyMaintenanceJWT(assertion + "a", config, lookup, now), false);
+    assert.equal(await verifyMaintenanceJWT(assertion, config, lookup, now + 61), false);
+    assert.equal(await verifyMaintenanceJWT(assertion, { ...config, audience: "somewhere-else" }, lookup, now), false);
+    for (const url of ["https://projects.lcean.com/maintenance/api/repositories", "https://lcean-projects.pages.dev/maintenance/"]) {
+        const response = await worker.fetch(new Request(url), {}, {});
+        assert.equal(response.status, 403);
+        assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+    }
 });
 
 test("the activity view has a valid year of public contributions and minimal repository metadata", async () => {
