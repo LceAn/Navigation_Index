@@ -21,7 +21,8 @@
     function applyTheme() {
         const theme = preference || (system.matches ? "dark" : "light");
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#11181e" : "#edf4f0";
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = themeColor.dataset?.[theme] || (theme === "dark" ? "#11181e" : "#edf4f0");
         syncLabel();
     }
 

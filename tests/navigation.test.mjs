@@ -198,14 +198,19 @@ test("the standalone gallery ships local assets and only links to public reposit
     assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens", "network", "repair", "solve-ai-ctf"]);
     assert.match(html, /CTF 解题工作台/);
     assert.match(html, /href="\.\/activity\/"[^>]*>活动总览</);
-    assert.match(html, /href="\.\/maintenance\/"[^>]*>项目维护台</);
+    assert.match(html, /href="\.\/maintenance\/"[^>]*>\s*<svg[^]*?<span data-en="Maintenance desk">项目维护台</);
     assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
     for (const match of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {
-        await access(new URL(`projects/${match[1].split("?")[0]}`, root));
+        const url = new URL(match[1], new URL("projects/", root));
+        url.search = url.hash = "";
+        await access(url);
     }
     const repos = [...html.matchAll(/href="https:\/\/github\.com\/LceAn\/([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker", "netpanel", "FixStoreApps"]);
     assert.equal([...html.matchAll(/class="availability"/g)].length, 1);
+    assert.equal([...html.matchAll(/class="project-icon"/g)].length, entries.length);
+    assert.match(html, /href="\.\/studio\.css\?[^"]+"/);
+    assert.doesNotMatch(html, /class="(?:hero-art|diagram\b)|url\(#|<linearGradient/);
     const card = config.weblists.find(item => item.url === "https://projects.lcean.com/");
     assert.equal(card.passLanguage, true);
     assert.equal(translate(card.title, "en"), "Project Gallery");
