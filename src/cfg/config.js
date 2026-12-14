@@ -47,8 +47,9 @@ const configData = {
             img_url: imageUrl('cards/tech.webp'),
             span: 'Personal',
             title: '技术博客',
+            featured: true,
             category: 'life',
-            description: '我的个人技术博客'
+            description: '开发笔记与安全实践'
         },
         {
             url: 'https://time.lcean.com/',
@@ -56,8 +57,9 @@ const configData = {
             img_url: imageUrl('cards/gallery.webp'),
             span: 'Img',
             title: '时光相册',
+            featured: true,
             category: 'life',
-            description: '路途遥远，让我和你 岁月相随。'
+            description: '旅行与日常影像'
         },
         {
             url: 'https://docker.lcean.com/',
@@ -66,7 +68,7 @@ const configData = {
             span: 'Personal',
             title: 'Docker',
             category: 'dev',
-            description: '我的Docker状态'
+            description: '容器运行状态'
         },
         {
             url: 'https://tz.lcean.com',
@@ -75,7 +77,7 @@ const configData = {
             span: 'status',
             title: '探针',
             category: 'dev',
-            description: '我的服务器状态监控'
+            description: '服务器运行监控'
         },
         {
             url: 'https://check.lcean.com/',
@@ -84,7 +86,7 @@ const configData = {
             span: 'IP',
             title: '你是谁',
             category: 'dev',
-            description: 'IP 身份 · 出口分析 · 隐私泄露 · 指纹'
+            description: 'IP 与网络隐私检测'
         },
         {
             url: 'https://token.lcean.com/',
@@ -93,16 +95,16 @@ const configData = {
             span: 'Tokens',
             title: 'TokenTracker',
             category: 'dev',
-            description: 'AI 编码用量与成本追踪（自建云）'
+            description: 'AI 编码用量与开销'
         },
         {
             url: 'https://Github.lcean.com',
             alt: 'Github镜像加速',
             img_url: imageUrl('cards/github.webp'),
             span: 'Weblists',
-            title: 'Github',
+            title: 'GitHub',
             category: 'dev',
-            description: '部署的本地Github、Docker镜像加速'
+            description: '代码与容器镜像加速'
         },
         {
             url: 'https://www.lcean.com/Zd/unknown/The Useless Web.html',
@@ -111,7 +113,7 @@ const configData = {
             span: 'Unknown',
             title: '前往未知的网站',
             category: 'tools',
-            description: 'Let\'s go it!'
+            description: '随机打开一个网站'
         },
         {
             url: 'https://mail.lcean.com/',
@@ -120,7 +122,7 @@ const configData = {
             span: 'Unknown',
             title: '我的邮箱',
             category: 'tools',
-            description: 'GO'
+            description: '收发邮件'
         },
         {
             url: 'https://md.lcean.com/',
@@ -129,7 +131,7 @@ const configData = {
             span: '📝',
             title: '个人日记',
             category: 'life',
-            description: 'MkDocs'
+            description: 'MkDocs 个人记录'
         },
         {
             url: 'https://cd.lcean.com/',
@@ -165,7 +167,7 @@ const configData = {
             span: 'Img',
             title: '图书馆',
             category: 'life',
-            description: '默默看书'
+            description: '在线阅读'
         },
         {
             url: 'https://www.lcean.com/Zd/Sakuramain/index.html',
@@ -174,7 +176,7 @@ const configData = {
             span: 'CD️',
             title: '导航',
             category: 'tools',
-            description: '我的新导航'
+            description: '收藏的网站与工具'
         },
         {
             url: 'https://projects.lcean.com/',
@@ -182,9 +184,10 @@ const configData = {
             img_url: 'src/img/cards/projects.svg',
             span: 'Projects',
             title: '项目展厅',
+            featured: true,
             category: 'dev',
             passLanguage: true,
-            description: '项目、源码和 GitHub 贡献日历'
+            description: '开源项目与贡献日历'
         },
     ],
 

@@ -7,6 +7,7 @@ import worker, { parseContributions, serveContributions, verifyMaintenanceJWT, f
 import { classify, normalizePlans, orderRows, privateRepository } from "../projects/maintenance/model.mjs";
 import config from "../src/cfg/config.js";
 import { localizeTree, resolveLanguage, translate } from "../src/js/i18n.js";
+import { opening } from "../src/js/curtain.js";
 import { startHeroIntro } from "../src/js/hero-intro.js";
 
 const root = new URL("../", import.meta.url);
@@ -70,13 +71,13 @@ test("timeline records the landscape reveal and keeps previous milestones", asyn
     assert.equal(dates.length, 38);
 });
 
-test("hero shortcuts match the directory, with an accessible bilingual prompt", async () => {
+test("hero leads to the directory without duplicating the three bookmarked sites", async () => {
     const html = await read("index.html");
-    const shortcuts = html.match(/<nav class="hero-actions"[^]*?<\/nav>/)[0];
-    const expected = ["技术博客", "时光相册", "项目展厅"].map(title =>
-        config.weblists.find(item => item.title === title).url);
-    assert.deepEqual([...shortcuts.matchAll(/href="([^"]+)"/g)].map(m => m[1]), expected);
-    assert.match(shortcuts, /data-gallery-link/);
+    const hero = html.match(/<section class="hero"[^]*?<\/section>/)[0];
+    assert.doesNotMatch(hero, /href="https?:|hero-actions|data-gallery-link/);
+    assert.deepEqual(config.weblists.filter(site => site.featured).map(site => site.title),
+        ["技术博客", "时光相册", "项目展厅"]);
+    assert.equal(translate("精选站点", "en"), "Featured site");
     assert.equal(translate("浏览全部站点", "en"), "Browse all sites");
     assert.match(html, /class="explore-link" href="#directory"/);
 });
@@ -117,6 +118,32 @@ test("displayed version and documentation agree with the current release", async
         assert.ok((await read(file)).includes(`releases/tag/v${config.site.version}`));
     }
     assert.ok((await read("CHANGELOG.md")).includes(`(v${config.site.version})`));
+});
+
+test("the scroll opening reverses exactly, never stalls and preserves both anchors", () => {
+    assert.deepEqual(opening(-1), opening(0));
+    assert.deepEqual(opening(2), opening(1));
+    assert.equal(opening(0).travel, 0);
+    assert.equal(opening(1).travel, 1);
+    assert.equal(opening(0).opacity, 1);
+    assert.equal(opening(1).opacity, 0);
+    assert.equal(opening(0).lead, 0);
+    assert.equal(opening(1).lead, 0);
+    const frames = Array.from({ length: 101 }, (_, i) => opening(i / 100));
+    for (let i = 1; i < frames.length; i++) {
+        const now = frames[i], before = frames[i - 1];
+        assert.ok(now.travel > before.travel && now.opacity <= before.opacity);
+        assert.ok(now.verse <= now.opacity);
+        assert.ok(i / 100 + now.lead > (i - 1) / 100 + before.lead);
+    }
+    frames.reverse().forEach((frame, i) => assert.deepEqual(frame, opening((100 - i) / 100)));
+});
+
+test("all cover descriptions have English labels and concise text", () => {
+    for (const site of config.weblists) {
+        assert.doesNotMatch(translate(site.description, "en"), /[\p{Script=Han}]/u);
+        assert.ok(site.description.length <= 20);
+    }
 });
 
 test("homepage only arms the unroll for top-of-page visits with motion enabled", async () => {

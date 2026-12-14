@@ -1,6 +1,7 @@
-import configData from "../cfg/config.js?20261214v1";
-import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261214v1";
+import configData from "../cfg/config.js?20261214v3";
+import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261214v3";
 import { startHeroIntro } from "./hero-intro.js?20261129v1";
+import { createCurtain } from "./curtain.js?20261214v3";
 
 const state = {
     currentView: "directory",
@@ -30,7 +31,7 @@ const pageMap = {
         eyebrow: "About LceAn"
     },
     timeline: {
-        path: "./src/b_html/timeline.html?20261214v1",
+        path: "./src/b_html/timeline.html?20261214v3",
         title: "时间线",
         eyebrow: "Timeline"
     },
@@ -68,7 +69,6 @@ function applySiteConfig() {
     document.title = `${site.title} - 个人网站导航`;
     elements.metaAuthor.content = site.author;
     elements.metaDescription.content = site.description;
-
     elements.footerCopy.textContent = site.copyright;
     elements.footerRecord.textContent = site.beian;
 }
@@ -76,7 +76,7 @@ function applySiteConfig() {
 function updateCardLabels() {
     document.querySelectorAll(".nav-card").forEach((card) => {
         const item = configData.weblists[Number(card.dataset.index)];
-        const title = t(item.title);
+        const title = (item.featured ? t("精选站点") + " · " : "") + t(item.title);
         const description = t(item.description);
         if (item.passLanguage) {
             const url = new URL(item.url);
@@ -93,7 +93,6 @@ function applyLanguage() {
     elements.root.lang = language === "zh" ? "zh-CN" : "en";
     document.title = t(`${configData.site.title} - 个人网站导航`);
     localizeTree(elements.body, language);
-    document.querySelector("[data-gallery-link]").search = "?lang=" + language;
     document.querySelectorAll("[data-language]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
@@ -187,7 +186,7 @@ function createCard(item, index) {
     card.dataset.search = [item.title, item.description, translate(item.title, "en"),
         translate(item.description, "en"), item.url].join(" ").toLocaleLowerCase();
     card.dataset.index = String(index);
-    card.dataset.featured = String(index < 2);
+    card.dataset.wide = String(index < 2 || index >= configData.weblists.length - 2);
 
     const media = document.createElement("div");
     media.className = "card-media";
@@ -232,6 +231,14 @@ function createCard(item, index) {
     copy.append(title, description);
     media.append(image);
     card.append(media, copy);
+    if (item.featured) {
+        const mark = document.createElement("span");
+        mark.className = "card-mark";
+        mark.title = "精选站点";
+        mark.setAttribute("aria-hidden", "true");
+        mark.innerHTML = '<svg width="26" height="35" viewBox="0 0 26 35" fill="none"><path d="M0 0h26v32q0 3-3 1.5L13 28 3 33.5Q0 35 0 32Z" fill="currentColor"/><path d="m13 8 2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.6 5.2-.8Z" fill="#423b23"/></svg>';
+        card.append(mark);
+    }
     return card;
 }
 
@@ -243,7 +250,7 @@ function filterDirectory() {
         const matches = (state.category === "all" || card.dataset.category === state.category)
             && card.dataset.search.includes(query);
         card.hidden = !matches;
-        card.classList.toggle("is-featured", card.dataset.featured === "true" && !query && state.category === "all");
+        card.classList.toggle("is-wide", card.dataset.wide === "true" && !query && state.category === "all");
         if (matches) count++;
     });
     document.querySelectorAll("button[data-category]").forEach((button) => {
@@ -452,12 +459,16 @@ function initTheme() {
 function initHeaderReveal() {
     let animationFrame = 0;
     let resizeFrame = 0;
+    const hero = document.getElementById("home");
+    const curtain = createCurtain(hero, elements.directory.querySelector(".section-shell"));
     let revealThreshold = 86;
     let isHeaderVisible = null;
 
     const updateHeader = () => {
         animationFrame = 0;
-        const shouldReveal = state.currentView !== "directory" || window.scrollY > revealThreshold;
+        const y = window.scrollY;
+        curtain.paint(y);
+        const shouldReveal = y > revealThreshold;
 
         if (shouldReveal === isHeaderVisible) return;
         isHeaderVisible = shouldReveal;
@@ -473,8 +484,7 @@ function initHeaderReveal() {
 
     const recalculateThreshold = () => {
         resizeFrame = 0;
-        // Once the first language control scrolls away, its sticky counterpart takes over.
-        revealThreshold = document.querySelector(".hero-masthead").offsetHeight;
+        revealThreshold = curtain.measure();
         requestUpdate();
     };
 
@@ -486,6 +496,10 @@ function initHeaderReveal() {
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestRecalculation);
     window.addEventListener("pageshow", recalculateThreshold);
+    curtain.motion.addEventListener?.("change", requestRecalculation);
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(requestRecalculation).observe(hero);
+    }
     refreshHeader = requestUpdate;
     refreshHeaderLayout = requestRecalculation;
     recalculateThreshold();
@@ -530,20 +544,7 @@ function bindNavigation() {
     });
 }
 
-function startClock() {
-    const time = document.getElementById("shanghai-time");
-    const clock = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit"
-    });
-    function tick() {
-        time.textContent = clock.format(new Date());
-        setTimeout(tick, 60000 - Date.now() % 60000);
-    }
-    tick();
-}
-
 function init() {
-    startClock();
     applySiteConfig();
     initTheme();
     initLanguageControls();
