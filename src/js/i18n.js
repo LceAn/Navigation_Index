@@ -6,8 +6,12 @@ const english = {
     "时间线": "Timeline",
     "更多": "More",
     "我的导航页": "Personal journal",
-    "在技术与": "Between tech",
-    "生活之间": "and life",
+    "上海": "Shanghai",
+    "你好，我是": "Hello, I’m",
+    "做网络安全，也写小工具。": "I work in security and build little tools.",
+    "这里有我的技术笔记和沿途拍下的照片。": "Here are my notes and photos along the way.",
+    "常用站点": "Quick links",
+    "浏览全部站点": "Browse all sites",
     "你好，我是 LceAn。": "Hi, I'm LceAn.",
     "技术博客": "Tech Blog",
     "时光相册": "Photo Gallery",
@@ -32,7 +36,7 @@ const english = {
     "默默看书": "Quiet reading",
     "我的新导航": "My new navigation",
     "项目展厅": "Project Gallery",
-    "五个为日常而做的 GitHub 项目": "Five GitHub projects for everyday workflows",
+    "项目、源码和 GitHub 贡献日历": "Projects, source code and GitHub activity",
     "Let's go it!": "Let's go!",
     "生活": "Life",
     "开发": "Dev",
@@ -146,4 +150,3 @@ export function localizeTree(node, language) {
         node.childNodes.forEach((child) => localizeTree(child, language));
     }
 }
-

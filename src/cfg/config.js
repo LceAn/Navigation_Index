@@ -184,7 +184,7 @@ const configData = {
             title: '项目展厅',
             category: 'dev',
             passLanguage: true,
-            description: '五个为日常而做的 GitHub 项目'
+            description: '项目、源码和 GitHub 贡献日历'
         },
     ],
 

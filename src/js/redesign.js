@@ -1,5 +1,5 @@
-import configData from "../cfg/config.js?20261129v2";
-import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261129v1";
+import configData from "../cfg/config.js?20261214v1";
+import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261214v1";
 import { startHeroIntro } from "./hero-intro.js?20261129v1";
 
 const state = {
@@ -30,7 +30,7 @@ const pageMap = {
         eyebrow: "About LceAn"
     },
     timeline: {
-        path: "./src/b_html/timeline.html?20261129v2",
+        path: "./src/b_html/timeline.html?20261214v1",
         title: "时间线",
         eyebrow: "Timeline"
     },
@@ -47,7 +47,6 @@ const elements = {
     siteHeader: document.getElementById("site-header"),
     metaAuthor: document.getElementById("meta-author"),
     metaDescription: document.getElementById("meta-description"),
-    heroKicker: document.getElementById("hero-kicker"),
     directory: document.getElementById("directory"),
     directoryTitle: document.getElementById("directory-title"),
     sectionEyebrow: document.querySelector(".section-eyebrow"),
@@ -69,7 +68,7 @@ function applySiteConfig() {
     document.title = `${site.title} - 个人网站导航`;
     elements.metaAuthor.content = site.author;
     elements.metaDescription.content = site.description;
-    elements.heroKicker.textContent = site.subtitle;
+
     elements.footerCopy.textContent = site.copyright;
     elements.footerRecord.textContent = site.beian;
 }
@@ -94,6 +93,7 @@ function applyLanguage() {
     elements.root.lang = language === "zh" ? "zh-CN" : "en";
     document.title = t(`${configData.site.title} - 个人网站导航`);
     localizeTree(elements.body, language);
+    document.querySelector("[data-gallery-link]").search = "?lang=" + language;
     document.querySelectorAll("[data-language]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
@@ -220,11 +220,6 @@ function createCard(item, index) {
         image.hidden = true;
     }
 
-    const arrow = document.createElement("span");
-    arrow.className = "card-arrow";
-    arrow.textContent = "↗";
-    arrow.setAttribute("aria-hidden", "true");
-
     const copy = document.createElement("div");
     copy.className = "card-copy";
 
@@ -234,10 +229,7 @@ function createCard(item, index) {
     const description = document.createElement("p");
     description.textContent = item.description;
 
-    const heading = document.createElement("div");
-    heading.className = "card-heading";
-    heading.append(title, arrow);
-    copy.append(heading, description);
+    copy.append(title, description);
     media.append(image);
     card.append(media, copy);
     return card;
@@ -296,6 +288,16 @@ function renderDirectory({ shouldScroll = false } = {}) {
     grid.append(empty);
 
     elements.dynamicContent.replaceChildren(grid);
+    if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const arrival = new IntersectionObserver((entries) => {
+            for (const { target, isIntersecting } of entries) {
+                if (!isIntersecting) continue;
+                arrival.unobserve(target);
+                target.classList.add("arrived");
+            }
+        });
+        grid.querySelectorAll(".nav-card").forEach(card => arrival.observe(card));
+    }
     localizeTree(grid, language);
     updateCardLabels();
     filterDirectory();
@@ -528,7 +530,20 @@ function bindNavigation() {
     });
 }
 
+function startClock() {
+    const time = document.getElementById("shanghai-time");
+    const clock = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit"
+    });
+    function tick() {
+        time.textContent = clock.format(new Date());
+        setTimeout(tick, 60000 - Date.now() % 60000);
+    }
+    tick();
+}
+
 function init() {
+    startClock();
     applySiteConfig();
     initTheme();
     initLanguageControls();

@@ -20,12 +20,15 @@
     padding-block: clamp(39px, 6.5vw, 78px) clamp(24px, 3.5vw, 44px);
 }
 .activity-intro .eyebrow { margin-bottom: 14px; }
-.activity-intro h1 { font-size: clamp(2.25rem, 5vw, 3.65rem); }
+.activity-intro h1 { font-size: clamp(2.1rem, 4vw, 3rem); }
 .activity-intro h1 + p { margin: 14px 0 0; max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); }
 .activity-intro > a { flex: none; }
 .observatory {
-    padding: 22px 0 0;
-    border-block-start: 1px solid var(--line);
+    padding: clamp(16px, 2vw, 28px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px #10291a05;
     scroll-margin-top: 16px;
     min-width: 0;
 }
@@ -41,7 +44,7 @@
 .calendar-count { color: var(--accent); font-size: clamp(19px, 2.3vw, 27px); margin: 0; font-weight: 700; letter-spacing: -.02em; }
 .calendar-scroll { overflow-x: auto; margin-block: 20px 12px; padding: 4px 4px 9px; scrollbar-color: var(--line) transparent; }
 #calendar-grid {
-    --cell: clamp(11px, 1.12vw, 15px);
+    --cell: clamp(11px, 1.07vw, 15px);
     display: grid;
     grid-template-columns: repeat(var(--weeks), var(--cell));
     grid-template-rows: 18px repeat(7, var(--cell));

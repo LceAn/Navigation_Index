@@ -12,19 +12,24 @@
     <link rel="canonical" href="https://projects.lcean.com/">
     <link rel="icon" type="image/svg+xml" href="./mark.svg">
     <script src="./theme.js?v=20261207v2"></script>
-    <link rel="stylesheet" href="./studio.css?v=20261207">
+    <link rel="stylesheet" href="./studio.css?v=20261214">
+    <script defer src="./showroom.js?v=20261214"></script>
     <script defer src="./language.js?v=20261129v3"></script>
 </head>
 <body>
     <a class="skip" href="#work" data-en="Skip to projects">跳到项目列表</a>
     <header class="shell masthead">
-        <a class="brand" href="./" data-local-page>
+        <a class="brand" href="https://www.lcean.com/" data-home>
             <img src="./mark.svg" width="28" height="28" alt="">
             <span>LceAn<span class="brand-dot">.</span></span>
         </a>
         <nav class="masthead-nav" aria-label="Projects / 项目">
             <a href="./" data-local-page aria-current="page" data-en="Projects">项目展厅</a>
             <a href="./activity/" data-local-page data-en="Activity">活动总览</a>
+            <a href="./maintenance/" data-local-page>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
+                    <span data-en="Maintenance desk">项目维护台</span>
+                </a>
         </nav>
         <div class="masthead-actions">
             <div class="language" hidden>
@@ -42,33 +47,92 @@
         </div>
     </header>
     <main class="shell">
-        <section class="gallery-intro" aria-labelledby="intro">
-            <div class="hero-copy">
-                <p class="eyebrow" data-en="LceAn’s project gallery">LceAn 的项目展厅</p>
-                <h1 id="intro" data-en="Tools for everyday work.">给日常做的工具。</h1>
-                <p class="intro" data-en="A collection of tools I build and use, from keeping track of what I own to organizing what I read and understanding what I spend on AI.">从盘点手头的东西，到整理每天读到的内容、看清开发时的 AI 开销。这里收录我自己做、自己用的工具。</p>
+        <section class="showroom" aria-labelledby="intro">
+            <h1 id="intro" class="visually-hidden" data-en="Featured projects">精选项目</h1>
+            <div class="picker" role="group" aria-label="项目预览 / Project previews" hidden>
+                <button type="button" aria-controls="preview-tokens" aria-pressed="true" data-en="AI usage">用量统计</button>
+                <button type="button" aria-controls="preview-rss" aria-pressed="false" data-en="Feeds">订阅阅读</button>
+                <button type="button" aria-controls="preview-components" aria-pressed="false" data-en="Parts">器件库存</button>
             </div>
-            <nav class="jump-list" aria-labelledby="jump-heading">
-                <h2 id="jump-heading" data-en="On this site">快速入口</h2>
-                <a class="jump-repeat" href="#work">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
-                    <span data-en="Featured projects">精选项目</span><small data-en="Tools and source">工具与源码</small>
-                </a>
-                <a class="jump-repeat" href="./activity/" data-local-page>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4m8-4v4m-7 6h2m2 0h2m-6 3h2"/></svg>
-                    <span data-en="Activity">活动总览</span><small data-en="GitHub calendar">GitHub 日历</small>
-                </a>
-                <a href="./maintenance/" data-local-page>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
-                    <span data-en="Maintenance desk">项目维护台</span><small data-en="Owner only">需登录</small>
-                </a>
-            </nav>
+            <div class="exhibits" aria-live="polite">
+                <section id="preview-tokens" class="exhibit">
+                    <div class="project-story">
+                        <h2 data-en="TokenTracker">TokenTracker</h2>
+                        <p data-en="How many tokens did this week’s coding cost? Compare daily usage and spending across models to see what drove a spike.">这周写代码用了多少 Token？按天看用量，再对照不同模型的开销，找到花费最高的那一天。</p>
+                        <div class="story-links">
+                            <a class="source" href="#tokens" data-source="tokens" data-en="View project">查看项目</a>
+                            <a href="#work" data-en="All projects">全部项目</a>
+                        </div>
+                    </div>
+                    <div class="stage" aria-hidden="true">
+                        <div class="demo">
+                            <div class="window-bar"><i></i><strong data-en="Coding usage">AI 编码用量</strong><span data-en="Sample data">示例数据</span></div>
+                            <div class="demo-body">
+                                <div class="usage-summary">
+                                    <div><span data-en="Tokens this week">本周 Token 用量</span><b>2,486,120</b></div>
+                                    <div><span data-en="Estimated cost">预估花费</span><b>$ 34.68</b></div>
+                                </div>
+                                <svg class="chart" viewBox="0 0 540 132" preserveAspectRatio="none" fill="none">
+                                    <path stroke="var(--line)" stroke-dasharray="3 4" d="M0 18H540M0 56H540M0 94H540M0 131H540"/>
+                                    <path stroke="var(--lavender)" stroke-width="2.4" d="M0 109Q20 76 45 91T90 110T135 76T180 84T225 89T270 56T315 81T360 91T405 67T450 74T495 88T540 70"/>
+                                    <path class="trace" pathLength="1" stroke="currentColor" stroke-width="3.3" d="M0 83C40 75 46 105 90 76S145 9 180 42S228 115 270 84S310 28 360 48S423 77 450 30S499 60 540 43"/>
+                                    <path d="M450 30V132" stroke="currentColor" stroke-dasharray="3 4"/>
+                                    <circle cx="450" cy="30" r="9" fill="currentColor" opacity=".16"/><circle cx="450" cy="30" r="5" fill="currentColor" stroke="var(--surface)" stroke-width="2"/>
+                                </svg>
+                                <div class="week"><span data-en="Mon">周一</span><span data-en="Tue">周二</span><span data-en="Wed">周三</span><span data-en="Thu">周四</span><span data-en="Fri">周五</span><span data-en="Sat">周六</span><span data-en="Sun">周日</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="preview-rss" class="exhibit" hidden>
+                    <div class="project-story">
+                        <h2 data-en="RSS Reader">RSS 阅读器</h2>
+                        <p data-en="Read updates from different sites in one inbox. Choose keywords to get notified when a matching article appears.">把散落在不同网站的更新收进同一个收件箱。设好标题关键词，只在关心的文章发布时收到提醒。</p>
+                        <div class="story-links">
+                            <a class="source" href="#rss" data-source="rss" data-en="View project">查看项目</a>
+                            <a href="#work" data-en="All projects">全部项目</a>
+                        </div>
+                    </div>
+                    <div class="stage" aria-hidden="true">
+                        <div class="demo">
+                            <div class="window-bar"><i></i><strong data-en="My feeds">我的订阅</strong><span data-en="Sample data">示例数据</span></div>
+                            <div class="demo-body">
+                                <strong class="demo-title" data-en="Today’s reading">今日阅读</strong>
+                                <div class="sample-row"><i>D</i><div><b data-en="Type notes on spacing">中文排版里的留白</b><small data-en="Design notes">设计笔记</small></div><span>09:40</span></div>
+                                <div class="sample-row"><i>G</i><div><b data-en="GitHub CLI 2.0">GitHub CLI 2.0</b><small data-en="GitHub">GitHub</small></div><span>08:25</span></div>
+                                <div class="sample-row"><i>W</i><div><b data-en="Scroll animations in CSS">CSS 的滚动动画</b><small data-en="WebKit">WebKit</small></div><span>07:10</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="preview-components" class="exhibit" hidden>
+                    <div class="project-story">
+                        <h2 data-en="Parts inventory">电子器件看板</h2>
+                        <p data-en="Check the parts drawer before soldering a board. Look up a model and see what’s on hand before ordering more.">焊板子前，先查一查手头的零件。按型号找到对应器件，核对库存，少下一次重复的采购单。</p>
+                        <div class="story-links">
+                            <a class="source" href="#components" data-source="components" data-en="View project">查看项目</a>
+                            <a href="#work" data-en="All projects">全部项目</a>
+                        </div>
+                    </div>
+                    <div class="stage" aria-hidden="true">
+                        <div class="demo">
+                            <div class="window-bar"><i></i><strong data-en="Inventory">元器件清单</strong><span data-en="Sample data">示例数据</span></div>
+                            <div class="demo-body">
+                                <strong class="demo-title" data-en="Stock by model">器件库存</strong>
+                                <div class="sample-row"><i>IC</i><div><b>ESP32-C3</b><small data-en="Microcontroller">主控芯片</small></div><span class="stock"><i style="width:18%"></i></span><span>18</span></div>
+                                <div class="sample-row"><i>R</i><div><b>10 kΩ</b><small data-en="SMD resistor">贴片电阻</small></div><span class="stock"><i style="width:82%"></i></span><span>82</span></div>
+                                <div class="sample-row"><i>C</i><div><b>100 nF</b><small data-en="Ceramic capacitor">陶瓷电容</small></div><span class="stock"><i style="width:45%"></i></span><span>45</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
         </section>
 
         <section class="collection" id="work" aria-labelledby="work-title" tabindex="-1">
             <div class="collection-head">
                 <div>
-                    <h2 id="work-title" data-en="Selected projects">精选项目</h2>
+                    <h2 id="work-title" data-en="All projects">全部项目</h2>
                 </div>
                 <a class="profile" href="./activity/#repositories" data-local-page data-en="All public repositories">全部公开仓库</a>
             </div>
@@ -78,7 +142,7 @@
                     <div class="project-copy">
                         <p class="category" data-en="PERSONAL INVENTORY">个人管理</p>
                         <h3 data-en="Personal Asset Manager">个人资产管理</h3>
-                        <p data-en="Keep an inventory of the things you own, so you can find and review them without digging through scattered notes.">给手头的东西建一份清单。需要查找或盘点时，不用再翻散落的笔记。</p>
+                        <p data-en="Keep an inventory of the things you own, so you can find and review them without digging through scattered notes.">给日常物品建档，方便查找和定期盘点。</p>
                         <span class="availability" data-en="Source not public">源码暂未公开</span>
                     </div>
                 </article>
@@ -96,7 +160,7 @@
                     <div class="project-copy">
                         <p class="category" data-en="COMPONENT INVENTORY">器件库存</p>
                         <h3 data-en="Electronics Dashboard">电子器件看板</h3>
-                        <p data-en="Look up parts by model and keep track of available stock in one place.">按型号查找器件，把有哪些零件、还剩多少集中在一处看。</p>
+                        <p data-en="Look up parts by model and keep track of available stock in one place.">按型号查询零件，核对手头的库存。</p>
                         <a class="project-link" href="https://github.com/LceAn/BOT_list" data-en="View repository">查看仓库</a>
                     </div>
                 </article>

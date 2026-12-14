@@ -66,8 +66,32 @@ test("all local homepage source references resolve", async () => {
 test("timeline records the landscape reveal and keeps previous milestones", async () => {
     const timeline = await read("src/b_html/timeline.html");
     const dates = [...timeline.matchAll(/datetime="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(dates.slice(0, 9), ["2026-11-29", "2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
-    assert.equal(dates.length, 35);
+    assert.deepEqual(dates.slice(0, 12), ["2026-12-14", "2026-12-07", "2026-11-30", "2026-11-29", "2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
+    assert.equal(dates.length, 38);
+});
+
+test("hero shortcuts match the directory, with an accessible bilingual prompt", async () => {
+    const html = await read("index.html");
+    const shortcuts = html.match(/<nav class="hero-actions"[^]*?<\/nav>/)[0];
+    const expected = ["技术博客", "时光相册", "项目展厅"].map(title =>
+        config.weblists.find(item => item.title === title).url);
+    assert.deepEqual([...shortcuts.matchAll(/href="([^"]+)"/g)].map(m => m[1]), expected);
+    assert.match(shortcuts, /data-gallery-link/);
+    assert.equal(translate("浏览全部站点", "en"), "Browse all sites");
+    assert.match(html, /class="explore-link" href="#directory"/);
+});
+
+test("each gallery preview has an example label and a public catalogue link", async () => {
+    const html = await read("projects/index.html");
+    const keys = [...html.matchAll(/aria-controls="preview-([\w-]+)"/g)].map(m => m[1]);
+    assert.deepEqual(keys, ["tokens", "rss", "components"]);
+    for (const key of keys) {
+        const preview = html.split('id="preview-' + key + '"')[1].split("</section>")[0];
+        assert.ok(preview.includes('data-source="' + key + '"'));
+        assert.match(preview, /data-en="Sample data">示例数据</);
+        const entry = html.split('id="' + key + '"')[1].split("</article>")[0];
+        assert.match(entry, /class="project-link" href="https:\/\/github\.com\/LceAn\//);
+    }
 });
 
 test("homepage IDs are unique and required controls exist", async () => {
