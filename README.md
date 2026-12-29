@@ -1,205 +1,184 @@
 # Navigation Index
 
 [![Version](https://img.shields.io/badge/Version-1.8.1-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.8.1)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/预览-lcean.com-5e6ad2)](https://www.lcean.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-www.lcean.com-5e6ad2)](https://www.lcean.com)
 
-> 🌐 在线预览：**[https://www.lcean.com](https://www.lcean.com)**
+English · [简体中文](README.zh-CN.md)
 
-**个人网站导航入口页** — 以暖纸白、灰绿与山水笔触呈现个人数字花园。当前版本采用轻量四列导航和手机图文列表，保留原始图片、全高山水与每日诗句。
+**Personal website navigation landing page.** A quiet digital garden set in warm paper tones, with a full-height brush-edged landscape and a daily poem. One configuration file drives the site cards, categories and feature toggles, so the page can be forked and personalised without touching the layout code. It is plain static HTML, CSS and JavaScript with no build step, and switches between Chinese and English in place.
 
-[项目展厅](https://projects.lcean.com/)独立部署在 Cloudflare Pages，源码位于 `projects/`，可直接作为静态站点发布。
+Live demo: [https://www.lcean.com](https://www.lcean.com). The [Project Gallery](https://projects.lcean.com/?lang=en) is a separate static site deployed from `projects/` on Cloudflare Pages.
 
-[English](./README.en.md)
+## Preview
 
----
+Desktop view:
 
-## ✨ 功能特性
+![Desktop preview](https://github.com/user-attachments/assets/5bd0b4cb-1c81-4d21-88d6-2223de6a6526)
 
-### 🎨 设计系统
-- **现代化视觉** — 参考 Linear / Vercel / Notion / Apple 设计语言
-- **双主题** — 白色 + 暗色模式，CSS 变量体系驱动一键切换
-- **字体系统** — Inter（正文）+ JetBrains Mono（代码），Google Fonts CDN
-- **统一强调色** — 紫蓝 `#5e6ad2`，避免多色干扰
+Mobile view:
 
-### 🖼️ 卡片系统
-- **三级 Fallback** — 卡片背景图片自动降级：`img_url 指定图片` → `Bing 随机壁纸` → `炫彩渐变`
-- **指定图片** — 在 config.js 中为每张卡片配置 `img_url` 字段，优先级最高
-- **Bing 壁纸** — `img_url` 加载失败时，自动加载 Bing 随机历史壁纸（2020 年至今）
-- **炫彩渐变** — Bing 也失败时，使用 14 种预设渐变配色作为兜底
-- **逐个弹出动画** — 卡片加载完成后依次弹出，每张间隔 60ms，弹性缓动
-- **交互特效** — hover 上浮 + 阴影加深 + 边框高亮 + 图片缩放
+![Mobile preview](https://github.com/user-attachments/assets/4518165b-347f-407b-be0b-f48153b49937)
 
-### 🌙 暗色模式
-- 完整暗色阶梯：`#08090a` → `#0f1011` → `#191a1b` → `#28282c`
-- 导航栏、内容区、卡片、Footer 全部适配
-- 卡片文字白色 + 阴影，保证暗底可读性
+Night mode:
 
-### 📋 其他功能
-- **卡片扫光特效** — 可配置开关
-- **今日诗词** — 滚动显示（jinrishici API）
-- **樱花飘落** — 可配置开关
-- **时间线页面** — 网站发展历程
-- **关于页面** — 个人信息 + 荣誉成就
-- **侧边按钮** — 回到顶部、GitHub 等
-- **全设备响应式** — 桌面端 / 移动端自适应
+![Night mode](https://github.com/user-attachments/assets/10d05248-0709-4aa7-a09c-6283603884fe)
 
----
+## Features
 
-## 🛠️ 技术栈
+- Bilingual interface: Chinese and English switch in place without reloading; the browser language is detected automatically, `?lang=zh` or `?lang=en` overrides it, and the choice is saved in `localStorage`.
+- Day and night themes: one-click toggle with the preference remembered; the landscape artwork and the whole colour palette follow the active theme.
+- Scroll-opened hero: the brush-edged landscape unfolds with scrolling and reverses cleanly; `prefers-reduced-motion` skips the animation.
+- Config-driven cards: 16 destinations grouped into Life, Dev and Tools, with optional `featured` highlighting; the first two and last two cards are rendered wide.
+- Resilient images: if the remote image host fails, a card falls back to the bundled local copy under `src/img/cards/`, then to a six-tone gradient background.
+- Instant search and category filters: client-side filtering across card titles, descriptions, translated labels and URLs.
+- Ambient widgets: daily poem (jinrishici API), visitor count (busuanzi) and visitor IP display, each controlled by a key in `config.features`.
+- Sub-pages and extras: About, Timeline and More pages, a 404 page, and the standalone Project Gallery source in `projects/`.
 
-| 技术 | 说明 |
-|------|------|
-| **HTML** | 语义化结构 + Handlebars 模板 |
-| **CSS** | CSS 变量体系 + Tailwind 工具类 |
-| **JavaScript** | jQuery + Handlebars 模板引擎 |
-| **Font Awesome** | 图标库 |
+## Tech Stack
 
----
+| Layer | What it uses |
+| --- | --- |
+| Markup | HTML5 with a small translation layer in `src/js/i18n.js` |
+| Styling | Plain CSS with custom properties for day/night palettes (`src/css/garden.css`, `src/css/redesign.css`) and a local icon font (`src/css/iconfont.css`) |
+| Scripts | Native JavaScript ES modules: `redesign.js`, `i18n.js`, `hero-intro.js`, `curtain.js`; no framework and no build step |
+| Fonts | Google Fonts (Inter, Noto Serif SC) plus the bundled typefaces in `src/ttf/` |
+| Tests | Node.js built-in test runner |
 
-## 📁 项目结构
+## Project Structure
 
 ```
 Navigation_Index/
-├── index.html              # 主页面
-├── 404.html                # 404 页面
-├── CHANGELOG.md            # 更新日志
+├── index.html              # Main page
+├── 404.html                # 404 page
 ├── src/
 │   ├── cfg/
-│   │   ├── config.js       # ⭐ 主配置文件（改这个）
-│   │   └── CONFIG.md       # 配置说明
-│   ├── css/
-│   │   ├── styles.css      # 卡片样式 + 暗色模式
-│   │   ├── index.css       # 全局样式 + CSS 变量
-│   │   └── button.css      # 按钮样式
-│   ├── js/
-│   │   ├── light_eveing.js # 核心逻辑（渲染/主题切换/渐变）
-│   │   └── ...
-│   ├── b_html/             # 子页面（关于/时间线/更多）
-│   ├── img/                # 图片资源
-│   └── ttf/                # 自定义字体
-└── src/img/                # 图片资源
+│   │   ├── config.js       # Main configuration (edit this)
+│   │   └── CONFIG.md       # Configuration reference (Chinese)
+│   ├── css/                # Stylesheets and icon font
+│   ├── js/                 # Front-end modules (redesign.js, i18n.js, curtain.js, ...)
+│   ├── b_html/             # Sub-pages: about, timeline, more
+│   ├── img/                # Images and card artwork
+│   └── ttf/                # Bundled typefaces
+├── projects/               # Project Gallery static site (Cloudflare Pages)
+├── scripts/                # Maintenance scripts for the gallery
+├── tests/                  # Node test suite
+├── Zd/                     # Standalone extra pages
+├── CHANGELOG.md
+├── ROADMAP.md
+└── LICENSE
 ```
 
----
+## Quick Start
 
-## 🚀 快速开始
-
-### 克隆部署
+The page uses ES modules, so serve it over HTTP rather than opening `index.html` from the filesystem.
 
 ```bash
 git clone https://github.com/LceAn/Navigation_Index.git
 cd Navigation_Index
-# 用任意静态服务器打开，或直接用 Live Server 等 IDE 插件
+python3 -m http.server 8000
 ```
+
+Open `http://localhost:8000`. Any static file server works.
 
 ### GitHub Pages
 
-1. Fork 本仓库
-2. **Settings** → **Pages** → 选择 **main** 分支
-3. 部署在 `https://yourusername.github.io/Navigation_Index`
+1. Fork this repository (or push it to your own GitHub repository).
+2. Go to **Settings** → **Pages** and set **Source** to **Deploy from a branch**.
+3. Choose the `main` branch and the `/` (root) folder, then save.
+4. The site is published at `https://yourusername.github.io/Navigation_Index`.
 
 ### Docker
 
 ```bash
-docker run -d -p 80:80 -v $(pwd):/usr/share/nginx/html nginx:alpine
+docker run -d -p 80:80 -v "$(pwd):/usr/share/nginx/html:ro" nginx:alpine
 ```
 
----
+Open `http://localhost`. The repository root is mounted read-only; rebuild or restart the container after changing files.
 
-## ⚙️ 配置指南
+## Configuration
 
-所有配置在 `src/cfg/config.js`，修改后保存即生效。详见 [CONFIG.md](./src/cfg/CONFIG.md)。
+All options live in `src/cfg/config.js`; save the file and reload the page. The full field reference (in Chinese) is in [src/cfg/CONFIG.md](src/cfg/CONFIG.md).
 
-### 快速上手
+### `site`
 
-**站点信息：**
-```javascript
-site: {
-    title: '你的名字',
-    description: '站点描述',
-    subtitle: '导航页标题',    // "我的导航页"
-    welcome: '欢迎语',        // "欢迎访问"
-    intro: '自我介绍',        // "嘿，我是XXX"
-    homepage: 'https://yourdomain.com',
-}
-```
+| Field | Purpose |
+| --- | --- |
+| `title` | Browser tab title and brand name |
+| `description` | Page description used for SEO and social previews |
+| `author` | Author name |
+| `subtitle`, `welcome`, `intro` | Hero heading, welcome line and short introduction |
+| `homepage` | Site URL linked in the footer |
+| `beian` | ICP filing number shown in the footer |
+| `copyright` | Footer copyright line; the year is completed automatically |
+| `githubRepo` | GitHub repository URL used by the footer and version check |
+| `version` | Current site version shown on the About page |
 
-**功能开关：**
-```javascript
-features: {
-    sakura: false,       // 樱花飘落
-    scanLight: true,     // 卡片扫光
-    poetry: true,        // 今日诗词
-    showIP: true,        // 显示访客IP
-}
-```
+### `features`
 
-**添加导航卡片：**
+| Key | Default | Effect |
+| --- | --- | --- |
+| `poetry` | `true` | Shows the daily poem loaded from the jinrishici API |
+| `showIP` | `true` | Shows the visitor's IP address in the footer |
+| `visitorCount` | `true` | Shows the busuanzi visitor counter in the footer |
+
+`sakura` and `scanLight` are also present in `config.features` for legacy compatibility; the current page does not load those two effects.
+
+### `weblists`
+
+Each entry in `weblists` renders one card. `url`, `title` and `description` are shown on the card; `img_url` is the cover image; `alt` is its alternative text; `span` is the small corner label; `category` is one of `life`, `dev`, `tools`; `featured: true` adds the featured mark. Add an object to the array to add a card.
+
 ```javascript
 weblists: [
     {
-        url: 'https://your-site.com',
-        title: '站点名称',
-        description: '站点描述',
-        alt: '图片描述',
-        img_url: 'https://example.com/thumb.jpg',
-        span: '标签文字'
-    }
+        url: 'https://example.com',
+        alt: 'Example',
+        img_url: 'https://example.com/thumb.webp',
+        span: 'Tools',
+        title: 'Example',
+        description: 'Short description',
+        category: 'tools',
+        featured: false,
+    },
 ]
 ```
 
----
+`sidebarButtons` defines the floating buttons in the lower-right corner (`scrollToTop` or `goToLink` with an `href`), and `websites` holds shared entries read by the standalone pages under `Zd/`.
 
-## ❓ 常见问题
+## Testing
 
-| 问题 | 解决方案 |
-|------|---------|
-| 修改配置不生效 | 强制刷新 `Ctrl+Shift+R`，或清除浏览器缓存 |
-| 卡片图片显示渐变 | 正常行为，图片加载失败的降级顺序：img_url → Bing 壁纸 → 炫彩渐变 |
-| 夜间模式部分区域白色 | Tailwind 的 `bg-white` 需要手动覆盖，已在 CSS 中处理 |
-| Logo 不显示 | 替换 `src/img/logoTM.png` 或修改 config 中的 `logo` 路径 |
+```bash
+node --test tests/navigation.test.mjs
+```
 
----
+The suite checks the configuration and card data, local asset references, the bilingual dictionary, the curtain and hero animation math, and that the version badge in this README matches the release tag.
 
-## 📱 浏览器支持
+## Browser Support
 
-Chrome ✅ | Firefox ✅ | Safari ✅ | Edge ✅ | iOS Safari ✅ | Android Chrome ✅
+| Browser | Support |
+| --- | --- |
+| Chrome, Edge (desktop and Android) | Supported |
+| Firefox (desktop) | Supported |
+| Safari (macOS and iOS) | Supported |
 
----
+## Documentation
 
-## 📝 更新日志
+- [CHANGELOG.md](CHANGELOG.md) — release history
+- [ROADMAP.md](ROADMAP.md) — future content and engineering plans (Chinese)
+- [src/cfg/CONFIG.md](src/cfg/CONFIG.md) — configuration reference (Chinese)
+- [LICENSE](LICENSE) — MIT license text
 
-详见 [CHANGELOG.md](./CHANGELOG.md) | [Releases](https://github.com/LceAn/Navigation_Index/releases)
+## License
 
----
+MIT — see [LICENSE](LICENSE).
 
-## 📄 许可证
+## Contributing
 
-[MIT License](LICENSE)
+Issues and pull requests are welcome. For visual changes, please attach a screenshot.
 
----
+## Contact
 
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
----
-
-## 📞 联系
-
-- **GitHub:** [@LceAn](https://github.com/LceAn)
-- **邮箱:** admin@lcean.com
-- **博客:** https://ae.lcean.com/
-- **导航站:** https://www.lcean.com/
-
----
-
-⭐️ 觉得不错的话给个 Star 吧！
-
----
-
-## 📄 文档
-
-- [CHANGELOG.md](CHANGELOG.md) — 更新记录
-- [ROADMAP.md](ROADMAP.md) — 未来更新计划
+- GitHub: [@LceAn](https://github.com/LceAn)
+- Email: admin@lcean.com
+- Blog: https://ae.lcean.com/
+- Site: https://www.lcean.com/

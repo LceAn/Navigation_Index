@@ -168,7 +168,7 @@
 | 项目 | 说明 |
 |------|------|
 | **ROADMAP** | 新增 ROADMAP.md，记录站点后续内容与功能计划 |
-| **文档索引** | README.md / README.en.md 增加「文档」入口 |
+| **文档索引** | README.md / README.zh-CN.md 增加「文档」入口 |
 | **范围** | 仅文档变更，页面代码、样式与资源未改动 |
 
 
@@ -340,7 +340,7 @@
 
 | 项目 | 说明 | 提交 |
 |------|------|------|
-| **README 中英文分离** | 默认中文 `README.md`，英文 `README.en.md` | `8db6dee` |
+| **README 中英文分离** | 中文 `README.zh-CN.md`，英文 `README.md` | `8db6dee` |
 | **CHANGELOG.md 创建** | 更新日志记录 | `849218a` |
 | **CONFIG.md** | 配置说明文档 | `c42fbfc` |
 
