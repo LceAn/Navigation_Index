@@ -1,4 +1,5 @@
-import { owner, dayOf, addDays, classify, orderRows, normalizePlan, normalizePlans, privateRepository } from "./model.mjs?v=1";
+import { catalogue } from "../activity/products.js?v=20261231";
+import { owner, dayOf, addDays, classify, orderRows, normalizePlan, normalizePlans, privateRepository, productStatus } from "./model.mjs?v=20261231";
 
 const get = id => document.getElementById(id);
 const tr = (zh, en) => document.documentElement.lang === "en" ? en : zh;
@@ -102,8 +103,8 @@ function openPlan(row) {
 function render() {
     renderSync();
     const today = dayOf();
-    const rows = orderRows(repositories().map(repo => ({ repo, ...classify(repo, plans[repo.id], today) })));
-    const counts = { due: 0, soon: 0, ok: 0, inactive: 0, all: rows.length };
+    const rows = orderRows(repositories().map(repo => ({ repo, ...classify(repo, plans[repo.id], today), ...productStatus(repo, catalogue) })));
+    const counts = { due: 0, soon: 0, ok: 0, inactive: 0, missing: rows.filter(row => row.missing).length, all: rows.length };
     for (const row of rows) counts[row.status]++;
     for (const filterButton of get("desk-tabs").querySelectorAll("button[data-filter]")) {
         const key = filterButton.dataset.filter;
@@ -111,8 +112,9 @@ function render() {
         filterButton.setAttribute("aria-pressed", String(key === filter));
     }
     const q = get("desk-search").value.trim().toLowerCase();
-    const visible = rows.filter(({ repo, status, plan }) => (filter === "all" || filter === status)
-        && (repo.name.toLowerCase().includes(q) || plan.note.toLowerCase().includes(q)));
+    const visible = rows.filter(({ repo, status, plan, missing, product }) =>
+        (filter === "all" || filter === status || (filter === "missing" && missing))
+        && [repo.name, plan.note, product?.name, ...(product?.kind || [])].some(text => text?.toLowerCase().includes(q)));
     const list = document.createDocumentFragment();
     for (const row of visible) {
         const li = element("li", null, "desk-row");
@@ -128,10 +130,20 @@ function render() {
         edit.type = "button";
         edit.setAttribute("aria-label", `${row.repo.name} · ${edit.textContent}`);
         edit.addEventListener("click", () => openPlan(row));
-        const link = element("a", tr("查看项目", "Open project"), "profile");
-        link.href = row.repo.name === "solve-ai-ctf" ? `../?lang=${tr("zh", "en")}#solve-ai-ctf`
-            : `https://github.com/${owner}/${encodeURIComponent(row.repo.name)}`;
-        actions.append(edit, link);
+        actions.append(edit);
+        if (row.product) {
+            const page = element("a", tr("产品介绍", "Product page"), "product-info");
+            page.href = `../products/${row.product.slug}/?lang=${tr("zh", "en")}`;
+            page.setAttribute("aria-label", row.repo.name + " · " + page.textContent);
+            actions.append(page);
+        }
+        if (!row.repo.disabled) {
+            const link = element("a", "GitHub", "profile");
+            link.href = `https://github.com/${owner}/${encodeURIComponent(row.repo.name)}`;
+            link.setAttribute("aria-label", row.repo.name + " · GitHub");
+            link.referrerPolicy = "no-referrer";
+            actions.append(link);
+        }
         li.append(content, actions);
         list.append(li);
     }
@@ -141,6 +153,7 @@ function render() {
         : publicState === "loading" && !rows.length ? tr("正在加载项目……", "Loading projects…")
         : !rows.length ? tr("没有可用的仓库数据。", "No repository data available.")
         : q ? tr("找不到匹配项；也可以切换到「全部」。", "No match. Try the All filter.")
+        : filter === "missing" ? tr("当前公开清单没有待补的产品介绍。", "No missing pages in the current public list.")
         : filter === "due" ? tr("当前没有到期的回访。", "No reviews due.")
         : tr("这个状态下没有仓库。", "No repositories in this status.");
 }
@@ -167,7 +180,7 @@ async function refreshPublic() {
     } catch {
         try {
             if (!publicRows.length) {
-                const response = await fetch("./snapshot.json?v=1", { signal: AbortSignal.timeout(8_000) });
+                const response = await fetch("./snapshot.json?v=20261231", { signal: AbortSignal.timeout(8_000) });
                 if (!response.ok) throw new Error();
                 const data = await response.json();
                 if (!validPublicData(data)) throw new Error();

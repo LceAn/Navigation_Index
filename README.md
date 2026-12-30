@@ -8,7 +8,7 @@ English · [简体中文](README.zh-CN.md)
 
 **Personal website navigation landing page.** A quiet digital garden set in warm paper tones, with a full-height brush-edged landscape and a daily poem. One configuration file drives the site cards, categories and feature toggles, so the page can be forked and personalised without touching the layout code. It is plain static HTML, CSS and JavaScript with no build step, and switches between Chinese and English in place.
 
-Live demo: [https://www.lcean.com](https://www.lcean.com). The [Project Gallery](https://projects.lcean.com/?lang=en) is a separate static site deployed from `projects/` on Cloudflare Pages.
+Live demo: [https://www.lcean.com](https://www.lcean.com). The [Project Gallery](https://projects.lcean.com/?lang=en) is a separate static site deployed from `projects/` on Cloudflare Pages. See the [product studio guide](scripts/README.gallery.md) for bilingual product pages, the offline preview and the maintenance desk.
 
 ## Preview
 

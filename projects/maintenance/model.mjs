@@ -74,3 +74,13 @@ export function privateRepository(row) {
         openWork: Number.isSafeInteger(row.open_issues_count) && row.open_issues_count >= 0 ? row.open_issues_count : null
     };
 }
+
+// Compare the owner's GitHub list with the static public catalogue locally.
+// Private and disabled rows must never produce a product URL or a missing-page task.
+export function productStatus(repo, catalogue) {
+    if (repo.private !== false || repo.disabled || repo.name.toLowerCase() === owner.toLowerCase()) {
+        return { product: null, missing: false };
+    }
+    const product = Object.hasOwn(catalogue, repo.name) ? catalogue[repo.name] : null;
+    return { product, missing: !product && !repo.archived };
+}

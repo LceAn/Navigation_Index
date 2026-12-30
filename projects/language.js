@@ -30,9 +30,10 @@
             const language = button.dataset.lang;
             setLanguage(language);
             try { localStorage.setItem("projectLang", language); } catch { /* Storage is optional. */ }
-            url.searchParams.set("lang", language);
-            url.hash = location.hash;
-            history.replaceState(null, "", url);
+            const current = new URL(location.href);
+            current.searchParams.set("lang", language);
+            // Some browsers do not allow file: previews to replace history.
+            try { history.replaceState(history.state, "", current); } catch { /* The translated links still work. */ }
         });
     }
 })();

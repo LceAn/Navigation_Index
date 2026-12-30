@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Solve AI CTF · CTF workbench · LceAn">Solve AI CTF · CTF 竞赛工作台 · LceAn</title>
+    <meta name="description" content="把比赛题目、过程记录与赛后复盘串成一条时间线。重新打开一道题，还能知道当时为什么做了这个选择。">
+    <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Solve AI CTF · CTF 竞赛工作台 · LceAn">
+    <meta property="og:description" content="把比赛题目、过程记录与赛后复盘串成一条时间线。重新打开一道题，还能知道当时为什么做了这个选择。">
+    <meta property="og:url" content="https://projects.lcean.com/products/solve-ai-ctf/">
+    <meta property="og:image" content="https://projects.lcean.com/art/flag.webp">
+    <link rel="canonical" href="https://projects.lcean.com/products/solve-ai-ctf/">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <script src="../../theme.js?v=20261231"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <script defer src="../../language.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231"></script>
+</head>
+<body class="detail violet">
+    <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
+    <header class="shell masthead">
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <nav class="masthead-nav" aria-label="Products / 产品">
+            <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
+            <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+            <a href="../../maintenance/" data-local-page><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm6 5v2"/></svg><span data-en="Maintenance">维护台</span></a>
+        </nav>
+        <div class="masthead-actions">
+            <div class="language" hidden>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="true">中</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="切换到夜间模式" hidden><svg class="glyph theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="glyph theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.2 9.2 0 0 1-11-11A9.2 9.2 0 1 0 21 14ZM18 3v5m-2.5-2.5h5"/></svg></button>
+        </div>
+    </header>
+    <main>
+    <div class="shell">
+        <div class="breadcrumbs">
+            <a href="../../#solve-ai-ctf" data-local-page data-en="Products">全部产品</a>
+            <span>/</span><span data-en="Developer">开发工具</span>
+            <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
+            <span class="sr" role="status" id="copy-status"></span>
+        </div>
+        <section class="product-hero">
+            <div class="pitch">
+        <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg><span>Web · Docker</span><i></i><span data-en="CTF workbench">CTF 竞赛工作台</span></div>
+        <h1>Solve AI CTF</h1>
+        <p class="promise" data-en="Keep the reasoning after the contest.">比赛结束，思路还在。</p>
+        <p class="summary" data-en="Keep challenge notes, decisions and post-contest reviews on one timeline. Revisit the reasoning behind each choice.">把比赛题目、过程记录与赛后复盘串成一条时间线。重新打开一道题，还能知道当时为什么做了这个选择。</p>
+        <div class="ctas"><a class="pill" href="https://github.com/LceAn/solve-ai-ctf#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/solve-ai-ctf" data-en="Source code">GitHub 源码</a></div>
+    </div>
+            <div class="sculpture-view art-flag">
+        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/flag.webp">
+        <div class="glance glass">
+            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg><span data-en="Contest journal">赛后记录</span><small data-en="Sample data">示例数据</small></div>
+            <div><strong>3</strong><span data-en="notes">篇笔记</span></div>
+        </div>
+    </div>
+        </section>
+        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
+        <h2 id="tour-title" data-en="A record of a competition">一场比赛的记录</h2>
+        <div class="tour-body">
+            <div class="choices" role="group" aria-labelledby="tour-title">
+                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Organize">整理题目</strong><span data-en="Keep the work for each challenge separate.">用题目清单把赛程中的任务分开。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Journal">过程记录</strong><span data-en="Place decisions, checks and conclusions in chronological order.">把判断、验证和结论放回实际发生的时间顺序。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Review">赛后复盘</strong><span data-en="Review finished challenges and carry useful lessons into the next event.">回顾已完成的题目，记下下次值得保留的经验。</span></button>
+            </div>
+            <div class="preview-stage">
+                <div class="screen glass" data-demo="flag">
+                    <div class="bar"><img class="app-icon sculpture" src="../../art/flag-small.webp" width="68" height="68" alt=""><strong>Solve AI CTF</strong><small data-en="Sample data">示例数据</small></div>
+
+                    <div aria-live="polite">
+                    <div class="frame" id="frame-0"><h3 data-en="Organize">整理题目</h3><dl class="event-list"><div><dt><span>Alpha</span></dt><dd>09:00</dd></div><div><dt><span>Beta</span></dt><dd>09:15</dd></div><div><dt><span>Gamma</span></dt><dd>09:30</dd></div></dl></div>
+<div class="frame" id="frame-1" hidden><h3 data-en="Journal">过程记录</h3><dl class="event-list"><div><dt><span data-en="Idea">想法</span></dt><dd>10:06</dd></div><div><dt><span data-en="Note">记录</span></dt><dd>10:24</dd></div><div><dt><span data-en="Result">结论</span></dt><dd>10:40</dd></div></dl></div>
+<div class="frame" id="frame-2" hidden><h3 data-en="Review">赛后复盘</h3><dl class="event-list"><div><dt><span data-en="Challenge">题目</span></dt><dd>Alpha</dd></div><div><dt><span data-en="Duration">用时</span></dt><dd>40 min</dd></div><div><dt><span data-en="Notes">笔记</span></dt><dd>3</dd></div></dl></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <section class="starter">
+            <div><h2 data-en="Getting started">开始使用</h2>
+                <p data-en="Follow the repository guide to run a local workspace for authorized competitions and practice.">参照仓库说明在本地运行工作台，用于有授权的竞赛或练习。</p>
+
+            </div>
+            <div class="ctas"><a class="pill" href="https://github.com/LceAn/solve-ai-ctf#readme" data-en="Read the guide">使用指南</a></div>
+        </section>
+        <section class="more"><h2 data-en="Related projects">相关项目</h2>
+            <div class="product-grid"><article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。|Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">
+        <a class="product-link" href="../../products/cron-expression/" data-local-page>
+            <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span>
+            <div>
+                <h3>CronExpression</h3>
+                <p data-en="Cron builder">定时表达式</p>
+                <small>Python · Tkinter</small>
+            </div>
+        </a>
+    </article>
+<article class="project mint" id="linux-clean" data-kind="developer" data-repo="LinuxClean" data-search="系统清理|System cleanup 从系统状态报告开始，预览候选文件、核对影响范围，再确认要执行的清理。|Start with a system report, inspect eligible files and review the scope before confirming a cleanup.">
+        <a class="product-link" href="../../products/linux-clean/" data-local-page>
+            <span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2 10 11m-3-1 7 6-5 5-7-6Zm5 11h9M18 8v4m-2-2h4"/></svg></span>
+            <div>
+                <h3>LinuxClean</h3>
+                <p data-en="System cleanup">系统清理</p>
+                <small>Debian · Ubuntu</small>
+            </div>
+        </a>
+    </article>
+<article class="project cyan" id="init-system" data-kind="developer" data-repo="initsystem" data-search="终端初始化|Shell setup 检测可用包管理器和镜像，安装 Zsh、Oh My Zsh 与常用插件，同时记录哪些内容由脚本管理。|Detect the available package manager and mirror, install Zsh with Oh My Zsh and plugins, and track the changes.">
+        <a class="product-link" href="../../products/init-system/" data-local-page>
+            <span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3Zm4 4 3 3-3 3m6 0h4"/></svg></span>
+            <div>
+                <h3>InitSystem</h3>
+                <p data-en="Shell setup">终端初始化</p>
+                <small>Linux · Zsh</small>
+            </div>
+        </a>
+    </article></div>
+        </section>
+    </div></main>
+    <footer class="shell footer">
+        <a href="https://www.lcean.com/" data-home>LceAn<span class="brand-dot">.</span></a>
+        <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+        <a href="https://github.com/LceAn">GitHub</a>
+        <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
+    </footer>
+</body>
+</html>

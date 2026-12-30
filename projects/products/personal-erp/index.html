@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Personal ERP · Personal finance · LceAn">Personal ERP · 个人资产管理 · LceAn</title>
+    <meta name="description" content="日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。">
+    <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Personal ERP · 个人资产管理 · LceAn">
+    <meta property="og:description" content="日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。">
+    <meta property="og:url" content="https://projects.lcean.com/products/personal-erp/">
+    <meta property="og:image" content="https://projects.lcean.com/art/wallet.webp">
+    <link rel="canonical" href="https://projects.lcean.com/products/personal-erp/">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <script src="../../theme.js?v=20261231"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <script defer src="../../language.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231"></script>
+</head>
+<body class="detail mint">
+    <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
+    <header class="shell masthead">
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <nav class="masthead-nav" aria-label="Products / 产品">
+            <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
+            <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+            <a href="../../maintenance/" data-local-page><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm6 5v2"/></svg><span data-en="Maintenance">维护台</span></a>
+        </nav>
+        <div class="masthead-actions">
+            <div class="language" hidden>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="true">中</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="切换到夜间模式" hidden><svg class="glyph theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="glyph theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.2 9.2 0 0 1-11-11A9.2 9.2 0 1 0 21 14ZM18 3v5m-2.5-2.5h5"/></svg></button>
+        </div>
+    </header>
+    <main>
+    <div class="shell">
+        <div class="breadcrumbs">
+            <a href="../../#assets" data-local-page data-en="Products">全部产品</a>
+            <span>/</span><span data-en="Self-hosted">自托管</span>
+            <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
+            <span class="sr" role="status" id="copy-status"></span>
+        </div>
+        <section class="product-hero">
+            <div class="pitch">
+        <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 16 3q2-.8 2 1v3M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Zm16 5h-5a1.8 1.8 0 0 0 0 3.6h5"/></svg><span>Web</span><i></i><span data-en="Personal finance">个人资产管理</span></div>
+        <h1>Personal ERP</h1>
+        <p class="promise" data-en="Every transaction. One balance sheet.">看见每一笔，也看清全局。</p>
+        <p class="summary" data-en="A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.">日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。</p>
+        <div class="ctas"><a class="pill" href="https://github.com/LceAn/personal-erp#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/personal-erp" data-en="Source code">GitHub 源码</a></div>
+    </div>
+            <div class="sculpture-view art-wallet">
+        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/wallet.webp">
+        <div class="glance glass">
+            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 16 3q2-.8 2 1v3M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Zm16 5h-5a1.8 1.8 0 0 0 0 3.6h5"/></svg><span data-en="Net worth">净资产</span><small data-en="Sample data">示例数据</small></div>
+            <div><strong>68,000</strong><span>CNY</span></div>
+        </div>
+    </div>
+        </section>
+        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
+        <h2 id="tour-title" data-en="Three views of the same ledger">同一本账，三个视角</h2>
+        <div class="tour-body">
+            <div class="choices" role="group" aria-labelledby="tour-title">
+                <button type="button" aria-pressed="false" aria-controls="frame-0" disabled><strong data-en="Cash flow">日常收支</strong><span data-en="Log a lunch or a payment, then look back at where the money went.">记录一顿午餐或一笔收入，再回看钱花在了哪里。</span></button>
+<button type="button" aria-pressed="true" aria-controls="frame-1" disabled><strong data-en="Net worth">净资产</strong><span data-en="See the difference between what you own and what you owe.">从总资产中扣除未偿负债，得到更贴近实际的余额。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Renewals">续费计划</strong><span data-en="Keep card due dates and subscription renewals alongside everyday spending.">把容易忘记的卡片还款日和订阅周期放在账本旁边。</span></button>
+            </div>
+            <div class="preview-stage">
+                <div class="screen glass" data-demo="wallet">
+                    <div class="bar"><img class="app-icon sculpture" src="../../art/wallet-small.webp" width="68" height="68" alt=""><strong>Personal ERP</strong><small data-en="Sample data">示例数据</small></div>
+
+                    <div aria-live="polite">
+                    <div class="frame" id="frame-0" hidden><h3 data-en="Cash flow">日常收支</h3><dl class="money-list balance-0"><div><dt><span data-en="Lunch">午餐</span></dt><dd>− ¥ 32</dd></div><div><dt><span data-en="Transit">地铁</span></dt><dd>− ¥ 6</dd></div><div><dt><span data-en="Writing">稿费</span></dt><dd>+ ¥ 800</dd></div></dl></div>
+<div class="frame" id="frame-1"><h3 data-en="Net worth">净资产</h3><dl class="money-list balance-1"><div><dt><span data-en="Assets">资产</span></dt><dd>¥ 80,000</dd></div><div><dt><span data-en="Debt">负债</span></dt><dd>¥ 12,000</dd></div><div><dt><span data-en="Net worth">净资产</span></dt><dd>¥ 68,000</dd></div></dl></div>
+<div class="frame" id="frame-2" hidden><h3 data-en="Renewals">续费计划</h3><dl class="money-list balance-2"><div><dt><span data-en="Storage">云存储</span></dt><dd>03 / 06</dd></div><div><dt><span data-en="Credit card">信用卡</span></dt><dd>03 / 12</dd></div><div><dt><span data-en="Music">音乐</span></dt><dd>03 / 18</dd></div></dl></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <section class="starter">
+            <div><h2 data-en="Getting started">开始使用</h2>
+                <p data-en="Start a self-hosted instance with one account and a first transaction. All amounts here are fictitious.">部署自己的实例，从一个账户和第一笔收支开始。下方均为虚构金额。</p>
+
+            </div>
+            <div class="ctas"><a class="pill" href="https://github.com/LceAn/personal-erp#readme" data-en="Read the guide">使用指南</a></div>
+        </section>
+        <section class="more"><h2 data-en="Related projects">相关项目</h2>
+            <div class="product-grid"><article class="project orange" id="rss" data-kind="service" data-repo="RSS-Reader" data-search="订阅与提醒|Feed monitoring 把分散的 RSS、Atom 和 JSON Feed 收到一处。文章标题命中关键词时，再把提醒送到你常用的聊天工具。|Collect RSS, Atom and JSON feeds in one place. Get a message only when a headline matches a keyword you follow.">
+        <a class="product-link" href="../../products/rss-reader/" data-local-page>
+            <img class="app-icon sculpture" src="../../art/rss-small.webp" width="68" height="68" alt="">
+            <div>
+                <h3>RSS Reader</h3>
+                <p data-en="Feed monitoring">订阅与提醒</p>
+                <small>Web · Go</small>
+            </div>
+        </a>
+    </article>
+<article class="project blue" id="local" data-kind="service" data-repo="LocalNavigationPage" data-search="本地导航页|Local start page 把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。|Organize services, local models and tools on a browser start page for your home or studio. Embed the dashboards you open every day.">
+        <a class="product-link" href="../../products/local-navigation/" data-local-page>
+            <img class="app-icon sculpture" src="../../art/compass-small.webp" width="68" height="68" alt="">
+            <div>
+                <h3>Local Navigation</h3>
+                <p data-en="Local start page">本地导航页</p>
+                <small>Web · LAN</small>
+            </div>
+        </a>
+    </article>
+<article class="project cyan" id="components" data-kind="service" data-repo="BOT_list" data-search="电子元器件看板|Components &amp; BOM 把元器件库存、出入库记录和项目 BOM 放在一起。按型号对照需求，弄清下一块板还缺什么。|Put stock, movements and project BOMs side by side. Compare part numbers and quantities before ordering your next board.">
+        <a class="product-link" href="../../products/bot-list/" data-local-page>
+            <img class="app-icon sculpture" src="../../art/chip-small.webp" width="68" height="68" alt="">
+            <div>
+                <h3>BOT_list</h3>
+                <p data-en="Components &amp; BOM">电子元器件看板</p>
+                <small>Web · BOM</small>
+            </div>
+        </a>
+    </article></div>
+        </section>
+    </div></main>
+    <footer class="shell footer">
+        <a href="https://www.lcean.com/" data-home>LceAn<span class="brand-dot">.</span></a>
+        <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+        <a href="https://github.com/LceAn">GitHub</a>
+        <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
+    </footer>
+</body>
+</html>

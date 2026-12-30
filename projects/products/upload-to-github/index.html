@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="UploadToGithub · Git assistant · LceAn">UploadToGithub · Git 提交助手 · LceAn</title>
+    <meta name="description" content="在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。">
+    <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UploadToGithub · Git 提交助手 · LceAn">
+    <meta property="og:description" content="在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。">
+    <meta property="og:url" content="https://projects.lcean.com/products/upload-to-github/">
+
+    <link rel="canonical" href="https://projects.lcean.com/products/upload-to-github/">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <script src="../../theme.js?v=20261231"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <script defer src="../../language.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231"></script>
+</head>
+<body class="detail violet">
+    <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
+    <header class="shell masthead">
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <nav class="masthead-nav" aria-label="Products / 产品">
+            <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
+            <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+            <a href="../../maintenance/" data-local-page><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm6 5v2"/></svg><span data-en="Maintenance">维护台</span></a>
+        </nav>
+        <div class="masthead-actions">
+            <div class="language" hidden>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="true">中</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="切换到夜间模式" hidden><svg class="glyph theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="glyph theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.2 9.2 0 0 1-11-11A9.2 9.2 0 1 0 21 14ZM18 3v5m-2.5-2.5h5"/></svg></button>
+        </div>
+    </header>
+    <main>
+    <div class="shell">
+        <div class="breadcrumbs">
+            <a href="../../#upload-to-github" data-local-page data-en="Products">全部产品</a>
+            <span>/</span><span data-en="Developer">开发工具</span>
+            <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
+            <span class="sr" role="status" id="copy-status"></span>
+        </div>
+        <section class="product-hero">
+            <div class="pitch">
+        <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg><span>Python · Git</span><i></i><span data-en="Git assistant">Git 提交助手</span></div>
+        <h1 class="long">UploadToGithub</h1>
+        <p class="promise" data-en="Review the diff before you push.">推送之前，先过一遍改动。</p>
+        <p class="summary" data-en="Check your repository, inspect changes, then stage, commit and push in one interactive command-line flow.">在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。</p>
+        <div class="ctas"><a class="pill" href="https://github.com/LceAn/UploadToGithub#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/UploadToGithub" data-en="Source code">GitHub 源码</a></div>
+    </div>
+            <div class="object-stage"><span class="app-icon enamel violet"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg></span></div>
+        </section>
+        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
+        <h2 id="tour-title" data-en="Three checkpoints for a commit">一次提交的三个关口</h2>
+        <div class="tour-body">
+            <div class="choices" role="group" aria-labelledby="tour-title">
+                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Repository">仓库</strong><span data-en="Verify the current working copy and remote.">先对照当前工作目录和远端。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Files">文件</strong><span data-en="See what changed and which files are new.">查看哪些文件被修改，哪些刚加入。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Commit">提交</strong><span data-en="Review the message before choosing to push.">确认提交说明，再决定是否推送。</span></button>
+            </div>
+            <div class="preview-stage">
+                <div class="screen glass" data-demo="list">
+                    <div class="bar"><span class="app-icon enamel violet"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg></span><strong>UploadToGithub</strong><small data-en="Sample data">示例数据</small></div>
+
+                    <div aria-live="polite">
+                    <div class="frame" id="frame-0"><h3 data-en="Repository">仓库</h3><dl><div><dt><span data-en="Folder">目录</span></dt><dd>sample-app</dd></div><div><dt><span data-en="Remote">远端</span></dt><dd>origin</dd></div><div><dt><span data-en="Branch">分支</span></dt><dd>feature</dd></div></dl></div>
+<div class="frame" id="frame-1" hidden><h3 data-en="Files">文件</h3><dl><div><dt><span>index.html</span></dt><dd>M</dd></div><div><dt><span>style.css</span></dt><dd>M</dd></div><div><dt><span>notes.md</span></dt><dd>A</dd></div></dl></div>
+<div class="frame" id="frame-2" hidden><h3 data-en="Commit">提交</h3><dl><div><dt><span data-en="Message">说明</span></dt><dd>Update UI</dd></div><div><dt><span data-en="Files">文件</span></dt><dd>3</dd></div><div><dt><span data-en="Push">推送</span></dt><dd data-en="Pending">待确认</dd></div></dl></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <section class="starter">
+            <div><h2 data-en="Getting started">开始使用</h2>
+                <p data-en="Use inside your Git checkout. Double-check the target branch and file list before pushing.">在自己的 Git 工作副本中使用。推送前确认目标分支与文件清单。</p>
+
+            </div>
+            <div class="ctas"><a class="pill" href="https://github.com/LceAn/UploadToGithub#readme" data-en="Read the guide">使用指南</a></div>
+        </section>
+        <section class="more"><h2 data-en="Related projects">相关项目</h2>
+            <div class="product-grid"><article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。|Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">
+        <a class="product-link" href="../../products/cron-expression/" data-local-page>
+            <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span>
+            <div>
+                <h3>CronExpression</h3>
+                <p data-en="Cron builder">定时表达式</p>
+                <small>Python · Tkinter</small>
+            </div>
+        </a>
+    </article>
+<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="代码片段|Code samples 取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。|Try a minimal Flask application factory or a startup banner, then adapt it to your own project.">
+        <a class="product-link" href="../../products/code-snippet/" data-local-page>
+            <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span>
+            <div>
+                <h3>CodeSnippet</h3>
+                <p data-en="Code samples">代码片段</p>
+                <small>Python · Bash</small>
+            </div>
+        </a>
+    </article>
+<article class="project orange" id="random-characters" data-kind="developer" data-repo="RandomCharacterGeneration" data-search="随机字符生成|Random strings 通过命令行、桌面窗口或 Python 函数生成随机字符串。三种入口使用相同的生成逻辑。|Generate random strings from a terminal, desktop window or Python function, all backed by the same generator.">
+        <a class="product-link" href="../../products/random-characters/" data-local-page>
+            <span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2ZM8 8h.1m8 0h.1m-4 4h.1M8 16h.1m8 0h.1"/></svg></span>
+            <div>
+                <h3>Random Characters</h3>
+                <p data-en="Random strings">随机字符生成</p>
+                <small>Python · Tkinter</small>
+            </div>
+        </a>
+    </article></div>
+        </section>
+    </div></main>
+    <footer class="shell footer">
+        <a href="https://www.lcean.com/" data-home>LceAn<span class="brand-dot">.</span></a>
+        <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+        <a href="https://github.com/LceAn">GitHub</a>
+        <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
+    </footer>
+</body>
+</html>

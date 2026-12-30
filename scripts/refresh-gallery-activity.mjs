@@ -24,7 +24,7 @@ async function repos() {
         if (!response.headers.get("link")?.includes('rel="next"')) break;
         if (page === 30) throw new Error("Project listing hit pagination limit");
     }
-    return rows.filter(repo => repo.private === false && repo.visibility === "public"
+    return rows.filter(repo => repo.private === false && repo.disabled !== true && repo.visibility === "public"
         && repo.owner?.login?.toLowerCase() === owner.toLowerCase()
         && /^[\w.-]+$/.test(repo.name) && !excluded.has(repo.name.toLowerCase()))
         .map(({ name, language, pushed_at, fork, archived }) => ({

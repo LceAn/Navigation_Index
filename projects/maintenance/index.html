@@ -9,9 +9,9 @@
     <link rel="icon" type="image/svg+xml" href="../mark.svg">
     <script src="../theme.js?v=20261129v2"></script>
     <link rel="stylesheet" href="../glass.css?v=20261207">
-    <link rel="stylesheet" href="./desk.css?v=1">
+    <link rel="stylesheet" href="./desk.css?v=20261231">
     <script defer src="../language.js?v=20261129v3"></script>
-    <script type="module" src="./desk.mjs?v=1"></script>
+    <script type="module" src="./desk.mjs?v=20261231"></script>
 </head>
 <body class="maintenance">
     <a class="skip" href="#queue" data-en="Skip to review queue">跳到回访队列</a>
@@ -54,6 +54,7 @@
                 <button type="button" class="desk-tab" data-filter="soon" aria-pressed="false"><span data-en="Next 7 days">未来 7 天</span><strong id="count-soon">—</strong></button>
                 <button type="button" class="desk-tab" data-filter="ok" aria-pressed="false"><span data-en="Not due">未到期</span><strong id="count-ok">—</strong></button>
                 <button type="button" class="desk-tab" data-filter="inactive" aria-pressed="false"><span data-en="Not tracked">不跟踪</span><strong id="count-inactive">—</strong></button>
+                <button type="button" class="desk-tab" data-filter="missing" aria-pressed="false"><span data-en="Needs page">待补介绍</span><strong id="count-missing">—</strong></button>
                 <button type="button" class="desk-tab" data-filter="all" aria-pressed="false"><span data-en="All">全部</span><strong id="count-all">—</strong></button>
             </div>
             <p id="queue-state" class="queue-state" role="status"></p>
@@ -62,6 +63,7 @@
         <details class="desk-rules">
             <summary data-en="How review dates are set">回访日期怎么算？</summary>
             <p data-en="By default a project is due 60 days after its last push. Once you review it, the next date uses your review date, even if another push arrives. You can change the cadence or defer an item. Archived or disabled repositories stay out of the queue, and forks are tracked only if you opt in.">默认从最近一次推送起算 60 天。标记已回访后，改从你的回访日算，不会因为一次新推送自动清除提醒。可以逐个改周期或延后。归档、禁用和手动暂停不计入待回访；Fork 默认不跟踪，可单独开启。</p>
+            <p data-en="Needs page lists active public repositories missing from the product catalogue. The check is local and never publishes anything.">「待补介绍」列出尚未收录的公开仓库，忽略已归档和已停用项目。只在本机对照清单，不会自动发布。</p>
             <p data-en="The GitHub count covers open issues and pull requests. It is context, not a priority score. Dates use Asia/Shanghai.">GitHub 的待处理数包含未关闭的 Issue 和 PR，只作参考。日期按北京时间计算。</p>
         </details>
         <section class="desk-local" aria-labelledby="desk-local-title">

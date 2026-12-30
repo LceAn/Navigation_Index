@@ -1,3 +1,4 @@
+import { catalogue } from "./products.js?v=20261231";
 const get = id => document.getElementById(id);
 const isEnglish = () => document.documentElement.lang === "en";
 const say = (zh, en) => isEnglish() ? en : zh;
@@ -7,32 +8,7 @@ const formatDate = (date, options = { dateStyle: "medium" }) =>
     new Intl.DateTimeFormat(locale(), { ...options, timeZone: "UTC" }).format(new Date(date));
 const formatNumber = n => new Intl.NumberFormat(locale()).format(n);
 const contributionLabel = n => say(`${formatNumber(n)} 次贡献`, `${formatNumber(n)} ${n === 1 ? "contribution" : "contributions"}`);
-const note = {
-    Navigation_Index: ["个人导航与项目展厅。", "My site directory and project gallery."],
-    LocalNavigationPage: ["局域网服务、本地模型、MCP 和 Skills 的统一入口。", "A start page for local services, models, MCP and skills."],
-    TokenTracker: ["AI 编码用量与成本统计；社区分支。", "AI coding usage and cost tracking; community fork."],
-    netpanel: ["自托管的局域网设备与交换机管理面板。", "Self-hosted management for LAN devices and switches."],
-    FixStoreApps: ["排查无法启动的 Microsoft Store 应用。", "Repair Microsoft Store apps that fail to launch."],
-    "solve-ai-ctf": ["面向 CTF 比赛与练习的解题工作台。", "A workbench for CTF competitions and practice."],
-    "RSS-Reader": ["自托管订阅与关键词通知。", "Self-hosted feed subscriptions and keyword notifications."],
-    BOT_list: ["把器件型号、库存和项目采购清单放在一起。", "One place for part numbers, stock levels and project bills of materials."],
-    "UTools-Beautifier": ["UFI-TOOLS 的界面与插件管理扩展。", "UI and plugin-management tweaks for UFI-TOOLS."],
-    xterminal: ["轻量的 Linux 系统状态面板。", "A lightweight Linux system status panel."],
-    EnhancedTextSelectionMenu: ["浏览器选中文字后的快捷菜单。", "Browser actions for selected text."],
-    GGDesk: ["桌面快捷方式启动器。", "A desktop shortcut launcher."],
-    UploadToGithub: ["用 Python 简化 GitHub 推送。", "A Python helper for GitHub pushes."],
-    Steam_Inventory_List: ["浏览 Steam 用户的游戏列表。", "Browse a Steam user's game list."],
-    RandomCharacterGeneration: ["自定义字符集的随机字符串生成器。", "Random strings with a configurable character set."],
-    "qinglong-scripts": ["青龙面板脚本合集。", "A collection of QingLong Panel scripts."],
-    "proxy-filter-rules": ["Quantumult X 与 Surge 的分流规则。", "Routing rules for Quantumult X and Surge."],
-    "openclaw-sync": ["在多设备间同步 OpenClaw 配置。", "Sync OpenClaw configuration across devices."],
-    LinuxClean: ["辅助清理 Linux 常用软件。", "A cleanup helper for common Linux software."],
-    initsystem: ["Linux 系统初始化脚本。", "Linux system initialization scripts."],
-    DockerStatusWeb: ["在网页上查看 Docker 容器状态。", "View Docker container status in a browser."],
-    CronExpression: ["带图形界面的 Cron 表达式生成器。", "A desktop GUI for generating cron expressions."],
-    Countdown: ["浏览器倒计时页面。", "A browser-based countdown."],
-    CodeSnippet: ["常用代码片段与示例。", "Reusable code snippets and examples."]
-};
+const note = Object.fromEntries(Object.entries(catalogue).map(([name,p]) => [name, p.kind]));
 
 let snapshot;
 let days = [];
@@ -204,9 +180,9 @@ function renderRepos() {
         const details = node("div");
         const heading = node("h3");
         const link = node("a", repo.name);
-        link.href = repo.name === "solve-ai-ctf"
-            ? `../?lang=${say("zh", "en")}#solve-ai-ctf`
-            : `https://github.com/LceAn/${encodeURIComponent(repo.name)}`;
+        const product = Object.hasOwn(catalogue, repo.name) ? catalogue[repo.name] : null;
+        const source = `https://github.com/LceAn/${encodeURIComponent(repo.name)}`;
+        link.href = product ? `../products/${product.slug}/?lang=${say("zh", "en")}` : source;
         heading.append(link);
         details.append(heading);
         if (Object.hasOwn(note, repo.name)) details.append(node("p", say(...note[repo.name])));
@@ -220,6 +196,12 @@ function renderRepos() {
             time.title = say("最近推送", "Last pushed");
             meta.append(time);
         }
+        if (product) {
+            const code = node("a", "GitHub");
+            code.href = source;
+            code.setAttribute("aria-label", repo.name + " · GitHub");
+            meta.append(code);
+        }
         row.append(details, meta);
         rows.append(row);
     }
@@ -230,7 +212,7 @@ function renderRepos() {
 }
 
 async function loadSnapshot() {
-    const response = await fetch(new URL("./github.json?v=20261130", import.meta.url));
+    const response = await fetch(new URL("./github.json?v=20261231", import.meta.url));
     if (!response.ok) throw new Error("Snapshot unavailable");
     snapshot = await response.json();
     if (!days.length) showCalendar(snapshot.days, snapshot.generated, liveFinished ? "stale" : "loading");

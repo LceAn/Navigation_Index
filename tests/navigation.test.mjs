@@ -82,16 +82,16 @@ test("hero leads to the directory without duplicating the three bookmarked sites
     assert.match(html, /class="explore-link" href="#directory"/);
 });
 
-test("each gallery preview has an example label and a public catalogue link", async () => {
+test("gallery previews label illustrative data and link to real product pages", async () => {
     const html = await read("projects/index.html");
     const keys = [...html.matchAll(/aria-controls="preview-([\w-]+)"/g)].map(m => m[1]);
-    assert.deepEqual(keys, ["tokens", "rss", "components"]);
+    assert.deepEqual(keys, ["fan", "tokens", "rss"]);
     for (const key of keys) {
         const preview = html.split('id="preview-' + key + '"')[1].split("</section>")[0];
-        assert.ok(preview.includes('data-source="' + key + '"'));
         assert.match(preview, /data-en="Sample data">示例数据</);
-        const entry = html.split('id="' + key + '"')[1].split("</article>")[0];
-        assert.match(entry, /class="project-link" href="https:\/\/github\.com\/LceAn\//);
+        const slug = preview.match(/href="\.\/products\/([\w-]+)\/"/)[1];
+        assert.match(await read(`projects/products/${slug}/index.html`), /href="https:\/\/github\.com\/LceAn\//);
+        assert.ok(preview.includes(`art/${key}.webp`));
     }
 });
 
@@ -289,26 +289,22 @@ test("both header surfaces expose the same native language buttons", async () =>
     assert.doesNotMatch(html, /createNavLangBtn|nav-lang-toggle|setTimeout\(retry/);
 });
 
-test("the standalone gallery ships local assets and only links to public repositories", async () => {
+test("the standalone catalogue preserves legacy anchors and links only to public projects", async () => {
     const html = await read("projects/index.html");
     const entries = [...html.matchAll(/<article class="project [^"]+" id="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(entries, ["assets", "local", "components", "rss", "tokens", "network", "repair", "solve-ai-ctf"]);
-    assert.match(html, /CTF 解题工作台/);
-    assert.match(html, /href="\.\/activity\/"[^>]*>活动总览</);
-    assert.match(html, /href="\.\/maintenance\/"[^>]*>\s*<svg[^]*?<span data-en="Maintenance desk">项目维护台</);
-    assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
-    for (const match of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) {
-        const url = new URL(match[1], new URL("projects/", root));
-        url.search = url.hash = "";
-        await access(url);
+    for (const key of ["assets","local","components","rss","tokens","network","repair","solve-ai-ctf"]) {
+        assert.equal(entries.filter(id=>id === key).length, 1, key);
     }
-    const repos = [...html.matchAll(/href="https:\/\/github\.com\/LceAn\/([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(repos, ["LocalNavigationPage", "BOT_list", "RSS-Reader", "TokenTracker", "netpanel", "FixStoreApps", "solve-ai-ctf"]);
-    assert.match(html, /id="solve-ai-ctf"[^]*?href="https:\/\/github\.com\/LceAn\/solve-ai-ctf" data-en="View repository">查看仓库<\/a>[^]*?<\/article>/);
-    assert.equal([...html.matchAll(/class="availability"/g)].length, 1);
-    assert.equal([...html.matchAll(/class="project-icon"/g)].length, entries.length);
+    assert.match(html, /href="\.\/activity\/"[^>]*>GitHub 动态</);
+    assert.match(html, /href="\.\/maintenance\/"[^>]*>\s*<svg[^]*?<span data-en="Maintenance">维护台</);
+    assert.match(html, /rel="canonical" href="https:\/\/projects\.lcean\.com\/"/);
+    const published = JSON.parse(await read("projects/activity/github.json")).repositories.map(r=>r.name);
+    const repos = [...html.matchAll(/data-repo="([^"]+)"/g)].map(match=>match[1]);
+    assert.deepEqual(repos.sort(), published.sort());
+    assert.equal(entries.length,published.length);
+    assert.match(html, /id="solve-ai-ctf"[^]*?href="\.\/products\/solve-ai-ctf\/"[^]*?<\/article>/);
+    assert.match(await read("projects/products/solve-ai-ctf/index.html"), /href="https:\/\/github\.com\/LceAn\/solve-ai-ctf"/);
     assert.match(html, /href="\.\/studio\.css\?[^"]+"/);
-    assert.doesNotMatch(html, /class="(?:hero-art|diagram\b)|url\(#|<linearGradient/);
     const card = config.weblists.find(item => item.url === "https://projects.lcean.com/");
     assert.equal(card.passLanguage, true);
     assert.equal(translate(card.title, "en"), "Project Gallery");

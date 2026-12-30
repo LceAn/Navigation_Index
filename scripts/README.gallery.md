@@ -1,4 +1,39 @@
-# Project activity data
+# Product studio and project activity
+
+The catalogue and individual product pages are static, bilingual and hosted
+under `projects/`. The generator does not depend on a framework or contact
+GitHub. Do not edit the generated index, product HTML, sitemap or
+`projects/activity/products.js` directly.
+
+## Updating the public catalogue
+
+1. Refresh the public activity snapshot (below), then check the new repository
+   names and public visibility. Confirm the upstream for forks. Do not use
+   private files, real ledgers, addresses, tokens or unreleased customer data.
+2. Edit [catalogue.mjs](products/catalogue.mjs). Keep slugs stable and preserve
+   legacy fragment IDs with `anchor`. Text pairs are Chinese, then English,
+   separated by a vertical bar. Write three product-specific scenarios and
+   verify any release or live-site CTA. Images and prompts: [ART.md](products/ART.md).
+3. Run the following from the repository root (Node 22.18+). Review the generated
+   changes. The build refuses missing, extra, duplicate or unreviewed entries.
+
+```sh
+node scripts/build-products.mjs
+node scripts/build-products.mjs --check
+node --test tests/*.test.mjs
+```
+
+Use `node scripts/build-products.mjs --preview <new-directory>` for an
+offline review copy. Open its index.html. Only public pages and their local assets
+are bundled. Activity and maintenance links go to the deployed origin.
+Do not use the offline copy as the production upload.
+
+For review, the owner’s **Needs page** tab compares public repository names
+with the generated index, in the browser. Private, archived, disabled and
+profile repositories never need publication. A missing page is only a reminder,
+not permission to publish. Tracking and review-plan records remain local to
+the owner’s browser.
+
 
 ## Maintenance desk
 
@@ -22,8 +57,8 @@ offline snapshot. The public activity page and contribution API are unchanged.
 
 ## Public activity
 
-The calendar uses the Cloudflare Pages Worker in `projects/_worker.js`. Only
-`/api/contributions` invokes it. It fetches the logged-out GitHub profile
+The calendar uses the Cloudflare Pages Worker in `projects/_worker.js` at
+`/api/contributions`, separate from the protected desk routes. It fetches the logged-out GitHub profile
 calendar without credentials, reuses a successful result for up to 30 seconds
 at the edge, and labels older cached data if GitHub is unavailable. The activity
 view checks on load, once a minute while visible, and on returning to the tab.
@@ -35,13 +70,13 @@ Run from the repository root:
 
 ```sh
 node scripts/refresh-gallery-activity.mjs
-node --test tests/navigation.test.mjs
+node scripts/refresh-maintenance-snapshot.mjs
 ```
 
 This refreshes `projects/activity/github.json` from the logged-out view of
 LceAn's GitHub contribution calendar and GitHub's public repository API.
 It needs no token and does not collect private repository names or copy GitHub
-HTML into the site. Inspect and commit the updated snapshot, then deploy the
+HTML into the site. Inspect the updated snapshots and regenerate the catalogue before committing. Deploy the
 `projects/` subtree using Pages Direct Upload with Worker support. The
 `_worker.js` and `_routes.json` files must be deployment configuration parts,
 not static assets. If GitHub returns an incomplete or unrecognizable calendar,

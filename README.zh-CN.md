@@ -8,7 +8,7 @@
 
 **个人网站导航入口页。** 以暖纸白、灰绿与山水笔触呈现的个人数字花园：全高山水首屏、每日诗句、可配置的站点卡片。站点数据、分类与功能开关集中在 `src/cfg/config.js`，改配置即可换成自己的导航，无需改动布局代码。纯静态 HTML / CSS / JavaScript，无需构建，支持中文与英文原地切换。
 
-在线预览：[https://www.lcean.com](https://www.lcean.com)。[项目展厅](https://projects.lcean.com/)独立部署在 Cloudflare Pages，源码位于 `projects/`。
+在线预览：[https://www.lcean.com](https://www.lcean.com)。[项目展厅](https://projects.lcean.com/)独立部署在 Cloudflare Pages，源码位于 `projects/`。双语产品介绍、目录生成、离线预览与维护台的更新方式见[产品站维护指南](scripts/README.gallery.md)。
 
 ## 预览
 

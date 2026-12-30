@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="TokenTracker · AI usage · LceAn">TokenTracker · AI 用量统计 · LceAn</title>
+    <meta name="description" content="从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。">
+    <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TokenTracker · AI 用量统计 · LceAn">
+    <meta property="og:description" content="从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。">
+    <meta property="og:url" content="https://projects.lcean.com/products/tokentracker/">
+    <meta property="og:image" content="https://projects.lcean.com/art/tokens.webp">
+    <link rel="canonical" href="https://projects.lcean.com/products/tokentracker/">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <script src="../../theme.js?v=20261231"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <script defer src="../../language.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231"></script>
+</head>
+<body class="detail violet">
+    <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
+    <header class="shell masthead">
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <nav class="masthead-nav" aria-label="Products / 产品">
+            <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
+            <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+            <a href="../../maintenance/" data-local-page><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm6 5v2"/></svg><span data-en="Maintenance">维护台</span></a>
+        </nav>
+        <div class="masthead-actions">
+            <div class="language" hidden>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="true">中</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="切换到夜间模式" hidden><svg class="glyph theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="glyph theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.2 9.2 0 0 1-11-11A9.2 9.2 0 1 0 21 14ZM18 3v5m-2.5-2.5h5"/></svg></button>
+        </div>
+    </header>
+    <main>
+    <div class="shell">
+        <div class="breadcrumbs">
+            <a href="../../#tokens" data-local-page data-en="Products">全部产品</a>
+            <span>/</span><span data-en="Desktop">桌面应用</span>
+            <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
+            <span class="sr" role="status" id="copy-status"></span>
+        </div>
+        <section class="product-hero">
+            <div class="pitch">
+        <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5m5 5V9m5 10V4m5 15V7"/></svg><span>macOS · Windows · Linux</span><i></i><span data-en="AI usage">AI 用量统计</span><span class="edition" data-en="Community edition">社区版</span></div>
+        <h1>TokenTracker</h1>
+        <p class="promise" data-en="Know what your AI work costs.">每一次调用，都有数。</p>
+        <p class="summary" data-en="Bring local logs from Claude Code, Codex, Cursor and Gemini CLI together. See where tokens go and choose whether to sync.">从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。</p>
+        <div class="ctas"><a class="pill" href="https://github.com/LceAn/TokenTracker/releases/latest" data-en="Get the latest release">查看下载</a><a href="https://github.com/LceAn/TokenTracker" data-en="Source code">GitHub 源码</a></div>
+    </div>
+            <div class="sculpture-view art-tokens">
+        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/tokens.webp">
+        <div class="glance glass">
+            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5m5 5V9m5 10V4m5 15V7"/></svg><span data-en="Weekly usage">本周用量</span><small data-en="Sample data">示例数据</small></div>
+            <div><strong>1.86</strong><span>M</span><svg viewBox="0 0 130 45" aria-hidden="true"><polyline points="0,37 18,31 27,24 42,29 60,14 72,19 94,6 108,9 130,2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+    </div>
+        </section>
+        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
+        <h2 id="tour-title" data-en="From a session to a week">从一次会话到一周用量</h2>
+        <div class="tour-body">
+            <div class="choices" role="group" aria-labelledby="tour-title">
+                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Tokens">Token 用量</strong><span data-en="Measure token counts, time and model names without reading conversation content.">读取用量、时间和模型名称，不需要把对话内容交给统计工具。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Estimates">费用估算</strong><span data-en="Compare daily cost estimates. These figures are a guide, not a provider invoice.">把用量换算成费用，比较不同工作日的开销。估算不等同于服务商账单。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Models">模型分布</strong><span data-en="Compare models side by side and spot where the largest share of your budget goes.">把不同模型放在一起比较，看清哪种工作负载占用了大部分预算。</span></button>
+            </div>
+            <div class="preview-stage">
+                <div class="screen glass" data-demo="tokens">
+                    <div class="bar"><img class="app-icon sculpture" src="../../art/tokens-small.webp" width="68" height="68" alt=""><strong>TokenTracker</strong><small data-en="Sample data">示例数据</small></div>
+
+                    <div aria-live="polite">
+                    <div class="frame" id="frame-0"><h3 data-en="Tokens">Token 用量</h3><div class="meter"><strong><span>1.86 M</span></strong>
+        <div class="bars"><div><small>130k</small><i style="height:26%"></i><span data-en="M">一</span></div><div><small>200k</small><i style="height:40%"></i><span data-en="T">二</span></div><div><small>140k</small><i style="height:28%"></i><span data-en="W">三</span></div><div><small>330k</small><i style="height:66%"></i><span data-en="T">四</span></div><div><small>245k</small><i style="height:49%"></i><span data-en="F">五</span></div><div><small>435k</small><i style="height:88%"></i><span data-en="S">六</span></div><div><small>380k</small><i style="height:76%"></i><span data-en="S">日</span></div></div></div></div>
+<div class="frame" id="frame-1" hidden><h3 data-en="Estimates">费用估算</h3><div class="meter"><strong><span>$ 12.40</span></strong>
+        <div class="bars"><div><small>$0.65</small><i style="height:20%"></i><span data-en="M">一</span></div><div><small>$1.93</small><i style="height:58%"></i><span data-en="T">二</span></div><div><small>$1.05</small><i style="height:32%"></i><span data-en="W">三</span></div><div><small>$1.74</small><i style="height:52%"></i><span data-en="T">四</span></div><div><small>$1.49</small><i style="height:44%"></i><span data-en="F">五</span></div><div><small>$2.53</small><i style="height:76%"></i><span data-en="S">六</span></div><div><small>$3.01</small><i style="height:89%"></i><span data-en="S">日</span></div></div></div></div>
+<div class="frame" id="frame-2" hidden><h3 data-en="Models">模型分布</h3><div class="meter"><strong><span data-en="3 models">3 个模型</span></strong>
+        <div class="bars"><div><small>54%</small><i style="height:86%"></i>A</div><div><small>31%</small><i style="height:48%"></i>B</div><div><small>15%</small><i style="height:24%"></i>C</div></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <section class="starter">
+            <div><h2 data-en="Getting started">开始使用</h2>
+                <p data-en="Keep using your coding tools and open the dashboard from the tray or menu bar. This community edition offers optional sync without requiring sign-in for local use.">装好后照常使用编程工具，从菜单栏或托盘打开仪表盘。社区版可选云端，不登录也能在本机查看。</p>
+                <p><span data-en="Upstream: ">上游作者与仓库：</span><a href="https://github.com/xiufengsun/TokenTracker">xiufengsun/TokenTracker</a></p>
+            </div>
+            <div class="ctas"><a class="pill" href="https://github.com/LceAn/TokenTracker/releases/latest" data-en="Get the latest release">查看下载</a><a href="https://token.lcean.com/" data-en="Web version">在线版</a></div>
+        </section>
+        <section class="more"><h2 data-en="Related projects">相关项目</h2>
+            <div class="product-grid"><article class="project blue" id="fanspeed" data-kind="desktop" data-repo="FanSpeed" data-search="风扇控制|Fan control 把 CPU、GPU 温度和风扇转速放在一张图里。为每个风扇单独画一条曲线，在安静与散热之间找到平衡。|Watch CPU and GPU temperatures alongside fan speed. Shape a curve for each fan to balance cooling and quiet.">
+        <a class="product-link" href="../../products/fanspeed/" data-local-page>
+            <img class="app-icon sculpture" src="../../art/fan-small.webp" width="68" height="68" alt="">
+            <div>
+                <h3>FanSpeed</h3>
+                <p data-en="Fan control">风扇控制</p>
+                <small>Windows</small>
+            </div>
+        </a>
+    </article>
+<article class="project indigo" id="ggdesk" data-kind="desktop" data-repo="GGDesk" data-search="桌面启动器|App launcher 用 Ctrl + Alt + G 唤出搜索框。启动应用、找文件、切换窗口，顺手还能算个数。|Press Ctrl + Alt + G to launch apps, find a file, switch windows or run a quick calculation.">
+        <a class="product-link" href="../../products/ggdesk/" data-local-page>
+            <img class="app-icon sculpture" src="../../art/rocket-small.webp" width="68" height="68" alt="">
+            <div>
+                <h3>GGDesk</h3>
+                <p data-en="App launcher">桌面启动器</p>
+                <small>Windows</small>
+            </div>
+        </a>
+    </article>
+<article class="project orange" id="ftp-studio" data-kind="desktop" data-repo="ftp-studio" data-search="文件共享|File sharing 在桌面窗口里选目录、分配 FTP 访问权限、查看实时传输。共享文件不用再手写配置。|Pick folders, set FTP permissions and watch transfers from a desktop window instead of editing configuration files.">
+        <a class="product-link" href="../../products/ftp-studio/" data-local-page>
+            <span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg></span>
+            <div>
+                <h3>FTP Studio</h3>
+                <p data-en="File sharing">文件共享</p>
+                <small>Desktop · Python</small>
+            </div>
+        </a>
+    </article></div>
+        </section>
+    </div></main>
+    <footer class="shell footer">
+        <a href="https://www.lcean.com/" data-home>LceAn<span class="brand-dot">.</span></a>
+        <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
+        <a href="https://github.com/LceAn">GitHub</a>
+        <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
+    </footer>
+</body>
+</html>
