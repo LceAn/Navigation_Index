@@ -1,5 +1,5 @@
 import configData from "../cfg/config.js?20261214v3";
-import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261214v3";
+import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261231v1";
 import { startHeroIntro } from "./hero-intro.js?20261129v1";
 import { createCurtain } from "./curtain.js?20261214v3";
 
@@ -26,7 +26,7 @@ const fallbackBackgrounds = [
 
 const pageMap = {
     about: {
-        path: "./src/b_html/about.html?20260731v2",
+        path: "./src/b_html/about.html?20261231v1",
         title: "关于我",
         eyebrow: "About LceAn"
     },
@@ -89,6 +89,14 @@ function updateCardLabels() {
     });
 }
 
+function updateAboutLinks() {
+    for (const link of elements.dynamicContent.querySelectorAll('.about-page a[href^="https://projects.lcean.com/"]')) {
+        const url = new URL(link.href);
+        url.searchParams.set("lang", language);
+        link.href = url.href;
+    }
+}
+
 function applyLanguage() {
     elements.root.lang = language === "zh" ? "zh-CN" : "en";
     document.title = t(`${configData.site.title} - 个人网站导航`);
@@ -97,6 +105,7 @@ function applyLanguage() {
         button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
     updateCardLabels();
+    updateAboutLinks();
     setTheme(state.theme, { persist: false });
     filterDirectory();
 }
@@ -267,6 +276,7 @@ function renderDirectory({ shouldScroll = false } = {}) {
     state.pageRequest++;
     refreshHeader();
     elements.directory.classList.remove("is-page-view");
+    delete elements.directory.dataset.view;
     elements.directoryLabel.hidden = false;
     elements.directoryTools.hidden = false;
     elements.directoryTitle.textContent = "";
@@ -355,6 +365,7 @@ async function loadPage(pageName) {
     const requestId = ++state.pageRequest;
     refreshHeader();
     elements.directory.classList.add("is-page-view");
+    elements.directory.dataset.view = pageName;
     elements.directoryLabel.hidden = true;
     elements.directoryTools.hidden = true;
     elements.filterStatus.textContent = "";
@@ -390,6 +401,7 @@ async function loadPage(pageName) {
         elements.dynamicContent.replaceChildren(view);
 
         if (pageName === "about") {
+            updateAboutLinks();
             hydrateVersionInfo();
         }
     } catch (error) {

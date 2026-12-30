@@ -179,6 +179,5 @@ Issues and pull requests are welcome. For visual changes, please attach a screen
 ## Contact
 
 - GitHub: [@LceAn](https://github.com/LceAn)
-- Email: admin@lcean.com
 - Blog: https://ae.lcean.com/
 - Site: https://www.lcean.com/

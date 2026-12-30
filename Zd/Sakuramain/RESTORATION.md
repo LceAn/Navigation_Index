@@ -19,3 +19,5 @@ v2、v3、v4 的 `index.html` SHA-256 相同：
 兼容性修改：修正头像、图标、二维码、favicon 与 jQuery 的本地引用；移除缺失的 `1.jpg` 占位、失效的 ConsoleBan/F12 拦截；手机社交图标行改为居中换行以避免溢出；恢复浏览器缩放。没有重新设计原版样式。
 
 原作者与模板来源保留在 CSS/JS 文件头中：nianbroken / Personal_Sakura_Guide_Page，基于 Dimension。
+
+2026-12-31 隐私更新：仅保留公开昵称和公开平台入口，移除直接联系与付款二维码。原版样式、头像及樱花效果不变。

@@ -179,6 +179,5 @@ MIT — 详见 [LICENSE](LICENSE)。
 ## 联系
 
 - GitHub：[@LceAn](https://github.com/LceAn)
-- 邮箱：admin@lcean.com
 - 博客：https://ae.lcean.com/
 - 站点：https://www.lcean.com/

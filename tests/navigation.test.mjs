@@ -235,6 +235,52 @@ test("localization restores original text without disturbing explicitly tagged c
     assert.equal(translate("constructor", "en"), "constructor");
 });
 
+test("About groups by the actual round, not by 全国 in the event title", async () => {
+    const html = await read("src/b_html/about.html");
+    const section = html.match(/<section aria-labelledby="about-awards">([^]*?)<\/section>/)[1];
+    const groups = [...section.matchAll(/<ul [^>]*aria-labelledby="([^"]+)"[^>]*>([^]*?)<\/ul>/g)];
+    const results = groups.map(([, id, body]) => {
+        const title = section.match(new RegExp(`<h4 id="${id}">([^<]+)</h4>`))[1];
+        const rows = [...body.matchAll(/<li\b[^>]*>([^]*?)<\/li>/g)].map(match =>
+            match[1].replace(/<[^>]*>/g, " ").trim().replace(/\s+/g, " "));
+        return [title, translate(title, "en"), rows];
+    });
+    assert.deepEqual(results, [
+        ["国赛", "National", [
+            "三等奖 全国职业院校技能大赛 大数据技术与应用 · 高职组团体赛 2021"
+        ]],
+        ["省赛", "Provincial", [
+            "一等奖 全国大学生信息安全竞赛 安徽省赛 · 网络攻防赛道 2021",
+            "三等奖 安徽省大学生网络与分布式系统创新设计大赛 2021",
+            "三等奖 安徽省大数据与人工智能应用竞赛 作品赛 2021",
+            "省赛获奖 安徽省大学生网络攻防赛 2020"
+        ]],
+        ["专项邀请赛", "Invitational", [
+            "三等奖 “中国电信杯”安徽省高校网络安全邀请赛 2021"
+        ]]
+    ]);
+    const experience = html.match(/aria-labelledby="about-experience">([^]*?)<\/section>/)[1];
+    assert.match(experience, /华东北分区赛/);
+    assert.match(experience, /1\+X Web 前端开发/);
+    assert.match(experience, /电信行业网络安全管理/);
+    assert.doesNotMatch(experience, /等奖|获奖/);
+});
+
+test("About translates visible text, keeps the version hooks and links to existing gallery sections", async () => {
+    const html = await read("src/b_html/about.html");
+    const gallery = await read("projects/index.html");
+    for (const text of html.split(/<[^>]+>/).filter(value => /[\p{Script=Han}。]/u.test(value))) {
+        assert.doesNotMatch(translate(text, "en"), /[\p{Script=Han}。]/u, text);
+    }
+    for (const id of ["local-version", "remote-version", "version-status"]) {
+        assert.equal(html.split('id="' + id + '"').length, 2);
+    }
+    const targets = [...html.matchAll(/href="https:\/\/projects\.lcean\.com\/#([\w-]+)"/g)];
+    assert.ok(targets.length > 0);
+    for (const [, id] of targets) assert.ok(gallery.includes('id="' + id + '"'));
+    assert.doesNotMatch(html, /mailto:|linkedin\.com|twitter\.com|\.xlsx|moe\.gov\.cn|职业技术学院|证书编号|\d{11}/i);
+});
+
 test("both header surfaces expose the same native language buttons", async () => {
     const html = await read("index.html");
     for (const language of ["zh", "en"]) {
@@ -477,6 +523,7 @@ test("the secondary navigation retains its original Sakura stylesheet and layout
     const base = new URL("Zd/Sakuramain/", root);
     const html = await read("Zd/Sakuramain/index.html");
     assert.match(html, /<canvas id="sakura"/);
+    assert.doesNotMatch(html, /mailto:|uin=|images\/(qq|vx|zfb)\.png/i);
     assert.match(html, /无论你成功与否/);
     assert.match(html, /id="sakura_point_vsh"/);
     assert.doesNotMatch(html, /ConsoleBan|src="1\.jpg"|id="sites"|id="tools"/);
