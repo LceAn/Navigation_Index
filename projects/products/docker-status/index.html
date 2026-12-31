@@ -10,18 +10,20 @@
     <meta property="og:title" content="Docker Status · 容器监测 · LceAn">
     <meta property="og:description" content="把整机资源和每个 Docker 容器的用量放在同一页，找出 CPU、内存或网络开销来自哪里。">
     <meta property="og:url" content="https://projects.lcean.com/products/docker-status/">
-
+    <meta property="og:image" content="https://projects.lcean.com/screens/docker-status--dashboard.png">
     <link rel="canonical" href="https://projects.lcean.com/products/docker-status/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20261231b">
     <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <link rel="stylesheet" href="../../studio.css?v=20261231b">
+    <link rel="stylesheet" href="../../stories.css?v=20261231b">
     <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231b"></script>
+    <script defer src="../../stories.js?v=20261231b"></script>
 </head>
-<body class="detail blue">
+<body class="detail blue" data-product="docker-status">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20261231b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,33 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening containers"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10m-5-17 9 5"/></svg><span>Web · Flask</span><i></i><span data-en="Container monitor">容器监测</span></div>
         <h1>Docker Status</h1>
         <p class="promise" data-en="Which container is keeping the host busy?">主机忙，忙在哪个容器？</p>
         <p class="summary" data-en="Compare host resources with individual Docker containers to see where CPU, memory and network traffic go.">把整机资源和每个 Docker 容器的用量放在同一页，找出 CPU、内存或网络开销来自哪里。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/DockerStatusWeb#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/DockerStatusWeb" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10m-5-17 9 5"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Compare resources by container">按资源查看示例容器</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong>CPU</strong><span data-en="Compare CPU use across running services.">比较同时运行的服务正在使用多少处理时间。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Memory">内存</strong><span data-en="Tell a compute-heavy job from a memory-heavy service.">区分计算繁忙的任务和常驻内存较大的服务。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Network">网络</strong><span data-en="Use container traffic to spot large transfers.">从容器流量找到传输量大的任务。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10m-5-17 9 5"/></svg></span><strong>Docker Status</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3>CPU</h3><dl><div><dt><span>web</span></dt><dd>8%</dd></div><div><dt><span>worker</span></dt><dd>46%</dd></div><div><dt><span>db</span></dt><dd>12%</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Memory">内存</h3><dl><div><dt><span>web</span></dt><dd>164 MB</dd></div><div><dt><span>worker</span></dt><dd>512 MB</dd></div><div><dt><span>db</span></dt><dd>1.4 GB</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Network">网络</h3><dl><div><dt><span>web</span></dt><dd>2.7 GB</dd></div><div><dt><span>worker</span></dt><dd>76 MB</dd></div><div><dt><span>db</span></dt><dd>452 MB</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><figure class="capture capture-host">
+        <a href="../../screens/docker-status--dashboard.png" class="magnify" aria-haspopup="dialog">
+            <img width="1260" height="1048" alt="主机与容器用量" data-alt-en="Host and container usage"
+                 src="../../screens/docker-status--dashboard.png"  fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Host and container usage">主机与容器用量</figcaption>
+    </figure></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Compare resources by container">按资源查看示例容器</h2><div class="resources"><div><h3>CPU</h3>
+                    <dl><div><dt>web</dt>
+                        <dd style="--load:8%">8%</dd></div><div><dt>worker</dt>
+                        <dd style="--load:46%">46%</dd></div><div><dt>db</dt>
+                        <dd style="--load:12%">12%</dd></div></dl><p data-en="Compare CPU use across running services.">比较同时运行的服务正在使用多少处理时间。</p></div><div><h3 data-en="Memory">内存</h3>
+                    <dl><div><dt>web</dt>
+                        <dd style="--load:11%">164 MB</dd></div><div><dt>worker</dt>
+                        <dd style="--load:36%">512 MB</dd></div><div><dt>db</dt>
+                        <dd style="--load:97%">1.4 GB</dd></div></dl><p data-en="Tell a compute-heavy job from a memory-heavy service.">区分计算繁忙的任务和常驻内存较大的服务。</p></div><div><h3 data-en="Network">网络</h3>
+                    <dl><div><dt>web</dt>
+                        <dd style="--load:90%">2.7 GB</dd></div><div><dt>worker</dt>
+                        <dd style="--load:3%">76 MB</dd></div><div><dt>db</dt>
+                        <dd style="--load:15%">452 MB</dd></div></dl><p data-en="Use container traffic to spot large transfers.">从容器流量找到传输量大的任务。</p></div>
+                    </div><small class="sample" data-en="Sample data">示例数据</small></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Requires access to the local Docker Engine. Run in a trusted administration environment.">需要访问本机 Docker Engine。只在可信的管理环境中运行。</p>
@@ -92,7 +90,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.">
+<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日历里，每一天的高低代表收支金额。点开一格查账，拉远看整月的资金流向，再回到资产和负债。|See spending and income rise out of a calendar. Open one day to check the entries, or step back to see cash flow, assets and debt.">
         <a class="product-link" href="../../products/personal-erp/" data-local-page>
             <img class="app-icon sculpture" src="../../art/wallet-small.webp" width="68" height="68" alt="">
             <div>
@@ -120,5 +118,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

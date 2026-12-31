@@ -10,18 +10,20 @@
     <meta property="og:title" content="xterminal · Linux 系统面板 · LceAn">
     <meta property="og:description" content="一个 Go 源文件，内含网页和 JSON 接口。打开浏览器就能查看主机负载、存储和网络状态。">
     <meta property="og:url" content="https://projects.lcean.com/products/xterminal/">
-
+    <meta property="og:image" content="https://projects.lcean.com/screens/xterminal--preview.png">
     <link rel="canonical" href="https://projects.lcean.com/products/xterminal/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20261231b">
     <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <link rel="stylesheet" href="../../studio.css?v=20261231b">
+    <link rel="stylesheet" href="../../stories.css?v=20261231b">
     <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231b"></script>
+    <script defer src="../../stories.js?v=20261231b"></script>
 </head>
-<body class="detail mint">
+<body class="detail mint" data-product="xterminal">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20261231b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,20 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening telemetry"><figure class="capture capture-host">
+        <a href="../../screens/xterminal--preview.png" class="magnify" aria-haspopup="dialog">
+            <img width="1280" height="991" alt="系统概览 · 负载和磁盘" data-alt-en="System overview · load and storage"
+                 src="../../screens/xterminal--preview.png"  fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="System overview · load and storage">系统概览 · 负载和磁盘</figcaption>
+    </figure><div><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span>Linux · Go</span><i></i><span data-en="System dashboard">Linux 系统面板</span></div>
         <h1>xterminal</h1>
         <p class="promise" data-en="Your Linux host at a glance.">一页看完主机近况。</p>
         <p class="summary" data-en="One Go source file includes a web UI and JSON API for load, storage and network statistics.">一个 Go 源文件，内含网页和 JSON 接口。打开浏览器就能查看主机负载、存储和网络状态。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/xterminal#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/xterminal" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Inside the host">主机的实时切面</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Load">负载</strong><span data-en="Review CPU load, temperature and memory use.">查看处理器负载、温度和内存占用。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Disks">存储</strong><span data-en="Compare free space by filesystem.">按文件系统核对剩余空间。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Network">网络</strong><span data-en="Inspect network traffic totals and socket counts.">查看网络接口收发总量与连接数。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span><strong>xterminal</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Load">负载</h3><dl><div><dt><span>CPU</span></dt><dd>24%</dd></div><div><dt><span data-en="Thermal">温度</span></dt><dd>52 °C</dd></div><div><dt><span>RAM</span></dt><dd>6.4 GB</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Disks">存储</h3><dl><div><dt><span>Root</span></dt><dd>42 GB</dd></div><div><dt><span>Data</span></dt><dd>320 GB</dd></div><div><dt><span>Backup</span></dt><dd>1.2 TB</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Network">网络</h3><dl><div><dt><span>RX</span></dt><dd>26 GB</dd></div><div><dt><span>TX</span></dt><dd>9 GB</dd></div><div><dt><span>TCP</span></dt><dd>74</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="annotations"><span>Go</span><span>Linux</span><span>JSON</span></div></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Inside the host">主机的实时切面</h2><div class="gauges"><div><h3 data-en="Load">负载</h3><b>24%</b><span>CPU</span><p data-en="Review CPU load, temperature and memory use.">查看处理器负载、温度和内存占用。</p></div><div><h3 data-en="Disks">存储</h3><b>42 GB</b><span>Root</span><p data-en="Compare free space by filesystem.">按文件系统核对剩余空间。</p></div><div><h3 data-en="Network">网络</h3><b>26 GB</b><span>RX</span><p data-en="Inspect network traffic totals and socket counts.">查看网络接口收发总量与连接数。</p></div></div><small class="sample" data-en="Sample data">示例数据</small></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Run on the Linux host you want to observe. Keep the dashboard inside your trusted network.">在需要观察的 Linux 主机上运行，将管理界面留在自己的可信网络内。</p>
@@ -92,7 +77,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.">
+<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日历里，每一天的高低代表收支金额。点开一格查账，拉远看整月的资金流向，再回到资产和负债。|See spending and income rise out of a calendar. Open one day to check the entries, or step back to see cash flow, assets and debt.">
         <a class="product-link" href="../../products/personal-erp/" data-local-page>
             <img class="app-icon sculpture" src="../../art/wallet-small.webp" width="68" height="68" alt="">
             <div>
@@ -120,5 +105,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

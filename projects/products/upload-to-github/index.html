@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/upload-to-github/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/upload-to-github/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20261231b">
     <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <link rel="stylesheet" href="../../studio.css?v=20261231b">
+    <link rel="stylesheet" href="../../stories.css?v=20261231b">
     <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231b"></script>
+    <script defer src="../../stories.js?v=20261231b"></script>
 </head>
-<body class="detail violet">
+<body class="detail violet" data-product="upload-to-github">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20261231b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,22 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening changes"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg><span>Python · Git</span><i></i><span data-en="Git assistant">Git 提交助手</span></div>
         <h1 class="long">UploadToGithub</h1>
         <p class="promise" data-en="Review the diff before you push.">推送之前，先过一遍改动。</p>
         <p class="summary" data-en="Check your repository, inspect changes, then stage, commit and push in one interactive command-line flow.">在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/UploadToGithub#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/UploadToGithub" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel violet"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Three checkpoints for a commit">一次提交的三个关口</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Repository">仓库</strong><span data-en="Verify the current working copy and remote.">先对照当前工作目录和远端。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Files">文件</strong><span data-en="See what changed and which files are new.">查看哪些文件被修改，哪些刚加入。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Commit">提交</strong><span data-en="Review the message before choosing to push.">确认提交说明，再决定是否推送。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel violet"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg></span><strong>UploadToGithub</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Repository">仓库</h3><dl><div><dt><span data-en="Folder">目录</span></dt><dd>sample-app</dd></div><div><dt><span data-en="Remote">远端</span></dt><dd>origin</dd></div><div><dt><span data-en="Branch">分支</span></dt><dd>feature</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Files">文件</h3><dl><div><dt><span>index.html</span></dt><dd>M</dd></div><div><dt><span>style.css</span></dt><dd>M</dd></div><div><dt><span>notes.md</span></dt><dd>A</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Commit">提交</h3><dl><div><dt><span data-en="Message">说明</span></dt><dd>Update UI</dd></div><div><dt><span data-en="Files">文件</span></dt><dd>3</dd></div><div><dt><span data-en="Push">推送</span></dt><dd data-en="Pending">待确认</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="diff"><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg> sample-app <strong>feature</strong></div>
+                <div><b>M</b>index.html<i>+12</i></div><div><b>M</b>style.css<i>+18</i></div><div><b>A</b>notes.md<i>+6</i></div>
+                <footer>Update UI <small class="sample" data-en="Sample data">示例数据</small></footer></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Three checkpoints for a commit">一次提交的三个关口</h2><ol class="sequence checks"><li>
+        <span class="order">01</span><div><h3 data-en="Repository">仓库</h3><p data-en="Verify the current working copy and remote.">先对照当前工作目录和远端。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Files">文件</h3><p data-en="See what changed and which files are new.">查看哪些文件被修改，哪些刚加入。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Commit">提交</h3><p data-en="Review the message before choosing to push.">确认提交说明，再决定是否推送。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Use inside your Git checkout. Double-check the target branch and file list before pushing.">在自己的 Git 工作副本中使用。推送前确认目标分支与文件清单。</p>

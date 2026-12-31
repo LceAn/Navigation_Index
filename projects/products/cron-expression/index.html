@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/cron-expression/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/cron-expression/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20261231b">
     <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <link rel="stylesheet" href="../../studio.css?v=20261231b">
+    <link rel="stylesheet" href="../../stories.css?v=20261231b">
     <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231b"></script>
+    <script defer src="../../stories.js?v=20261231b"></script>
 </head>
-<body class="detail indigo">
+<body class="detail indigo" data-product="cron-expression">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20261231b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,24 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening scheduler"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg><span>Python · Tkinter</span><i></i><span data-en="Cron builder">定时表达式</span></div>
         <h1 class="long">CronExpression</h1>
         <p class="promise" data-en="Schedule down to the second.">从第几秒开始，也能选。</p>
         <p class="summary" data-en="Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/CronExpression#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/CronExpression" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Three everyday schedules">三种常用的执行时间</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Hourly">每小时</strong><span data-en="Run on the hour.">在每小时的第零分零秒执行。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Daily">每天</strong><span data-en="Schedule a routine task for 8:30 each morning.">把每天的例行任务放在早上八点半。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Monthly">每月</strong><span data-en="Run a monthly review at 9 am on the first day of the month.">每月一号上午九点整理上月数据。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span><strong>CronExpression</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Hourly">每小时</h3><dl><div><dt><span data-en="Seconds">秒</span></dt><dd>0</dd></div><div><dt><span data-en="Minutes">分</span></dt><dd>0</dd></div><div><dt><span>Cron</span></dt><dd>0 0 * * * *</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Daily">每天</h3><dl><div><dt><span data-en="Minutes">分</span></dt><dd>30</dd></div><div><dt><span data-en="Hours">时</span></dt><dd>8</dd></div><div><dt><span>Cron</span></dt><dd>0 30 8 * * *</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Monthly">每月</h3><dl><div><dt><span data-en="Hours">时</span></dt><dd>9</dd></div><div><dt><span data-en="Day">日</span></dt><dd>1</dd></div><div><dt><span>Cron</span></dt><dd>0 0 9 1 * *</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="work-sample cron-pad">
+    <div class="mini-switch" role="group" hidden>
+    <button type="button" aria-pressed="false" data-en="Hourly">每小时</button><button type="button" aria-pressed="true" data-en="Daily">每天</button><button type="button" aria-pressed="false" data-en="Monthly">每月</button></div>
+        <div class="fields"><div><b>0</b><span data-en="SEC">秒</span></div><div><b>30</b><span data-en="MIN">分</span></div><div><b>8</b><span data-en="HR">时</span></div><div><b>*</b><span data-en="DAY">日</span></div><div><b>*</b><span data-en="MON">月</span></div><div><b>*</b><span data-en="DOW">周</span></div></div>
+        <output data-cron><span data-en="Daily at 08:30">每天 08:30</span></output><small class="sample" data-en="Interactive example · sample data">交互示例 · 模拟数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Three everyday schedules">三种常用的执行时间</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Hourly">每小时</h3><p data-en="Run on the hour.">在每小时的第零分零秒执行。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Daily">每天</h3><p data-en="Schedule a routine task for 8:30 each morning.">把每天的例行任务放在早上八点半。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Monthly">每月</h3><p data-en="Run a monthly review at 9 am on the first day of the month.">每月一号上午九点整理上月数据。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Requires Python and Tkinter. Seconds come first; don’t paste this format into a standard five-field crontab.">需要 Python 与 Tkinter。此格式以秒开头，不能原样填进标准的五字段 crontab。</p>

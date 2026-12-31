@@ -10,18 +10,20 @@
     <meta property="og:title" content="Local Navigation · 本地导航页 · LceAn">
     <meta property="og:description" content="把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。">
     <meta property="og:url" content="https://projects.lcean.com/products/local-navigation/">
-    <meta property="og:image" content="https://projects.lcean.com/art/compass.webp">
+    <meta property="og:image" content="https://projects.lcean.com/screens/local-navigation--home-day.png">
     <link rel="canonical" href="https://projects.lcean.com/products/local-navigation/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20261231b">
     <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <link rel="stylesheet" href="../../studio.css?v=20261231b">
+    <link rel="stylesheet" href="../../stories.css?v=20261231b">
     <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231b"></script>
+    <script defer src="../../stories.js?v=20261231b"></script>
 </head>
-<body class="detail blue">
+<body class="detail blue" data-product="local-navigation">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20261231b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,46 +45,40 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening portal"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h6v6h-6Z"/></svg><span>Web · LAN</span><i></i><span data-en="Local start page">本地导航页</span></div>
         <h1>Local Navigation</h1>
         <p class="promise" data-en="One address for your whole network.">局域网里，只记一个入口。</p>
         <p class="summary" data-en="Organize services, local models and tools on a browser start page for your home or studio. Embed the dashboards you open every day.">把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/LocalNavigationPage#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/LocalNavigationPage" data-en="Source code">GitHub 源码</a></div>
+    </div><div class="browser-paper">
+                <div class="switchboard">
+        <div class="strip-switch" role="group" aria-label="Local Navigation" hidden><button type="button" aria-pressed="false" aria-controls="capture-home" data-en="Search home">搜索首页</button><button type="button" aria-pressed="true" aria-controls="capture-services" data-en="Service directory">展开导航</button></div>
+        <div id="capture-home" hidden><figure class="capture capture-home">
+        <a href="../../screens/local-navigation--home-day.png" class="magnify" aria-haspopup="dialog">
+            <img width="1424" height="849" alt="首页 · 聚焦搜索" data-alt-en="Home · focus on search"
+                 src="../../screens/local-navigation--home-day.png"  loading="lazy" decoding="async">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Home · focus on search">首页 · 聚焦搜索</figcaption>
+    </figure></div><div id="capture-services"><figure class="capture capture-services">
+        <a href="../../screens/local-navigation--navigation-day.png" class="magnify" aria-haspopup="dialog">
+            <img width="1424" height="849" alt="导航 · 按分类打开服务" data-alt-en="Directory · services by category"
+                 src="../../screens/local-navigation--navigation-day.png"  fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Directory · services by category">导航 · 按分类打开服务</figcaption>
+    </figure></div>
     </div>
-            <div class="sculpture-view art-compass">
-        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/compass.webp">
-        <div class="glance glass">
-            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h6v6h-6Z"/></svg><span data-en="Services">本地服务</span><small data-en="Sample data">示例数据</small></div>
-            <div><strong>12</strong><span data-en="online">在线</span></div>
-        </div>
-    </div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="From daily services to local models">从常用服务到本地模型</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Shortcuts">服务入口</strong><span data-en="Group URLs and ports by purpose instead of recreating bookmarks on each device.">按用途整理网址和端口，换台设备也不用重新翻书签。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Local AI">本地 AI</strong><span data-en="Keep Ollama models, MCP services and skills within reach.">集中查看 Ollama 模型、MCP 服务和常用 Skills。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Dashboards">面板</strong><span data-en="Open embeddable status pages without leaving the directory.">让支持嵌入的状态页直接在导航里展开。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="compass">
-                    <div class="bar"><img class="app-icon sculpture" src="../../art/compass-small.webp" width="68" height="68" alt=""><strong>Local Navigation</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Shortcuts">服务入口</h3><dl class="tile-view"><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg><span data-en="Files">文件</span></dt><dd>NAS</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h6v6h-6Z"/></svg><span data-en="Photos">相册</span></dt><dd>Gallery</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9m-6 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></svg><span data-en="Reading">阅读</span></dt><dd>RSS</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Local AI">本地 AI</h3><dl class="tile-view"><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg><span data-en="Models">模型</span></dt><dd>Ollama</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span data-en="Tools">工具</span></dt><dd>MCP</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10m-5-17 9 5"/></svg><span data-en="Skills">技能</span></dt><dd>Skills</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Dashboards">面板</h3><dl class="tile-view"><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4m-6 4v-4h12v4"/></svg><span data-en="Network">网络</span></dt><dd>LAN</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10m-5-17 9 5"/></svg><span data-en="Containers">容器</span></dt><dd>Docker</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span data-en="Host">主机</span></dt><dd>CPU</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                </div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="From daily services to local models">从常用服务到本地模型</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Shortcuts">服务入口</h3><p data-en="Group URLs and ports by purpose instead of recreating bookmarks on each device.">按用途整理网址和端口，换台设备也不用重新翻书签。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Local AI">本地 AI</h3><p data-en="Keep Ollama models, MCP services and skills within reach.">集中查看 Ollama 模型、MCP 服务和常用 Skills。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Dashboards">面板</h3><p data-en="Open embeddable status pages without leaving the directory.">让支持嵌入的状态页直接在导航里展开。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
-                <p data-en="No build step. Edit the sample service list and open the page from a static web server.">无需构建。按仓库示例填写自己的服务清单，再用静态服务器打开页面。</p>
+                <p data-en="Start the local service using the quick start guide. Add a favorite, then try Ctrl + K to find it.">按照仓库的快速开始指南启动本地服务。先加一个常用地址，再试试 Ctrl + K 搜索。</p>
 
             </div>
             <div class="ctas"><a class="pill" href="https://github.com/LceAn/LocalNavigationPage#readme" data-en="Read the guide">使用指南</a></div>
@@ -98,7 +94,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.">
+<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日历里，每一天的高低代表收支金额。点开一格查账，拉远看整月的资金流向，再回到资产和负债。|See spending and income rise out of a calendar. Open one day to check the entries, or step back to see cash flow, assets and debt.">
         <a class="product-link" href="../../products/personal-erp/" data-local-page>
             <img class="app-icon sculpture" src="../../art/wallet-small.webp" width="68" height="68" alt="">
             <div>
@@ -126,5 +122,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

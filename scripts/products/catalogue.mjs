@@ -20,7 +20,7 @@ export const products = [
         topic: "对比三条温控曲线|Find a curve for each workload",
         steps: [
             ["静音|Quiet", "写作、浏览时，让风扇在低温区保持平缓，减少忽快忽慢的噪声。|A gentle slope at low temperatures helps keep speed steady while you read or write.", "32|45|58|70|81|90", "18|22|30|48|72|100"],
-            ["均衡|Balanced", "选好温度来源后，拖动六个节点。两点之间的转速目标会平滑过渡。|Choose a sensor and adjust six points. The target changes linearly between them.", "32|45|58|70|81|90", "25|32|46|62|82|100"],
+            ["均衡|Balanced", "在图上左右拖动，看看模拟温度变化时，转速目标怎样沿六个节点过渡。|Drag across the graph to simulate a temperature change and follow the target speed between six control points.", "32|45|58|70|81|90", "25|32|46|62|82|100"],
             ["性能|Performance", "渲染或编译时，让曲线更早上扬。需要时可以把控制权交还给硬件。|Start ramping up earlier for rendering or builds. Return control to the hardware whenever you need to.", "32|45|58|70|81|90", "38|50|68|83|96|100"]
         ]
     },
@@ -47,16 +47,16 @@ export const products = [
         topic: "一篇文章如何到达你手里|Follow a story from feed to inbox",
         steps: [
             ["订阅|Subscribe", "在阅读页浏览文章，顺便确认每个来源的拉取状态。|Read across sources and check the fetch status of each feed.", "设计周刊|Design Weekly", "RSS", "开源笔记|Open Source Notes", "Atom", "技术日报|Tech Daily", "JSON Feed"],
-            ["筛选|Filter", "从「字体」切到「设计」，看看哪些文章标题会命中。|Switch from “Type” to “Design” to see which headlines match.", "可变字体入门|Variable type", "命中|Match", "设计系统手记|Design systems", "—", "中文字体排印|Chinese type", "命中|Match"],
+            ["筛选|Filter", "从「字体」切到「设计」，看看哪些文章标题会命中。|Switch from “Fonts” to “Design” to see which headlines match.", "可变字体入门|Variable type", "命中|Match", "设计系统手记|Design systems", "—", "中文字体排印|Chinese type", "命中|Match"],
             ["通知|Notify", "按需选择 Telegram、飞书或钉钉，不用一直打开阅读页等更新。|Choose Telegram, Feishu or DingTalk and close the reader while you wait.", "Telegram", "已开启|Active", "飞书|Feishu", "已开启|Active", "钉钉|DingTalk", "未开启|Off"]
         ]
     },
     {
         slug: "personal-erp", anchor: "assets", repo: "personal-erp", name: "Personal ERP", category: "service",
         platform: "Web", art: "wallet", icon: "wallet", color: "mint",
-        kind: "个人资产管理|Personal finance", title: "看见每一笔，也看清全局。|Every transaction. One balance sheet.",
-        intro: "日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.",
-        start: "部署自己的实例，从一个账户和第一笔收支开始。下方均为虚构金额。|Start a self-hosted instance with one account and a first transaction. All amounts here are fictitious.",
+        kind: "个人资产管理|Personal finance", title: "哪一天，花得最多？|Which day cost the most?",
+        intro: "日历里，每一天的高低代表收支金额。点开一格查账，拉远看整月的资金流向，再回到资产和负债。|See spending and income rise out of a calendar. Open one day to check the entries, or step back to see cash flow, assets and debt.",
+        start: "部署自己的实例，从一个账户和第一笔收支开始。画面中的金额为虚构示例。|Start a self-hosted instance with one account and a first transaction. All amounts here are fictitious.",
         topic: "同一本账，三个视角|Three views of the same ledger",
         steps: [
             ["日常收支|Cash flow", "记录一顿午餐或一笔收入，再回看钱花在了哪里。|Log a lunch or a payment, then look back at where the money went.", "午餐|Lunch", "− ¥ 32", "地铁|Transit", "− ¥ 6", "稿费|Writing", "+ ¥ 800"],
@@ -69,7 +69,7 @@ export const products = [
         platform: "Web · LAN", art: "compass", icon: "grid", color: "blue",
         kind: "本地导航页|Local start page", title: "局域网里，只记一个入口。|One address for your whole network.",
         intro: "把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。|Organize services, local models and tools on a browser start page for your home or studio. Embed the dashboards you open every day.",
-        start: "无需构建。按仓库示例填写自己的服务清单，再用静态服务器打开页面。|No build step. Edit the sample service list and open the page from a static web server.",
+        start: "按照仓库的快速开始指南启动本地服务。先加一个常用地址，再试试 Ctrl + K 搜索。|Start the local service using the quick start guide. Add a favorite, then try Ctrl + K to find it.",
         topic: "从常用服务到本地模型|From daily services to local models",
         steps: [
             ["服务入口|Shortcuts", "按用途整理网址和端口，换台设备也不用重新翻书签。|Group URLs and ports by purpose instead of recreating bookmarks on each device.", "文件|Files", "NAS", "相册|Photos", "Gallery", "阅读|Reading", "RSS"],

@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/qinglong-scripts/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/qinglong-scripts/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20261231b">
     <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
+    <link rel="stylesheet" href="../../studio.css?v=20261231b">
+    <link rel="stylesheet" href="../../stories.css?v=20261231b">
     <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script defer src="../../showroom.js?v=20261231b"></script>
+    <script defer src="../../stories.js?v=20261231b"></script>
 </head>
-<body class="detail mint">
+<body class="detail mint" data-product="qinglong-scripts">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20261231b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,24 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening agenda"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V8q0-3 3-3h12l-3-3m0 6 3-3m3 9v2q0 3-3 3H6l3 3m0-6-3 3"/></svg><span>Python · JavaScript</span><i></i><span data-en="Scheduled scripts">定时脚本</span></div>
         <h1>QingLong Scripts</h1>
         <p class="promise" data-en="Put routine tasks on a schedule.">把日常任务放进日程。</p>
         <p class="summary" data-en="A collection of independent scripts for QingLong Panel with per-task setup and schedule notes.">一组面向青龙面板的独立脚本，分别给出运行环境和任务调度说明。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/qinglong-scripts#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/qinglong-scripts" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V8q0-3 3-3h12l-3-3m0 6 3-3m3 9v2q0 3-3 3H6l3 3m0-6-3 3"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Anatomy of a task">了解一项任务</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Choose">选择</strong><span data-en="Choose a task from the collection.">从清单选择需要了解的任务。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Runtime">环境</strong><span data-en="Check the required runtime and dependencies.">检查运行环境和依赖是否齐全。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Schedule">计划</strong><span data-en="Review the schedule documented for each script.">对照脚本说明查看运行周期。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V8q0-3 3-3h12l-3-3m0 6 3-3m3 9v2q0 3-3 3H6l3 3m0-6-3 3"/></svg></span><strong>QingLong Scripts</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Choose">选择</h3><dl><div><dt><span data-en="Task A">任务 A</span></dt><dd>JS</dd></div><div><dt><span data-en="Task B">任务 B</span></dt><dd>Python</dd></div><div><dt><span data-en="Task C">任务 C</span></dt><dd>JS</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Runtime">环境</h3><dl><div><dt><span data-en="Language">语言</span></dt><dd>JavaScript</dd></div><div><dt><span data-en="Runtime">运行时</span></dt><dd>Node.js</dd></div><div><dt><span data-en="Panel">面板</span></dt><dd>QingLong</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Schedule">计划</h3><dl><div><dt><span data-en="Interval">周期</span></dt><dd data-en="Daily">每日</dd></div><div><dt><span data-en="Time">时间</span></dt><dd>08:30</dd></div><div><dt><span data-en="Status">状态</span></dt><dd data-en="Disabled">未启用</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="planner"><header><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg><span data-en="Daily schedule">一天的安排</span></header>
+                <div><time>08:30</time>
+                <span data-en="Task A">任务 A</span><b>JS</b></div><div><time>12:00</time>
+                <span data-en="Task B">任务 B</span><b>Python</b></div><div><time>19:30</time>
+                <span data-en="Task C">任务 C</span><b>JS</b></div><small class="sample" data-en="Sample data">示例数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Anatomy of a task">了解一项任务</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Choose">选择</h3><p data-en="Choose a task from the collection.">从清单选择需要了解的任务。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Runtime">环境</h3><p data-en="Check the required runtime and dependencies.">检查运行环境和依赖是否齐全。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Schedule">计划</h3><p data-en="Review the schedule documented for each script.">对照脚本说明查看运行周期。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Review each script and its dependencies. Run only permitted tasks in accordance with service terms.">按需查看单个脚本及其依赖，只运行你有权执行且符合服务条款的任务。</p>
