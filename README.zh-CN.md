@@ -32,6 +32,8 @@
 - 配置驱动卡片：16 个站点分为生活 / 开发 / 工具三类，可用 `featured` 标记精选；首尾各两张卡片加宽展示。
 - 图片多级兜底：远程图片加载失败时回退到 `src/img/cards/` 下的本地副本，再失败则以六色渐变作为背景。
 - 即时搜索与分类筛选：在卡片标题、描述、英文译名与 URL 中纯前端筛选。
+- 可混合输入中英文关键词，如 `photo 旅行`。按 `/` 聚焦搜索，按 `Esc` 先清除搜索词，再按一次恢复全部分类。卡片可选填字符串数组 `keywords`，补充别名。
+- 分享地址栏中的 `#directory?category=life&q=photo` 可还原筛选。`#about`、`#timeline` 和 `#more` 支持直达、前进、后退和刷新。搜索词只进入片段，复制完整链接时也会带上它。
 - 氛围小组件：每日诗词（jinrishici API）、访问量统计（不蒜子）与访客 IP，均由 `config.features` 中的开关控制。
 - 子页面与扩展：关于、时间线、更多三个子页面，独立的 404 页面，以及 `projects/` 中独立的项目展厅源码。
 
@@ -148,7 +150,8 @@ weblists: [
 ## 测试
 
 ```bash
-node --test tests/navigation.test.mjs
+node --test tests/*.test.mjs
+node scripts/build-products.mjs --check
 ```
 
 测试覆盖配置与卡片数据、本地资源引用、双语词典、展卷与首屏动画计算，以及本 README 的版本徽章与发布标签是否一致。

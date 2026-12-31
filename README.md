@@ -32,6 +32,8 @@ Night mode:
 - Config-driven cards: 16 destinations grouped into Life, Dev and Tools, with optional `featured` highlighting; the first two and last two cards are rendered wide.
 - Resilient images: if the remote image host fails, a card falls back to the bundled local copy under `src/img/cards/`, then to a six-tone gradient background.
 - Instant search and category filters: client-side filtering across card titles, descriptions, translated labels and URLs.
+- Combine terms across languages, e.g. `photo 旅行`. Press `/` to search, then `Esc` to clear the query and again to clear the category. Cards can include an optional `keywords` array of aliases.
+- Share a filter with `#directory?category=life&q=photo`. Link directly to `#about`, `#timeline` or `#more`. Back, Forward and reload restore the view. Search terms stay in the fragment and are included when you copy the link.
 - Ambient widgets: daily poem (jinrishici API), visitor count (busuanzi) and visitor IP display, each controlled by a key in `config.features`.
 - Sub-pages and extras: About, Timeline and More pages, a 404 page, and the standalone Project Gallery source in `projects/`.
 
@@ -148,7 +150,8 @@ weblists: [
 ## Testing
 
 ```bash
-node --test tests/navigation.test.mjs
+node --test tests/*.test.mjs
+node scripts/build-products.mjs --check
 ```
 
 The suite checks the configuration and card data, local asset references, the bilingual dictionary, the curtain and hero animation math, and that the version badge in this README matches the release tag.

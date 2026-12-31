@@ -3,6 +3,11 @@ import { localizeTree, resolveLanguage, translate } from "./i18n.js?20261231v1";
 import { startHeroIntro } from "./hero-intro.js?20261129v1";
 import { createCurtain } from "./curtain.js?20261214v3";
 
+import { directoryIndex, searchTerms, matchesTerms, fragmentFor, readDestination } from "./directory.js?20261231v1";
+
+let directoryGrid;
+let pageController;
+let activeHash = "";
 const state = {
     currentView: "directory",
     theme: "light",
@@ -131,7 +136,7 @@ function loadDynamicPoem() {
     if (!configData.features?.poetry) return;
 
     const script = document.createElement("script");
-    script.src = "src/js/jinrishici.js";
+    script.src = "src/js/jinrishici.js?20261231v1";
     script.async = true;
     script.addEventListener("load", () => {
         if (!window.jinrishici?.load) return;
@@ -143,7 +148,7 @@ function loadDynamicPoem() {
             const sentence = document.getElementById("poem-sentence");
             const source = document.getElementById("poem-source");
             sentence.textContent = content;
-
+            if (source) source.textContent = "";
             if (origin && source) {
                 const dynasty = origin.dynasty ? `[${origin.dynasty}] ` : "";
                 const author = origin.author || "";
@@ -192,8 +197,10 @@ function createCard(item, index) {
     card.target = "_blank";
     card.rel = "noopener noreferrer";
     card.dataset.category = item.category || "tools";
-    card.dataset.search = [item.title, item.description, translate(item.title, "en"),
-        translate(item.description, "en"), item.url].join(" ").toLocaleLowerCase();
+    card.dataset.search = directoryIndex([
+        item.title, item.description, translate(item.title, "en"), translate(item.description, "en"), item.url,
+        ...(Array.isArray(item.keywords) ? item.keywords : [])
+    ]);
     card.dataset.index = String(index);
     card.dataset.wide = String(index < 2 || index >= configData.weblists.length - 2);
 
@@ -253,25 +260,31 @@ function createCard(item, index) {
 
 function filterDirectory() {
     if (state.currentView !== "directory") return;
-    const query = state.query.trim().toLocaleLowerCase();
+    const terms = searchTerms(state.query);
     let count = 0;
     document.querySelectorAll(".nav-card").forEach((card) => {
         const matches = (state.category === "all" || card.dataset.category === state.category)
-            && card.dataset.search.includes(query);
+            && matchesTerms(card.dataset.search, terms);
         card.hidden = !matches;
-        card.classList.toggle("is-wide", card.dataset.wide === "true" && !query && state.category === "all");
+        card.classList.toggle("is-wide", card.dataset.wide === "true" && !terms.length && state.category === "all");
         if (matches) count++;
     });
     document.querySelectorAll("button[data-category]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.category === state.category));
     });
     document.querySelector(".empty-state").hidden = count !== 0;
+    const showSummary = count > 0 && (terms.length > 0 || state.category !== "all");
+    directoryGrid.classList.toggle("one-match", count === 1);
+    document.getElementById("filter-summary").classList.toggle("sr-only", !showSummary);
+    document.getElementById("reset-filters").hidden = !showSummary;
     elements.filterStatus.textContent = language === "en"
         ? `${count} ${count === 1 ? "site" : "sites"} found`
         : `找到 ${count} 个站点`;
 }
 
-function renderDirectory({ shouldScroll = false } = {}) {
+function renderDirectory() {
+    pageController?.abort();
+    pageController = null;
     state.currentView = "directory";
     state.pageRequest++;
     refreshHeader();
@@ -284,6 +297,15 @@ function renderDirectory({ shouldScroll = false } = {}) {
     elements.backButton.hidden = true;
     document.querySelectorAll(".nav-link").forEach((link) => link.classList.remove("is-active"));
 
+    // Reuse the detached cards, including their loaded images and local fallbacks.
+    if (!directoryGrid) directoryGrid = buildDirectory();
+    if (directoryGrid.parentNode !== elements.dynamicContent) elements.dynamicContent.replaceChildren(directoryGrid);
+    localizeTree(directoryGrid, language);
+    updateCardLabels();
+    filterDirectory();
+}
+
+function buildDirectory() {
     const grid = document.createElement("div");
     grid.className = "cards-grid";
     grid.id = "cards-grid";
@@ -295,16 +317,9 @@ function renderDirectory({ shouldScroll = false } = {}) {
     empty.className = "empty-state";
     empty.hidden = true;
     empty.innerHTML = '<h3>这个角落还没找到</h3><p>试试站点名称、描述或域名，也可以换个分类。</p><button type="button">查看全部站点</button>';
-    empty.querySelector("button").addEventListener("click", () => {
-        state.category = "all";
-        state.query = "";
-        elements.search.value = "";
-        filterDirectory();
-        elements.search.focus({ preventScroll: true });
-    });
+    empty.querySelector("button").addEventListener("click", resetFilters);
     grid.append(empty);
 
-    elements.dynamicContent.replaceChildren(grid);
     if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
         const arrival = new IntersectionObserver((entries) => {
             for (const { target, isIntersecting } of entries) {
@@ -315,13 +330,7 @@ function renderDirectory({ shouldScroll = false } = {}) {
         });
         grid.querySelectorAll(".nav-card").forEach(card => arrival.observe(card));
     }
-    localizeTree(grid, language);
-    updateCardLabels();
-    filterDirectory();
-
-    if (shouldScroll) {
-        scrollToElement(elements.directory);
-    }
+    return grid;
 }
 
 function scrollToElement(element) {
@@ -358,8 +367,10 @@ function hydrateContentIcons(container) {
 }
 
 async function loadPage(pageName) {
+    if (!Object.hasOwn(pageMap, pageName)) return;
     const page = pageMap[pageName];
-    if (!page) return;
+    pageController?.abort();
+    pageController = new AbortController();
 
     state.currentView = pageName;
     const requestId = ++state.pageRequest;
@@ -369,6 +380,8 @@ async function loadPage(pageName) {
     elements.directoryLabel.hidden = true;
     elements.directoryTools.hidden = true;
     elements.filterStatus.textContent = "";
+    document.getElementById("filter-summary").classList.add("sr-only");
+    document.getElementById("reset-filters").hidden = true;
     elements.directoryTitle.textContent = page.title;
     elements.sectionEyebrow.textContent = "";
     localizeTree(elements.directoryTitle, language);
@@ -382,10 +395,11 @@ async function loadPage(pageName) {
     loading.textContent = "正在加载…";
     localizeTree(loading, language);
     elements.dynamicContent.replaceChildren(loading);
+    elements.directoryTitle.focus({ preventScroll: true });
     scrollToElement(elements.directory);
 
     try {
-        const response = await fetch(page.path);
+        const response = await fetch(page.path, { signal: pageController.signal });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const html = await response.text();
@@ -517,42 +531,111 @@ function initHeaderReveal() {
     recalculateThreshold();
 }
 
+function destinationHash(view) {
+    return fragmentFor({ view, category: state.category, query: state.query });
+}
+
+function recordView(view, replace = false) {
+    const hash = destinationHash(view);
+    if (hash === location.hash) return;
+    const url = new URL(location.href);
+    url.hash = hash;
+    try {
+        // Keep typing and category clicks in one history entry.
+        if (replace) history.replaceState(history.state, "", url);
+        else history.pushState(null, "", url);
+        activeHash = location.hash;
+    } catch {
+        // Sandboxed previews and rate-limited history must not disable navigation.
+    }
+}
+
+function resetFilters() {
+    state.category = "all";
+    state.query = elements.search.value = "";
+    updateFilters();
+    elements.search.focus({ preventScroll: true });
+}
+
+function updateFilters() {
+    filterDirectory();
+    recordView("directory", true);
+}
+
+function displayDestination(view, { focus = false, initial = false, search = false } = {}) {
+    if (Object.hasOwn(pageMap, view)) {
+        loadPage(view);
+        return;
+    }
+    if (!directoryGrid || state.currentView !== "directory") renderDirectory();
+    else filterDirectory();
+    if (view === "home") {
+        if (!initial) scrollToElement(document.getElementById("home"));
+        return;
+    }
+    if (search) elements.search.focus({ preventScroll: true });
+    else if (focus) {
+        const button = document.querySelector('button[data-category][aria-pressed="true"]');
+        button?.focus({ preventScroll: true });
+    }
+    scrollToElement(elements.directory);
+}
+
+function restoreDestination(initial = false) {
+    // A traversal may dispatch both popstate and hashchange, in that order.
+    if (!initial && activeHash === location.hash) return;
+    activeHash = location.hash;
+    const { view, category, query } = readDestination(activeHash);
+    state.category = category;
+    state.query = elements.search.value = query;
+    displayDestination(view, { initial, focus: !initial });
+}
+
+function navigate(view, options) {
+    recordView(view);
+    displayDestination(view, options);
+}
+
 function bindNavigation() {
+    document.getElementById("reset-filters").addEventListener("click", resetFilters);
+    window.addEventListener("popstate", () => restoreDestination());
+    window.addEventListener("hashchange", () => restoreDestination());
     document.querySelectorAll("[data-page]").forEach((button) => {
-        button.addEventListener("click", () => loadPage(button.dataset.page));
+        button.addEventListener("click", () => navigate(button.dataset.page));
     });
-
-    document.querySelector("[data-home-link]").addEventListener("click", (event) => {
-        if (state.currentView !== "directory") renderDirectory();
-        if (window.scrollY < elements.directory.offsetTop - 20) return;
-        event.preventDefault();
-        scrollToElement(document.getElementById("home"));
-    });
-
-    elements.backButton.addEventListener("click", () => renderDirectory());
-    document.querySelectorAll('a[href="#directory"]').forEach((link) => {
-        link.addEventListener("click", () => {
-            if (state.currentView !== "directory") renderDirectory();
+    elements.backButton.addEventListener("click", () => navigate("directory", { focus: true }));
+    document.querySelectorAll('a[href="#home"], a[href="#directory"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            navigate(link.hash.slice(1), { focus: true });
         });
     });
     document.querySelectorAll("button[data-category]").forEach((button) => {
         button.addEventListener("click", () => {
             state.category = button.dataset.category;
-            filterDirectory();
+            updateFilters();
         });
     });
-    elements.search.addEventListener("input", () => {
+    function search() {
         state.query = elements.search.value;
-        filterDirectory();
+        updateFilters();
+    }
+    elements.search.addEventListener("input", event => { if (!event.isComposing) search(); });
+    elements.search.addEventListener("compositionend", search);
+    elements.search.addEventListener("keydown", event => {
+        if (event.isComposing || event.key !== "Escape") return;
+        event.preventDefault();
+        if (elements.search.value) elements.search.value = "";
+        else state.category = "all";
+        search();
     });
     document.addEventListener("keydown", (event) => {
         const target = event.target;
-        if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey
+        if (event.defaultPrevented || event.isComposing || event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey
             || target.closest("input, textarea, select, [contenteditable]")) return;
         event.preventDefault();
-        if (state.currentView !== "directory") renderDirectory();
-        elements.search.focus({ preventScroll: true });
-        scrollToElement(elements.directory);
+        navigate("directory", { search: true });
     });
 }
 
@@ -562,7 +645,7 @@ function init() {
     initLanguageControls();
     initHeaderReveal();
     bindNavigation();
-    renderDirectory();
+    restoreDestination(true);
     applyLanguage();
     startHeroIntro();
     const deferNonCritical = window.requestIdleCallback

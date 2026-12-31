@@ -187,3 +187,7 @@ No actionable P0, P1, or P2 differences remain.
 - Mobile viewport: `390 × 844`; no horizontal overflow; second screen begins at `844px`; footer height is `50px`.
 
 final result: passed
+
+## Directory and page navigation · 2026-12-31
+
+Tested in Chrome at 320, 390, 768 and 1340 px with reduced motion and external requests blocked. Checked direct links, mixed-language filters, switching language, reload on a subpage, Back and Forward, keyboard reset, card reuse and viewport overflow. The 390 px dark view uses a full-width card for a single result. The desktop header uses the local GitHub mark from `Zd/Sakuramain/images/svg/github.svg`.
