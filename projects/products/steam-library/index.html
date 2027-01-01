@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/steam-library/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/steam-library/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail blue">
+<body class="detail blue" data-product="steam-library">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,32 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening playtime"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6Q21 4 22 17q0 5-6-1H8q-6 6-6 1Q3 4 9 7Zm-4 5h5m-2.5-2.5v5M15 13h.1m2-2h.1"/></svg><span>Python · CSV</span><i></i><span data-en="Library export">游戏库整理</span></div>
         <h1>Steam Inventory</h1>
         <p class="promise" data-en="Your game library in a spreadsheet.">把游戏时光，存成一张表。</p>
         <p class="summary" data-en="Sort a public Steam library by playtime or turn a saved library page into a CSV with game and achievement data.">按游玩时长整理公开 Steam 游戏库。也可以读取保存的页面，把游戏和成就信息带进 CSV。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/Steam_Inventory_List#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/Steam_Inventory_List" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6Q21 4 22 17q0 5-6-1H8q-6 6-6 1Q3 4 9 7Zm-4 5h5m-2.5-2.5v5M15 13h.1m2-2h.1"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="From library to CSV">从游戏库到表格</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Playtime">游玩时长</strong><span data-en="Rank the games you play by total hours.">按累计时长列出常玩的游戏。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Achievements">成就</strong><span data-en="Read achievement data from the saved page.">从保存的页面中整理每款游戏的成就数据。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Export">导出</strong><span data-en="Keep filtering the CSV in your favorite spreadsheet app.">存成 CSV，在自己喜欢的表格软件里继续筛选。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6Q21 4 22 17q0 5-6-1H8q-6 6-6 1Q3 4 9 7Zm-4 5h5m-2.5-2.5v5M15 13h.1m2-2h.1"/></svg></span><strong>Steam Inventory</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Playtime">游玩时长</h3><dl><div><dt><span>Orbit</span></dt><dd>106 h</dd></div><div><dt><span>Skybound</span></dt><dd>42 h</dd></div><div><dt><span>Fern</span></dt><dd>16 h</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Achievements">成就</h3><dl><div><dt><span>Orbit</span></dt><dd>36 / 48</dd></div><div><dt><span>Skybound</span></dt><dd>8 / 12</dd></div><div><dt><span>Fern</span></dt><dd>5 / 10</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Export">导出</h3><dl><div><dt><span data-en="File">文件</span></dt><dd>games.csv</dd></div><div><dt><span data-en="Rows">记录</span></dt><dd>3</dd></div><div><dt><span data-en="Format">格式</span></dt><dd>CSV</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="work-sample game-shelf">
+    <div class="mini-switch" role="group" hidden>
+    <button type="button" aria-pressed="true" data-en="Playtime">时长</button><button type="button" aria-pressed="false" data-en="Achievements">成就</button></div>
+                <ol><li>
+                    <span class="game-disc"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm-6 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 6h6M7 9l4 6m2 0 4-6"/></svg></span><b>Orbit</b>
+                    <meter value="106" max="106"></meter><span>106 h</span>
+                </li><li>
+                    <span class="game-disc"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 6 12Q12 2 21 3q1 8-9 15Zm-2-4-4 .5L6 7h4m3 10-.5 4.5L17 18v-4M3.5 20.5l3-3M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg></span><b>Skybound</b>
+                    <meter value="42" max="106"></meter><span>42 h</span>
+                </li><li>
+                    <span class="game-disc"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg></span><b>Fern</b>
+                    <meter value="16" max="106"></meter><span>16 h</span>
+                </li></ol><small class="sample" data-en="Interactive example · sample data">交互示例 · 模拟数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="From library to CSV">从游戏库到表格</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Playtime">游玩时长</h3><p data-en="Rank the games you play by total hours.">按累计时长列出常玩的游戏。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Achievements">成就</h3><p data-en="Read achievement data from the saved page.">从保存的页面中整理每款游戏的成就数据。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Export">导出</h3><p data-en="Keep filtering the CSV in your favorite spreadsheet app.">存成 CSV，在自己喜欢的表格软件里继续筛选。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Use a publicly visible library. Choose the online reader or convert a previously saved page.">仅处理可公开查看的游戏库。选择在线读取脚本，或用本地保存的页面转换。</p>

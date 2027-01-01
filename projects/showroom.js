@@ -146,6 +146,23 @@
             };
             heat.parentElement.hidden = false;
             heat.addEventListener("input",update);
+            // Drag anywhere on the graph to move the simulated sensor, not the device.
+            for (const plot of all(".curve svg")) {
+                const move = event => {
+                    if (!plot.hasPointerCapture(event.pointerId)) return;
+                    const transform = plot.getScreenCTM();
+                    if (!transform) return;
+                    const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(transform.inverse());
+                    heat.value = Math.round(32+(point.x-22)/5);
+                    update();
+                };
+                plot.addEventListener("pointerdown",event=>{
+                    if (!event.isPrimary || event.button!==0) return;
+                    plot.setPointerCapture(event.pointerId);
+                    move(event);
+                });
+                plot.addEventListener("pointermove",move);
+            }
             update();
         }
         const quantity = select("#quantity");
@@ -156,7 +173,7 @@
                 const count = Number(quantity.value);
                 select("output[for=quantity]").textContent = count;
                 all("#frame-1 dd").forEach((cell,i)=>{cell.textContent=required[i]*count;});
-                select(".art-chip .glance strong").textContent = Math.max(0,required[1]*count-stock[1]);
+                select("[data-need]").textContent = Math.max(0,required[1]*count-stock[1]);
                 all("#frame-2 dd").forEach((cell,i)=>{
                     const missing = Math.max(0,required[i]*count-stock[i]);
                     cell.textContent = missing ? "+ "+missing : "0";
@@ -165,26 +182,6 @@
             };
             quantity.parentElement.hidden = false;
             quantity.addEventListener("input",update);
-            update();
-        }
-        const keyword = select(".keyword select");
-        if (keyword) {
-            const update = () => {
-                const word = keyword.selectedOptions[0].textContent.toLowerCase();
-                let matches = 0;
-                for (const row of all("#frame-1 .feed-list > div")) {
-                    const matched = row.querySelector("dt").textContent.toLowerCase().includes(word);
-                    row.querySelector("dd").textContent = matched ? say("命中","Match") : "—";
-                    row.classList.toggle("matched",matched);
-                    if (matched) matches++;
-                }
-                const badge = select(".art-rss .glance");
-                badge.querySelector("strong").textContent = matches;
-                badge.querySelector("strong + span").textContent = say("篇",matches === 1 ? "article" : "articles");
-            };
-            keyword.parentElement.hidden = false;
-            keyword.addEventListener("change",update);
-            document.addEventListener("projectlanguagechange",update);
             update();
         }
     }

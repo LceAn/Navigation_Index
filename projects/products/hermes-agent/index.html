@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/hermes-agent/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/hermes-agent/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail orange">
+<body class="detail orange" data-product="hermes-agent">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,23 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening chat"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg><span>Python · AI</span><i></i><span data-en="Personal AI agent">个人 AI 助手</span><span class="edition" data-en="Community fork">社区项目</span></div>
         <h1>Hermes Agent</h1>
         <p class="promise" data-en="Carry lessons from one task to the next.">让常做的任务，留下经验。</p>
         <p class="summary" data-en="An open-source agent by Nous Research that organizes work around conversations, memory and reusable skills.">Nous Research 的开源智能助手，围绕会话、记忆和能反复使用的技能组织日常工作。</p>
         <div class="ctas"><a class="pill" href="https://github.com/NousResearch/hermes-agent" data-en="Upstream project">上游项目</a><a href="https://github.com/LceAn/hermes-agent" data-en="View fork">查看分支</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="A research example">一个研究任务的例子</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Session">会话</strong><span data-en="Specify the source material and desired format.">先说清需要整理的材料和输出形式。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Preferences">偏好</strong><span data-en="Bring recurring preferences into later conversations.">让之后的会话能用到常用偏好。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Skills">技能</strong><span data-en="Turn a repeated workflow into a reusable skill.">把反复出现的整理方法归纳成技能。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg></span><strong>Hermes Agent</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Session">会话</h3><dl><div><dt><span data-en="Topic">主题</span></dt><dd>Design</dd></div><div><dt><span data-en="Sources">材料</span></dt><dd>3</dd></div><div><dt><span data-en="Output">输出</span></dt><dd data-en="Notes">笔记</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Preferences">偏好</h3><dl><div><dt><span data-en="Language">语言</span></dt><dd data-en="English">中文</dd></div><div><dt><span data-en="Format">格式</span></dt><dd>Markdown</dd></div><div><dt><span data-en="Length">篇幅</span></dt><dd data-en="Brief">简短</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Skills">技能</h3><dl><div><dt><span data-en="Collect">收集</span></dt><dd>Sources</dd></div><div><dt><span data-en="Summarize">归纳</span></dt><dd>Outline</dd></div><div><dt><span data-en="Format">排版</span></dt><dd>Notes</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="thread"><p data-en="Turn these three sources into a note.">把这三份材料整理成一篇笔记。</p>
+                <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg><span data-en="Use the same format as last time?">沿用上次的格式？</span></div>
+                <p data-en="Yes. Concise Markdown in Chinese.">对，中文，简短的 Markdown。</p>
+                <small class="sample" data-en="Sample data">示例数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="A research example">一个研究任务的例子</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Session">会话</h3><p data-en="Specify the source material and desired format.">先说清需要整理的材料和输出形式。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Preferences">偏好</h3><p data-en="Bring recurring preferences into later conversations.">让之后的会话能用到常用偏好。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Skills">技能</h3><p data-en="Turn a repeated workflow into a reusable skill.">把反复出现的整理方法归纳成技能。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Review the upstream guide for model requirements and tool permissions before setup.">安装前请阅读上游文档，了解模型要求以及工具的访问范围。</p>

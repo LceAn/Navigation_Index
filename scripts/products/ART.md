@@ -1,5 +1,9 @@
 # Product artwork
 
+This file covers the original catalogue renders only. The product stories use
+[reviewed captures](SCREENS.md). The masthead and favicon share the native
+`projects/mark.svg` wave-and-sun monogram.
+
 Original assets created with OpenAI ImageGen (built-in image generation, transparent background) for this site. The eight RGBA renders are 1254 × 1254. Web delivery uses cwebp -q 89 -m 6 -alpha_q 95; small 160 px versions are for the selector and directory. No third-party product screenshots or customer data.
 
 ## projects/art/fan.webp

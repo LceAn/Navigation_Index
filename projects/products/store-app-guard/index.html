@@ -10,18 +10,20 @@
     <meta property="og:title" content="StoreAppGuard · 商店应用修复 · LceAn">
     <meta property="og:description" content="在 Windows 托盘里关注商店应用的启动失败。先尝试影响较小的修复，需要动到应用数据时再询问。">
     <meta property="og:url" content="https://projects.lcean.com/products/store-app-guard/">
-
+    <meta property="og:image" content="https://projects.lcean.com/screens/store-app-guard--home.png">
     <link rel="canonical" href="https://projects.lcean.com/products/store-app-guard/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail blue">
+<body class="detail blue" data-product="store-app-guard">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,32 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening recovery"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5q0 12 8.5 16.5 8.5-4.5 8.5-16.5ZM8 12l3 3 5-6"/></svg><span>Windows · UWP / MSIX</span><i></i><span data-en="App repair">商店应用修复</span></div>
         <h1 class="long">StoreAppGuard</h1>
         <p class="promise" data-en="When a Store app won’t start.">点了没反应？从启动记录找原因。</p>
         <p class="summary" data-en="Watch for failed Store app launches from the Windows tray. Try lighter repairs first and ask before touching app data.">在 Windows 托盘里关注商店应用的启动失败。先尝试影响较小的修复，需要动到应用数据时再询问。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/FixStoreApps/releases/latest" data-en="Get the latest release">查看下载</a><a href="https://github.com/LceAn/FixStoreApps" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5q0 12 8.5 16.5 8.5-4.5 8.5-16.5ZM8 12l3 3 5-6"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="After a failed launch">一次启动失败之后</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Detect">发现</strong><span data-en="Identify which app failed and when.">识别没有正常启动的应用和失败时间。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Repair">修复</strong><span data-en="Start with lighter steps instead of immediately resetting an app.">从较轻的处理方式开始，避免直接重置应用。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Confirm">确认</strong><span data-en="Decide whether to proceed with a change that affects data.">涉及用户数据的步骤留给你决定。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5q0 12 8.5 16.5 8.5-4.5 8.5-16.5ZM8 12l3 3 5-6"/></svg></span><strong>StoreAppGuard</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Detect">发现</h3><dl><div><dt><span>Notes</span></dt><dd>09:25</dd></div><div><dt><span>Photos</span></dt><dd>10:15</dd></div><div><dt><span>Weather</span></dt><dd>13:08</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Repair">修复</h3><dl><div><dt><span>Notes</span></dt><dd data-en="Restored">已恢复</dd></div><div><dt><span>Photos</span></dt><dd data-en="Checking">检查中</dd></div><div><dt><span>Weather</span></dt><dd data-en="Pending">待处理</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Confirm">确认</h3><dl><div><dt><span data-en="App">应用</span></dt><dd>Weather</dd></div><div><dt><span data-en="Action">操作</span></dt><dd data-en="Reset">重置</dd></div><div><dt><span data-en="Status">状态</span></dt><dd data-en="Confirm">待确认</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><figure class="capture capture-health">
+        <a href="../../screens/store-app-guard--home.png" class="magnify" aria-haspopup="dialog">
+            <img width="1100" height="250" alt="状态速览" data-alt-en="Status at a glance"
+                 src="../../screens/store-app-guard--home.png" data-shot-dark="../../screens/store-app-guard--home-dark.png" fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Status at a glance">状态速览</figcaption>
+    </figure></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="After a failed launch">一次启动失败之后</h2><div class="case-row"><figure class="capture capture-settings">
+        <a href="../../screens/store-app-guard--settings.png" class="magnify" aria-haspopup="dialog">
+            <img width="1160" height="760" alt="设置 · 修复选项" data-alt-en="Settings · repair preferences"
+                 src="../../screens/store-app-guard--settings.png" data-shot-dark="../../screens/store-app-guard--settings-dark.png" loading="lazy" decoding="async">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Settings · repair preferences">设置 · 修复选项</figcaption>
+    </figure><ol class="sequence checks"><li>
+        <span class="order">01</span><div><h3 data-en="Detect">发现</h3><p data-en="Identify which app failed and when.">识别没有正常启动的应用和失败时间。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Repair">修复</h3><p data-en="Start with lighter steps instead of immediately resetting an app.">从较轻的处理方式开始，避免直接重置应用。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Confirm">确认</h3><p data-en="Decide whether to proceed with a change that affects data.">涉及用户数据的步骤留给你决定。</p></div>
+    </li></ol></div></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Check Windows and permission requirements before installation. Back up important app data first.">安装前核对 Windows 版本与权限要求。重要数据请先备份。</p>
@@ -120,5 +117,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

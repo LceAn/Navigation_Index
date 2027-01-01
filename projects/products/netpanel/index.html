@@ -10,18 +10,20 @@
     <meta property="og:title" content="NetPanel · 交换机管理 · LceAn">
     <meta property="og:description" content="在同一个面板里管理多台局域网交换机。查看端口协商速率和历史变化，保留原厂管理页面。">
     <meta property="og:url" content="https://projects.lcean.com/products/netpanel/">
-
+    <meta property="og:image" content="https://projects.lcean.com/screens/netpanel--dashboard.png">
     <link rel="canonical" href="https://projects.lcean.com/products/netpanel/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail teal">
+<body class="detail teal" data-product="netpanel">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,35 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening rack"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4m-6 4v-4h12v4"/></svg><span>Web · LAN</span><i></i><span data-en="Switch management">交换机管理</span></div>
         <h1>NetPanel</h1>
         <p class="promise" data-en="Know what’s on each port.">看清每一根线的另一头。</p>
         <p class="summary" data-en="Manage multiple LAN switches from one panel. Review port speeds and history while keeping each vendor’s interface available.">在同一个面板里管理多台局域网交换机。查看端口协商速率和历史变化，保留原厂管理页面。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/netpanel#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/netpanel" data-en="Source code">GitHub 源码</a></div>
     </div>
-            <div class="object-stage"><span class="app-icon enamel teal"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4m-6 4v-4h12v4"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Trace a connection">沿着一条链路追溯</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Switches">设备</strong><span data-en="Group switches across rooms into one device list.">把不同位置的交换机放在同一个设备列表中。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Ports">端口</strong><span data-en="Spot links negotiating at a lower speed than expected.">查看连接状态，快速发现速率不符合预期的设备。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="History">历史</strong><span data-en="Compare previous states against the time a link changed.">对照端口之前的状态和变更时间。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel teal"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4m-6 4v-4h12v4"/></svg></span><strong>NetPanel</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Switches">设备</h3><dl><div><dt><span data-en="Studio">工作间</span></dt><dd>8 ports</dd></div><div><dt><span data-en="Lounge">客厅</span></dt><dd>5 ports</dd></div><div><dt><span data-en="Rack">机柜</span></dt><dd>16 ports</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Ports">端口</h3><dl><div><dt><span>Port 01</span></dt><dd>2.5 G</dd></div><div><dt><span>Port 02</span></dt><dd>1 G</dd></div><div><dt><span>Port 03</span></dt><dd>100 M</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="History">历史</h3><dl><div><dt><span>09:30</span></dt><dd>1 G</dd></div><div><dt><span>10:45</span></dt><dd data-en="Down">离线</dd></div><div><dt><span>10:46</span></dt><dd>2.5 G</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <div class="rack-body"><figure class="capture capture-switches">
+        <a href="../../screens/netpanel--dashboard.png" class="magnify" aria-haspopup="dialog">
+            <img width="1440" height="900" alt="交换机概览 · 模拟设备" data-alt-en="Switch dashboard · simulated devices"
+                 src="../../screens/netpanel--dashboard.png" data-shot-dark="../../screens/netpanel--dashboard-dark.png" fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Switch dashboard · simulated devices">交换机概览 · 模拟设备</figcaption>
+    </figure>
+                    <div class="ports"><i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i></div>
+                </div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Trace a connection">沿着一条链路追溯</h2><div class="case-row"><figure class="capture capture-ports">
+        <a href="../../screens/netpanel--device-overview.png" class="magnify" aria-haspopup="dialog">
+            <img width="1440" height="1150" alt="端口详情 · 模拟设备" data-alt-en="Port details · simulated devices"
+                 src="../../screens/netpanel--device-overview.png" data-shot-dark="../../screens/netpanel--device-overview-dark.png" loading="lazy" decoding="async">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Port details · simulated devices">端口详情 · 模拟设备</figcaption>
+    </figure><ol class="sequence lines"><li>
+        <span class="order">01</span><div><h3 data-en="Switches">设备</h3><p data-en="Group switches across rooms into one device list.">把不同位置的交换机放在同一个设备列表中。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Ports">端口</h3><p data-en="Spot links negotiating at a lower speed than expected.">查看连接状态，快速发现速率不符合预期的设备。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="History">历史</h3><p data-en="Compare previous states against the time a link changed.">对照端口之前的状态和变更时间。</p></div>
+    </li></ol></div></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Check the supported switch models first. NetPanel talks to the existing admin UI without flashing firmware.">先核对支持的交换机型号。面板通过设备现有的管理界面连接，不需要刷写固件。</p>
@@ -92,7 +92,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.">
+<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日历里，每一天的高低代表收支金额。点开一格查账，拉远看整月的资金流向，再回到资产和负债。|See spending and income rise out of a calendar. Open one day to check the entries, or step back to see cash flow, assets and debt.">
         <a class="product-link" href="../../products/personal-erp/" data-local-page>
             <img class="app-icon sculpture" src="../../art/wallet-small.webp" width="68" height="68" alt="">
             <div>
@@ -120,5 +120,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

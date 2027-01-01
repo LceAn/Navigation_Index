@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { productStatus } from "../projects/maintenance/model.mjs";
 import { catalogue } from "../projects/activity/products.js";
 import { products } from "../scripts/products/catalogue.mjs";
+import { screens,screenFiles } from "../scripts/products/screens.mjs";
 
 const root = new URL("../projects/",import.meta.url);
 const build = fileURLToPath(new URL("../scripts/build-products.mjs",import.meta.url));
@@ -60,9 +61,13 @@ test("product pages link to the correct public project and credit community work
         assert.equal(html.includes(`href="${account}/releases/latest"`),!!p.download);
         assert.equal(!!p.parent,repos.get(p.repo).fork);
         if (p.parent) assert.ok(html.includes(`href="https://github.com/${p.parent}"`));
-        assert.match(html,/data-en="Sample data">示例数据</);
-        assert.equal((html.match(/aria-controls="frame-\d"/g)||[]).length,3);
-        assert.equal((html.match(/<div class="frame" id="frame-\d">/g)||[]).length,1);
+        assert.ok(html.includes('data-product="'+p.slug+'"'));
+        assert.ok(html.includes('id="tour"'));
+        if (["fan","tokens","chip"].includes(p.art)) {
+            assert.match(html,/data-en="Sample data">示例数据</);
+            assert.equal((html.match(/aria-controls="frame-\d"/g)||[]).length,3);
+            assert.equal((html.match(/<div class="frame" id="frame-\d">/g)||[]).length,1);
+        }
         assert.equal((html.match(/<article class="project /g)||[]).length,3);
         for (const [,text] of html.matchAll(/data-en="([^"]*)"/g)) assert.doesNotMatch(text,/\p{Script=Han}/u,p.slug);
         for (const text of [p.intro,p.title,p.start,p.kind,p.topic,...p.steps.flatMap(step=>step.slice(0,2))]) {
@@ -72,16 +77,60 @@ test("product pages link to the correct public project and credit community work
 });
 
 test("public pages contain no owner API, personal links, credential fields or remote embeds",async()=>{
-    for (const file of [...pages,"showroom.js","activity/products.js","sitemap.xml"]) {
+    for (const file of [...pages,"showroom.js","stories.js","activity/products.js","sitemap.xml"]) {
         const source = await read(file);
         assert.doesNotMatch(source,/maintenance\/(?:api|snapshot)|personal-erp-ios|(?:mailto|tel):|type="password"|Authorization:|<iframe|<form|<script[^>]+src="https?:/i,file);
         assert.doesNotMatch(source,/\b(?:\d{1,3}\.){3}\d{1,3}\b|\b\d{11}\b|[\w.+-]+@[\w.-]+\.\w+/i,file);
     }
-    const code = await read("showroom.js");
+    const code = await read("showroom.js") + await read("stories.js");
     assert.doesNotMatch(code,/\b(?:fetch|eval|XMLHttpRequest)\b|\.innerHTML/);
-    const css = await read("studio.css");
+    const css = await read("studio.css") + await read("stories.css");
     assert.match(css,/prefers-reduced-motion:\s*reduce/);
     assert.doesNotMatch(css,/@import|url\(/);
+});
+
+test("every product has a designed opening and an appropriate tour, not a generic icon stage",async()=>{
+    const openings = new Set();
+    for (const p of products) {
+        const html = await read(`products/${p.slug}/index.html`);
+        const variant = html.match(/class="opening ([\w-]+)"/)?.[1];
+        assert.ok(variant && !openings.has(variant),p.slug);
+        openings.add(variant);
+        assert.doesNotMatch(html,/class="object-stage"|undefined|\[object Object\]/,p.slug);
+        assert.ok(html.includes('class="viewer"') === !!screens[p.slug],p.slug);
+        if (html.includes('class="work-sample')) assert.match(html,/sample data/i,p.slug);
+        if (p.slug === "personal-erp") assert.match(html,/class="daybook"/);
+        if (p.slug === "rss-reader") assert.match(html,/class="paper-feed"/);
+        if (p.slug === "solve-ai-ctf") assert.match(html,/class="match-log"/);
+    }
+});
+
+test("all reviewed captures are used locally with bilingual captions and true dimensions",async()=>{
+    const unique = new Set(screenFiles);
+    assert.equal(screenFiles.length,unique.size);
+    const source = await read("../scripts/products/SCREENS.md");
+    for (const [slug,shots] of Object.entries(screens)) {
+        const page = await read(`products/${slug}/index.html`);
+        for (const shot of Object.values(shots)) {
+            assert.match(shot.caption,/.+\|[^\p{Script=Han}]+$/u);
+            for (const file of [shot.src,shot.dark,shot.en,shot.enDark].filter(Boolean)) {
+                assert.ok(page.includes("../../screens/"+file),file);
+                assert.ok(source.includes("["+file+"](https://github.com/LceAn/"),file);
+                const data = await readFile(new URL("screens/"+file,root));
+                assert.ok(data.length<800_000,file);
+                if (file.endsWith(".png")) {
+                    assert.equal(data.toString("ascii",1,4),"PNG");
+                    assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[shot.width,shot.height],file);
+                } else {
+                    assert.equal(data.toString("ascii",8,12),"WEBP");
+                    const bits = data.readUInt32LE(21);
+                    if(data.toString("ascii",12,16)==="VP8L") {
+                        assert.deepEqual([1+(bits&16383),1+((bits>>>14)&16383)],[shot.width,shot.height],file);
+                    }
+                }
+            }
+        }
+    }
 });
 
 test("glass renders and small selector icons are local, compact WebP images",async()=>{

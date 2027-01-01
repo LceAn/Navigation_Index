@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { products, categories } from "./products/catalogue.mjs";
 import { publicIndex } from "./products/public-index.mjs";
 import { gallery, productPage, header } from "./products/render.mjs";
+import { screens, screenFiles } from "./products/screens.mjs";
 
 const base = fileURLToPath(new URL("../projects/", import.meta.url));
 const args = process.argv.slice(2);
@@ -26,6 +27,8 @@ function validateLayout() {
         if (p.site && !/^https:\/\/(www|token)\.lcean\.com\/$/.test(p.site)) throw new Error("Verify public product website");
         anchors.add(p.anchor || p.slug);
     }
+    const slugs = new Set(products.map(p => p.slug));
+    if (Object.keys(screens).some(slug => !slugs.has(slug))) throw new Error("Screenshot with no public product");
 }
 
 // Portable review copies contain no Worker, account API, or maintenance files.
@@ -48,10 +51,17 @@ async function main() {
     const snapshot = JSON.parse(await source("activity/github.json"));
     const index = publicIndex(products, snapshot);
     validateLayout();
+    const approved = new Set(screenFiles.concat("NOTICES.txt"));
+    const actual = (await readdir(join(base,"screens"))).filter(file=>!file.startsWith("."));
+    if (actual.length !== approved.size || actual.some(file=>!approved.has(file))) {
+        throw new Error("Check the reviewed screenshot list before publishing");
+    }
     if (preview) {
         await mkdir(root); // never overwrite a previous review
         await mkdir(join(root,"art"));
+        await mkdir(join(root,"screens"));
         const files = ["studio.css","showroom.js","theme.js","mark.svg","language.js",
+            "stories.css","stories.js", ...[...approved].map(file=>"screens/"+file),
             ...products.filter(p=>p.art).flatMap(p=>["","-small"].map(s=>`art/${p.art}${s}.webp`))];
         for (const file of files) await copyFile(join(base,file), join(root,file));
     } else {

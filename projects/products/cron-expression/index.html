@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/cron-expression/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/cron-expression/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail indigo">
+<body class="detail indigo" data-product="cron-expression">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,24 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening scheduler"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg><span>Python · Tkinter</span><i></i><span data-en="Cron builder">定时表达式</span></div>
         <h1 class="long">CronExpression</h1>
         <p class="promise" data-en="Which trigger times would change?">改了计划，哪些时刻会变？</p>
         <p class="summary" data-en="Preview five- or six-field cron schedules and compare shared, added and removed times.">预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/CronExpression#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/CronExpression" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="From every 15 minutes to every 20">从每 15 分钟改成每 20 分钟</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Window">区间</strong><span data-en="Compare runs after 09:00 through 10:00.">从早上九点后比较到十点整。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Original">原计划</strong><span data-en="An interval of 15 minutes produces four triggers.">每隔 15 分钟一次，一小时内触发 4 次。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Proposed">新计划</strong><span data-en="Add 09:20 and 09:40, keeping 10:00.">新增 09:20 和 09:40。十点整保留。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span><strong>CronExpression</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Window">区间</h3><dl><div><dt><span data-en="After">开始后</span></dt><dd>09:00</dd></div><div><dt><span data-en="Through">截至</span></dt><dd>10:00</dd></div><div><dt><span data-en="Shared">共同</span></dt><dd>10:00</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Original">原计划</h3><dl><div><dt><span data-en="Minute">分</span></dt><dd>*/15</dd></div><div><dt><span data-en="Runs">次数</span></dt><dd>4</dd></div><div><dt><span data-en="Removed">移除</span></dt><dd>3</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Proposed">新计划</h3><dl><div><dt><span data-en="Minute">分</span></dt><dd>*/20</dd></div><div><dt><span data-en="Runs">次数</span></dt><dd>3</dd></div><div><dt><span data-en="Added">新增</span></dt><dd>2</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="work-sample cron-pad">
+    <div class="mini-switch" role="group" hidden>
+    <button type="button" aria-pressed="false" data-en="Hourly">每小时</button><button type="button" aria-pressed="true" data-en="Daily">每天</button><button type="button" aria-pressed="false" data-en="Monthly">每月</button></div>
+        <div class="fields"><div><b>0</b><span data-en="SEC">秒</span></div><div><b>30</b><span data-en="MIN">分</span></div><div><b>8</b><span data-en="HR">时</span></div><div><b>*</b><span data-en="DAY">日</span></div><div><b>*</b><span data-en="MON">月</span></div><div><b>*</b><span data-en="DOW">周</span></div></div>
+        <output data-cron><span data-en="Daily at 08:30">每天 08:30</span></output><small class="sample" data-en="Interactive example · sample data">交互示例 · 模拟数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="From every 15 minutes to every 20">从每 15 分钟改成每 20 分钟</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Window">区间</h3><p data-en="Compare runs after 09:00 through 10:00.">从早上九点后比较到十点整。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Original">原计划</h3><p data-en="An interval of 15 minutes produces four triggers.">每隔 15 分钟一次，一小时内触发 4 次。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Proposed">新计划</h3><p data-en="Add 09:20 and 09:40, keeping 10:00.">新增 09:20 和 09:40。十点整保留。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Compare in the desktop app, the CLI or read-only MCP. All calculations use local wall time.">桌面点击「比较两条计划」，也可以用命令行或只读 MCP。按本地时间计算，保留原有计划。</p>

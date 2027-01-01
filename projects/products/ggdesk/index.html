@@ -10,18 +10,20 @@
     <meta property="og:title" content="GGDesk · 桌面启动器 · LceAn">
     <meta property="og:description" content="用 Ctrl + Alt + G 唤出搜索框。启动应用、找文件、切换窗口，顺手还能算个数。">
     <meta property="og:url" content="https://projects.lcean.com/products/ggdesk/">
-    <meta property="og:image" content="https://projects.lcean.com/art/rocket.webp">
+    <meta property="og:image" content="https://projects.lcean.com/screens/ggdesk--launcher-preview.png">
     <link rel="canonical" href="https://projects.lcean.com/products/ggdesk/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail indigo">
+<body class="detail indigo" data-product="ggdesk">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,43 +45,21 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening shortcut"><div class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></div>
+                <div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.8 11 3.7v7.2H3ZM13.3 3.4 21 2.3v8.6h-7.7ZM3 13h8v7.3l-8-1Zm10.3 0H21v8.7l-7.7-1Z"/></svg><span>Windows</span><i></i><span data-en="App launcher">桌面启动器</span></div>
         <h1>GGDesk</h1>
         <p class="promise" data-en="Your next task is a keystroke away.">按下快捷键，接着做事。</p>
         <p class="summary" data-en="Press Ctrl + Alt + G to launch apps, find a file, switch windows or run a quick calculation.">用 Ctrl + Alt + G 唤出搜索框。启动应用、找文件、切换窗口，顺手还能算个数。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/GGDesk#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/GGDesk" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="sculpture-view art-rocket">
-        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/rocket.webp">
-        <div class="glance glass">
-            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 6 12Q12 2 21 3q1 8-9 15Zm-2-4-4 .5L6 7h4m3 10-.5 4.5L17 18v-4M3.5 20.5l3-3M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg><span data-en="Launcher">快速启动</span></div>
-            <div><strong>Ctrl + Alt + G</strong><span></span></div>
-        </div>
-    </div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Three things to try in search">一个搜索框，三种用法</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Launch">启动应用</strong><span data-en="Find programs by name and recognize their native icons.">搜索程序名，在熟悉的原生图标里找到它。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Files">找文件</strong><span data-en="Search by filename instead of clicking through nested folders.">输入文件名，省去一层一层打开文件夹的步骤。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Calculate">计算</strong><span data-en="Evaluate an expression without leaving your active window.">直接把搜索框当计算器，不用离开手头的窗口。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="rocket">
-                    <div class="bar"><img class="app-icon sculpture" src="../../art/rocket-small.webp" width="68" height="68" alt=""><strong>GGDesk</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Launch">启动应用</h3><dl class="launcher-list"><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 6 12Q12 2 21 3q1 8-9 15Zm-2-4-4 .5L6 7h4m3 10-.5 4.5L17 18v-4M3.5 20.5l3-3M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg><span data-en="Notepad">记事本</span></dt><dd>App</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 6 12Q12 2 21 3q1 8-9 15Zm-2-4-4 .5L6 7h4m3 10-.5 4.5L17 18v-4M3.5 20.5l3-3M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg><span data-en="Paint">画图</span></dt><dd>App</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 6 12Q12 2 21 3q1 8-9 15Zm-2-4-4 .5L6 7h4m3 10-.5 4.5L17 18v-4M3.5 20.5l3-3M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg><span data-en="Terminal">终端</span></dt><dd>App</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Files">找文件</h3><dl class="launcher-list"><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg><span>brief.pdf</span></dt><dd>Documents</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg><span>brief.txt</span></dt><dd>Desktop</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg><span>brief.png</span></dt><dd>Pictures</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Calculate">计算</h3><dl class="launcher-list"><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>1920 / 2</span></dt><dd>960</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>12 * 24</span></dt><dd>288</dd></div><div><dt><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>1440 − 320</span></dt><dd>1120</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><figure class="capture capture-launcher">
+        <a href="../../screens/ggdesk--launcher-preview.png" class="magnify" aria-haspopup="dialog">
+            <img width="1280" height="820" alt="快捷启动 · 应用列表" data-alt-en="Quick launch · application list"
+                 src="../../screens/ggdesk--launcher-preview.png"  fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Quick launch · application list">快捷启动 · 应用列表</figcaption>
+    </figure></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Three things to try in search">一个搜索框，三种用法</h2><div class="launcher-actions"><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 6 12Q12 2 21 3q1 8-9 15Zm-2-4-4 .5L6 7h4m3 10-.5 4.5L17 18v-4M3.5 20.5l3-3M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg><h3 data-en="Launch">启动应用</h3><p data-en="Find programs by name and recognize their native icons.">搜索程序名，在熟悉的原生图标里找到它。</p><div><span data-en="Notepad">记事本</span><b>App</b></div></div><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg><h3 data-en="Files">找文件</h3><p data-en="Search by filename instead of clicking through nested folders.">输入文件名，省去一层一层打开文件夹的步骤。</p><div><span>brief.pdf</span><b>Documents</b></div></div><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><h3 data-en="Calculate">计算</h3><p data-en="Evaluate an expression without leaving your active window.">直接把搜索框当计算器，不用离开手头的窗口。</p><div><span>1920 / 2</span><b>960</b></div></div></div><small class="sample" data-en="Sample data">示例数据</small></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="The Windows app uses WebView2. Start with a scan of the Start Menu and add custom shortcut folders as needed.">Windows 版基于 WebView2。首次使用可先扫描开始菜单，再添加自己的快捷方式目录。</p>
@@ -126,5 +106,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

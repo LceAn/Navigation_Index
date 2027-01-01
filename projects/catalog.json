@@ -34,8 +34,8 @@
       "slug": "personal-erp",
       "upstream": null,
       "description": {
-        "zh": "日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。",
-        "en": "A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals."
+        "zh": "日历里，每一天的高低代表收支金额。点开一格查账，拉远看整月的资金流向，再回到资产和负债。",
+        "en": "See spending and income rise out of a calendar. Open one day to check the entries, or step back to see cash flow, assets and debt."
       }
     },
     {

@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/random-characters/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/random-characters/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail orange">
+<body class="detail orange" data-product="random-characters">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,26 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening type-lab"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2ZM8 8h.1m8 0h.1m-4 4h.1M8 16h.1m8 0h.1"/></svg><span>Python · Tkinter</span><i></i><span data-en="Random strings">随机字符生成</span></div>
         <h1>Random Characters</h1>
         <p class="promise" data-en="Choose the alphabet and the length.">长度、字符集，按需组合。</p>
         <p class="summary" data-en="Generate random strings from a terminal, desktop window or Python function, all backed by the same generator.">通过命令行、桌面窗口或 Python 函数生成随机字符串。三种入口使用相同的生成逻辑。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/RandomCharacterGeneration#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/RandomCharacterGeneration" data-en="Source code">GitHub 源码</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2ZM8 8h.1m8 0h.1m-4 4h.1M8 16h.1m8 0h.1"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Choose an interface">选一个顺手的入口</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Window">桌面</strong><span data-en="Pick character groups in a graphical window.">在图形窗口里选定字符范围。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Terminal">命令行</strong><span data-en="Choose a length and character set in the terminal.">在终端里指定需要的长度与字符集。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong>Python</strong><span data-en="Import the generator into a Python program.">把同一套生成逻辑引入自己的程序。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2ZM8 8h.1m8 0h.1m-4 4h.1M8 16h.1m8 0h.1"/></svg></span><strong>Random Characters</strong><small data-en="Sample data">示例数据</small></div>
+    </div><div class="work-sample strings">
 
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Window">桌面</h3><dl><div><dt><span data-en="Length">长度</span></dt><dd>16</dd></div><div><dt><span data-en="Digits">数字</span></dt><dd data-en="On">开启</dd></div><div><dt><span data-en="Letters">字母</span></dt><dd data-en="On">开启</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Terminal">命令行</h3><dl><div><dt><span data-en="Length">长度</span></dt><dd>24</dd></div><div><dt><span data-en="Letters">字母</span></dt><dd data-en="On">开启</dd></div><div><dt><span data-en="Symbols">符号</span></dt><dd data-en="On">开启</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3>Python</h3><dl><div><dt><span data-en="Interface">接口</span></dt><dd>Python</dd></div><div><dt><span data-en="Source">来源</span></dt><dd>SystemRandom</dd></div><div><dt><span data-en="Return">返回值</span></dt><dd>str</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <output data-pattern>FJ7AB8X2</output><div class="slider">
+                <label for="length"><span data-en="Length">长度</span></label><input id="length" type="range" min="4" max="24" step="1" value="8">
+                <output for="length">8</output></div>
+                <button type="button" data-shuffle hidden data-en="Shuffle">换一组</button>
+                <p class="aside" data-en="For previewing character groups only.">仅用于预览字符组合。</p><small class="sample" data-en="Interactive example · sample data">交互示例 · 模拟数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="Choose an interface">选一个顺手的入口</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Window">桌面</h3><p data-en="Pick character groups in a graphical window.">在图形窗口里选定字符范围。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Terminal">命令行</h3><p data-en="Choose a length and character set in the terminal.">在终端里指定需要的长度与字符集。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3>Python</h3><p data-en="Import the generator into a Python program.">把同一套生成逻辑引入自己的程序。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Run locally with Python. The examples here show settings only and never collect or generate passwords.">在本地运行 Python 工具。页面只展示选项，不在这里生成或收集密码。</p>

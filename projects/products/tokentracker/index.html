@@ -10,18 +10,20 @@
     <meta property="og:title" content="TokenTracker · AI 用量统计 · LceAn">
     <meta property="og:description" content="从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。">
     <meta property="og:url" content="https://projects.lcean.com/products/tokentracker/">
-    <meta property="og:image" content="https://projects.lcean.com/art/tokens.webp">
+    <meta property="og:image" content="https://projects.lcean.com/screens/tokentracker--zh-dashboard-light.png">
     <link rel="canonical" href="https://projects.lcean.com/products/tokentracker/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail violet">
+<body class="detail violet" data-product="tokentracker">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,23 +45,21 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening usage"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5m5 5V9m5 10V4m5 15V7"/></svg><span>macOS · Windows · Linux</span><i></i><span data-en="AI usage">AI 用量统计</span><span class="edition" data-en="Community edition">社区版</span></div>
         <h1>TokenTracker</h1>
         <p class="promise" data-en="Know what your AI work costs.">每一次调用，都有数。</p>
         <p class="summary" data-en="Bring local logs from Claude Code, Codex, Cursor and Gemini CLI together. See where tokens go and choose whether to sync.">从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/TokenTracker/releases/latest" data-en="Get the latest release">查看下载</a><a href="https://github.com/LceAn/TokenTracker" data-en="Source code">GitHub 源码</a></div>
     </div>
-            <div class="sculpture-view art-tokens">
-        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/tokens.webp">
-        <div class="glance glass">
-            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5m5 5V9m5 10V4m5 15V7"/></svg><span data-en="Weekly usage">本周用量</span><small data-en="Sample data">示例数据</small></div>
-            <div><strong>1.86</strong><span>M</span><svg viewBox="0 0 130 45" aria-hidden="true"><polyline points="0,37 18,31 27,24 42,29 60,14 72,19 94,6 108,9 130,2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-    </div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
+                <div class="usage-report"><figure class="capture capture-overview">
+        <a href="../../screens/tokentracker--zh-dashboard-light.png" class="magnify" aria-haspopup="dialog">
+            <img width="1440" height="640" alt="仪表盘 · 用量、费用与热力图" data-alt-en="Dashboard · totals, costs and activity"
+                 src="../../screens/tokentracker--zh-dashboard-light.png" data-shot-dark="../../screens/tokentracker--zh-dashboard-dark.png" data-shot-en="../../screens/tokentracker--en-dashboard-light.png" data-shot-en-dark="../../screens/tokentracker--en-dashboard-dark.png" fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Dashboard · totals, costs and activity">仪表盘 · 用量、费用与热力图</figcaption>
+    </figure>
+                <div class="annotations"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Gemini CLI</span></div></div></section><section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
         <h2 id="tour-title" data-en="From a session to a week">从一次会话到一周用量</h2>
         <div class="tour-body">
             <div class="choices" role="group" aria-labelledby="tour-title">
@@ -129,5 +129,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

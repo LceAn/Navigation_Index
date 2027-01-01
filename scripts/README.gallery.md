@@ -13,7 +13,12 @@ GitHub. Do not edit the generated index, product HTML, sitemap or
 2. Edit [catalogue.mjs](products/catalogue.mjs). Keep slugs stable and preserve
    legacy fragment IDs with `anchor`. Text pairs are Chinese, then English,
    separated by a vertical bar. Write three product-specific scenarios and
-   verify any release or live-site CTA. Images and prompts: [ART.md](products/ART.md).
+   verify any release or live-site CTA. Design a product-specific opening and tour
+   in [stories.mjs](products/stories.mjs) or [workshops.mjs](products/workshops.mjs).
+   The build intentionally rejects missing stories. Keep sample interactions
+   local in `projects/stories.js`, separate from product screenshots.
+   Captures, source commits and review guidelines: [SCREENS.md](products/SCREENS.md).
+   Catalogue artwork and prompts: [ART.md](products/ART.md).
 3. Run the following from the repository root (Node 22.18+). Review the generated
    changes. The build refuses missing, extra, duplicate or unreviewed entries.
 

@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://projects.lcean.com/products/dashplay/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/dashplay/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail cyan">
+<body class="detail cyan" data-product="dashplay">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,37 +45,22 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening windscreen"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v6H3Zm1 0 3-7h10l3 7M6 18v2m12-2v2M6 15h2m8 0h2"/></svg><span>Web · CarPlay</span><i></i><span data-en="In-car browser">车载浏览器</span><span class="edition" data-en="Community fork">社区项目</span></div>
         <h1>DashPlay</h1>
         <p class="promise" data-en="CarPlay in a car browser.">从车机浏览器了解 CarPlay。</p>
         <p class="summary" data-en="DashPlay brings CarPlay to an in-car browser, with options for OneCloud and Phicomm N1.">DashPlay 探索通过车载浏览器使用 CarPlay，提供面向玩客云与斐讯 N1 的方案。</p>
         <div class="ctas"><a class="pill" href="https://github.com/yizhixiaoheigou/DashPlay" data-en="Upstream project">上游项目</a><a href="https://github.com/LceAn/DashPlay" data-en="View fork">查看分支</a></div>
-    </div>
-            <div class="object-stage"><span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v6H3Zm1 0 3-7h10l3 7M6 18v2m12-2v2M6 15h2m8 0h2"/></svg></span></div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="What the project covers">项目适配范围</h2>
-        <div class="tour-body">
-            <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Hardware">硬件</strong><span data-en="Check the upstream device and firmware list.">上游列出了对应的设备和固件。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Connection">连接</strong><span data-en="Compare requirements for wired and wireless use.">查阅有线和无线方案的不同要求。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Display">界面</strong><span data-en="Use the in-car browser as a display.">以车机浏览器作为显示入口。</span></button>
-            </div>
-            <div class="preview-stage">
-                <div class="screen glass" data-demo="list">
-                    <div class="bar"><span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v6H3Zm1 0 3-7h10l3 7M6 18v2m12-2v2M6 15h2m8 0h2"/></svg></span><strong>DashPlay</strong><small data-en="Sample data">示例数据</small></div>
-
-                    <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Hardware">硬件</h3><dl><div><dt><span data-en="Device A">设备 A</span></dt><dd>OneCloud</dd></div><div><dt><span data-en="Device B">设备 B</span></dt><dd>N1</dd></div><div><dt><span data-en="Interface">界面</span></dt><dd>Web</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Connection">连接</h3><dl><div><dt><span data-en="Cable">有线</span></dt><dd>USB</dd></div><div><dt><span data-en="Wireless">无线</span></dt><dd>Wi-Fi</dd></div><div><dt><span data-en="Compatibility">兼容性</span></dt><dd data-en="Upstream">见上游</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Display">界面</h3><dl><div><dt><span data-en="Platform">平台</span></dt><dd>CarPlay</dd></div><div><dt><span data-en="View">界面</span></dt><dd>Browser</dd></div><div><dt><span data-en="Docs">文档</span></dt><dd>README</dd></div></dl></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><div class="dash-display"><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v6H3Zm1 0 3-7h10l3 7M6 18v2m12-2v2M6 15h2m8 0h2"/></svg><b>09:41</b></div>
+                <div><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14 6 5h12l3 9v5H3Zm0 0h18m-4 2.5h.1m-3 0h.1"/></svg>OneCloud</div><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/></svg>Wi-Fi</div><div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h6v6h-6Z"/></svg>Web</div></div>
+                <small class="sample" data-en="Sample data">示例数据</small></div></section><section class="chapter " id="tour" tabindex="-1">
+    <h2 data-en="What the project covers">项目适配范围</h2><ol class="sequence columns"><li>
+        <span class="order">01</span><div><h3 data-en="Hardware">硬件</h3><p data-en="Check the upstream device and firmware list.">上游列出了对应的设备和固件。</p></div>
+    </li><li>
+        <span class="order">02</span><div><h3 data-en="Connection">连接</h3><p data-en="Compare requirements for wired and wireless use.">查阅有线和无线方案的不同要求。</p></div>
+    </li><li>
+        <span class="order">03</span><div><h3 data-en="Display">界面</h3><p data-en="Use the in-car browser as a display.">以车机浏览器作为显示入口。</p></div>
+    </li></ol></section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 <p data-en="Refer to the upstream project for firmware and device compatibility. Set up only while parked.">设备兼容性和固件说明以上游为准。请在停车状态下了解和设置。</p>

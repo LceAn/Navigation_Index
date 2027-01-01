@@ -10,18 +10,20 @@
     <meta property="og:title" content="FanSpeed · 风扇控制 · LceAn">
     <meta property="og:description" content="把 CPU、GPU 温度和风扇转速放在一张图里。为每个风扇单独画一条曲线，在安静与散热之间找到平衡。">
     <meta property="og:url" content="https://projects.lcean.com/products/fanspeed/">
-    <meta property="og:image" content="https://projects.lcean.com/art/fan.webp">
+    <meta property="og:image" content="https://projects.lcean.com/screens/fanspeed--dashboard.png">
     <link rel="canonical" href="https://projects.lcean.com/products/fanspeed/">
-    <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+    <link rel="icon" type="image/svg+xml" href="../../mark.svg?v=20270101b">
     <script src="../../theme.js?v=20270101"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <link rel="stylesheet" href="../../studio.css?v=20270101b">
+    <link rel="stylesheet" href="../../stories.css?v=20270101b">
     <script defer src="../../language.js?v=20270101"></script>
-    <script defer src="../../showroom.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101b"></script>
+    <script defer src="../../stories.js?v=20270101b"></script>
 </head>
-<body class="detail blue">
+<body class="detail blue" data-product="fanspeed">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
     <header class="shell masthead">
-        <a class="brand" href="../../" data-local-page><img src="../../mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="../../" data-local-page><img src="../../mark.svg?v=20270101b" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="../../#catalogue" data-local-page data-en="Products">全部产品</a>
             <a href="../../activity/" data-local-page data-en="Activity">GitHub 动态</a>
@@ -43,28 +45,41 @@
             <button type="button" class="share" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9h8q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2Zm-6 6q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></svg><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span data-en="Copy link">复制链接</span></button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            <div class="pitch">
+        <section class="opening thermal"><div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.8 11 3.7v7.2H3ZM13.3 3.4 21 2.3v8.6h-7.7ZM3 13h8v7.3l-8-1Zm10.3 0H21v8.7l-7.7-1Z"/></svg><span>Windows</span><i></i><span data-en="Fan control">风扇控制</span></div>
         <h1>FanSpeed</h1>
         <p class="promise" data-en="Cooling that follows the heat.">让风扇，跟着温度走。</p>
         <p class="summary" data-en="Watch CPU and GPU temperatures alongside fan speed. Shape a curve for each fan to balance cooling and quiet.">把 CPU、GPU 温度和风扇转速放在一张图里。为每个风扇单独画一条曲线，在安静与散热之间找到平衡。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/FanSpeed/releases/latest" data-en="Get the latest release">查看下载</a><a href="https://github.com/LceAn/FanSpeed" data-en="Source code">GitHub 源码</a></div>
+    </div><div class="instrument">
+                <div class="switchboard">
+        <div class="strip-switch" role="group" aria-label="FanSpeed" hidden><button type="button" aria-pressed="true" aria-controls="capture-dashboard" data-en="Dashboard">仪表盘</button><button type="button" aria-pressed="false" aria-controls="capture-modes" data-en="Profiles">快捷模式</button><button type="button" aria-pressed="false" aria-controls="capture-curve" data-en="Curve editor">曲线编辑</button></div>
+        <div id="capture-dashboard"><figure class="capture capture-dashboard">
+        <a href="../../screens/fanspeed--dashboard.png" class="magnify" aria-haspopup="dialog">
+            <img width="1160" height="840" alt="实时仪表盘 · 风扇与温度" data-alt-en="Dashboard · speed and temperature"
+                 src="../../screens/fanspeed--dashboard.png" data-shot-dark="../../screens/fanspeed--dark.png" fetchpriority="high">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Dashboard · speed and temperature">实时仪表盘 · 风扇与温度</figcaption>
+    </figure></div><div id="capture-modes" hidden><figure class="capture capture-modes">
+        <a href="../../screens/fanspeed--modes.png" class="magnify" aria-haspopup="dialog">
+            <img width="1160" height="840" alt="快捷模式 · 按负载切换" data-alt-en="Profiles · switch with the workload"
+                 src="../../screens/fanspeed--modes.png" data-shot-dark="../../screens/fanspeed--modes-dark.png" loading="lazy" decoding="async">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Profiles · switch with the workload">快捷模式 · 按负载切换</figcaption>
+    </figure></div><div id="capture-curve" hidden><figure class="capture capture-curve">
+        <a href="../../screens/fanspeed--curve.png" class="magnify" aria-haspopup="dialog">
+            <img width="1160" height="840" alt="风扇控制 · 六点温控曲线" data-alt-en="Fan control · six temperature points"
+                 src="../../screens/fanspeed--curve.png"  loading="lazy" decoding="async">
+            <span class="expand" aria-hidden="true">↗</span><span class="sr" data-en="Enlarge screenshot">放大截图</span>
+        </a><figcaption data-en="Fan control · six temperature points">风扇控制 · 六点温控曲线</figcaption>
+    </figure></div>
     </div>
-            <div class="sculpture-view art-fan">
-        <img class="object" width="1254" height="1254" fetchpriority="high" alt="" src="../../art/fan.webp">
-        <div class="glance glass">
-            <div><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-4-1C5 4 13 1 15 4c1 2-2 2-2 6m1 0c7-5 10 3 7 5-2 1-2-2-7-2m0 1c5 7-3 10-5 7-1-2 2-2 2-7m-1 0c-7 5-10-3-7-5 2-1 2 2 7 2"/></svg><span data-en="CPU fan">CPU 风扇</span><small data-en="Sample data">示例数据</small></div>
-            <div><strong>1,240</strong><span>RPM</span><svg viewBox="0 0 130 45" aria-hidden="true"><polyline points="0,35 14,31 25,33 43,18 56,28 71,22 82,26 98,10 113,17 130,6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-    </div>
-        </section>
-        <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
+            </div></section><section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
         <h2 id="tour-title" data-en="Find a curve for each workload">对比三条温控曲线</h2>
         <div class="tour-body">
             <div class="choices" role="group" aria-labelledby="tour-title">
                 <button type="button" aria-pressed="false" aria-controls="frame-0" disabled><strong data-en="Quiet">静音</strong><span data-en="A gentle slope at low temperatures helps keep speed steady while you read or write.">写作、浏览时，让风扇在低温区保持平缓，减少忽快忽慢的噪声。</span></button>
-<button type="button" aria-pressed="true" aria-controls="frame-1" disabled><strong data-en="Balanced">均衡</strong><span data-en="Choose a sensor and adjust six points. The target changes linearly between them.">选好温度来源后，拖动六个节点。两点之间的转速目标会平滑过渡。</span></button>
+<button type="button" aria-pressed="true" aria-controls="frame-1" disabled><strong data-en="Balanced">均衡</strong><span data-en="Drag across the graph to simulate a temperature change and follow the target speed between six control points.">在图上左右拖动，看看模拟温度变化时，转速目标怎样沿六个节点过渡。</span></button>
 <button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Performance">性能</strong><span data-en="Start ramping up earlier for rendering or builds. Return control to the hardware whenever you need to.">渲染或编译时，让曲线更早上扬。需要时可以把控制权交还给硬件。</span></button>
             </div>
             <div class="preview-stage">
@@ -147,5 +162,15 @@
         <a href="https://github.com/LceAn">GitHub</a>
         <a href="../../maintenance/" data-local-page data-en="Sign in to maintenance">登录维护台</a>
     </footer>
+    <dialog class="viewer" aria-labelledby="image-caption">
+        <div class="viewer-tools">
+            <button type="button" data-prev aria-label="上一张 / Previous">←</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" data-next aria-label="下一张 / Next">→</button>
+            <button type="button" data-zoom aria-pressed="false">1:1</button>
+            <button type="button" data-close aria-label="关闭 / Close" autofocus>×</button>
+        </div>
+        <div class="pan" tabindex="0"><img alt=""></div>
+    </dialog>
 </body>
 </html>

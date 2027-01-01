@@ -1,24 +1,22 @@
 import { products, categories } from "./catalogue.mjs";
 import { icon } from "./icons.mjs";
+import { story, viewer } from "./stories.mjs";
+import { screens } from "./screens.mjs";
+import { esc, zh, en, label } from "./copy.mjs";
 
 const origin = "https://projects.lcean.com/";
 const rev = "20270101";
+const edition = "20270101b";
 const github = "https://github.com/";
 const repo = p => github + "LceAn/" + p.repo;
 const feature = products.filter(p => p.featured);
-const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const zh = text => text.split("|")[0];
-const en = text => text.split("|")[1] ?? text;
-function label(text, tag = "span", attributes = "") {
-    return `<${tag}${attributes ? " " + attributes : ""}${text.includes("|") ? ` data-en="${esc(en(text))}"` : ""}>${esc(zh(text))}</${tag}>`;
-}
 function appIcon(p, root) {
     if (p.art) return `<img class="app-icon sculpture" src="${root}art/${p.art}-small.webp" width="68" height="68" alt="">`;
     return `<span class="app-icon enamel ${p.color}">${icon(p.icon)}</span>`;
 }
 export function header(root, activity = false, current = false) {
     return `<header class="shell masthead">
-        <a class="brand" href="${root}" data-local-page><img src="${root}mark.svg" width="34" height="34" alt="">LceAn<span>.</span></a>
+        <a class="brand" href="${root}" data-local-page><img src="${root}mark.svg?v=${edition}" width="34" height="34" alt="">LceAn<span>.</span></a>
         <nav class="masthead-nav" aria-label="Products / 产品">
             <a href="${root}#catalogue" data-local-page${!current && !activity ? ' aria-current="page"' : ""} data-en="Products">全部产品</a>
             <a href="${root}activity/" data-local-page${activity ? ' aria-current="page"' : ""} data-en="Activity">GitHub 动态</a>
@@ -52,6 +50,8 @@ function documentFor(p, main) {
     const nameEn = p ? `${name}${en(p.kind)} · LceAn` : "LceAn · Products";
     const desc = p ? zh(p.intro) : "发现 LceAn 的桌面应用、自托管服务与开发工具。浏览功能、交互示例、下载和开源仓库。";
     const art = p ? p.art : feature[0].art;
+    const actual = p && Object.values(screens[p.slug] || {})[0];
+    const social = actual ? "screens/" + actual.src : art ? "art/" + art + ".webp" : "";
     return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -64,19 +64,21 @@ function documentFor(p, main) {
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(desc)}">
     <meta property="og:url" content="${origin}${path}">
-    ${art ? `<meta property="og:image" content="${origin}art/${art}.webp">` : ""}
+    ${social ? `<meta property="og:image" content="${origin}${social}">` : ""}
     <link rel="canonical" href="${origin}${path}">${p ? "" : `\n    <link rel="alternate" type="application/json" href="./catalog.json">`}
-    <link rel="icon" type="image/svg+xml" href="${root}mark.svg">
+    <link rel="icon" type="image/svg+xml" href="${root}mark.svg?v=${edition}">
     <script src="${root}theme.js?v=${rev}"></script>
-    <link rel="stylesheet" href="${root}studio.css?v=${rev}">
+    <link rel="stylesheet" href="${root}studio.css?v=${p ? edition : rev}">${p ? `
+    <link rel="stylesheet" href="${root}stories.css?v=${edition}">` : ""}
     <script defer src="${root}language.js?v=${rev}"></script>
-    <script defer src="${root}showroom.js?v=${rev}"></script>
+    <script defer src="${root}showroom.js?v=${p ? edition : rev}"></script>${p ? `
+    <script defer src="${root}stories.js?v=${edition}"></script>` : ""}
 </head>
-<body class="${p ? "detail " + p.color : "gallery blue"}">
+<body class="${p ? "detail " + p.color : "gallery blue"}"${p ? ` data-product="${p.slug}"` : ""}>
     <a class="skip" href="#${p ? "tour" : "catalogue"}" data-en="${p ? "Skip to overview" : "Skip to products"}">${p ? "跳到功能介绍" : "跳到全部产品"}</a>
     ${header(root, false, !!p)}
     <main>${main}</main>
-    ${footer(root)}
+    ${footer(root)}${actual ? viewer() : ""}
 </body>
 </html>
 `;
@@ -88,17 +90,12 @@ function sculpture(p, root, active) {
         fan: ["CPU 风扇|CPU fan","1,240","RPM","0,35 14,31 25,33 43,18 56,28 71,22 82,26 98,10 113,17 130,6"],
         tokens: ["本周用量|Weekly usage","1.86","M","0,37 18,31 27,24 42,29 60,14 72,19 94,6 108,9 130,2"],
         rss: ["关键词命中|Matches","2","篇|articles","0,38 16,25 24,28 48,18 59,26 73,10 85,16 100,14 118,5 130,8"],
-        wallet: ["净资产|Net worth","68,000","CNY"],
-        compass: ["本地服务|Services","12","在线|online"],
-        rocket: ["快速启动|Launcher","Ctrl + Alt + G",""],
-        chip: ["待补电容|To buy","8","× 100 nF"],
-        flag: ["赛后记录|Contest journal","3","篇笔记|notes"]
     }[p.art];
     return `<div class="sculpture-view art-${p.art}">
         <img class="object" width="1254" height="1254" ${active ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} alt="" src="${root}art/${p.art}.webp">
         <div class="glance glass">
-            <div>${icon(p.icon)}${label(caption)}${p.art === "rocket" ? "" : demoLabel()}</div>
-            <div><strong>${value}</strong>${label(unit)}${points && (p.art !== "rss" || root === "./") ? `<svg viewBox="0 0 130 45" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}</div>
+            <div>${icon(p.icon)}${label(caption)}${demoLabel()}</div>
+            <div><strong>${value}</strong>${label(unit)}${points ? `<svg viewBox="0 0 130 45" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}</div>
         </div>
     </div>`;
 }
@@ -215,23 +212,11 @@ function view(p, step, idx) {
     if (p.art === "fan") return fanCurve(step);
     if (p.art === "tokens") return bars(step,idx);
     const [,,...pairs] = step;
-    const row = (n, symbol="")=>`<div><dt>${symbol}${label(pairs[n])}</dt>${label(pairs[n+1],"dd")}</div>`;
-    if (p.art === "compass") {
-        const symbols = [["folder","grid","rss"],["spark","code","box"],["network","box","pulse"]][idx];
-        return `<dl class="tile-view">${[0,2,4].map(n=>row(n,icon(symbols[n/2]))).join("")}</dl>`;
-    }
-    if (p.art === "rss") {
-        const options = ["字体|Type","设计|Design","中文|Chinese"];
-        const selector = idx === 1 ? `<label class="keyword" hidden>${label("关键词|Keyword")}<select>${options.map((word,i)=>label(word,"option",`value="${i}"`)).join("")}</select></label>` : "";
-        return `${selector}<dl class="feed-list">${[0,2,4].map(n=>row(n,icon(idx===0 ? "rss" : "check"))).join("")}</dl>`;
-    }
-    if (p.art === "rocket") return `<dl class="launcher-list">${[0,2,4].map(n=>row(n,icon(["launch","folder","code"][idx]))).join("")}</dl>`;
-    if (p.art === "wallet") return `<dl class="money-list balance-${idx}">${[0,2,4].map(n=>row(n)).join("")}</dl>`;
-    if (p.art === "flag") return `<dl class="event-list">${[0,2,4].map(n=>row(n)).join("")}</dl>`;
+    const row = n => `<div><dt>${label(pairs[n])}</dt>${label(pairs[n+1],"dd")}</div>`;
     return `<dl>${[0,2,4].map(n=>row(n)).join("")}</dl>`;
 }
 function demo(p) {
-    const initial = {fan:1,chip:2,rss:1,wallet:1}[p.art] ?? 0;
+    const initial = {fan:1,chip:2}[p.art] ?? 0;
     return `<section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
         ${label(p.topic,"h2",'id="tour-title"')}
         <div class="tour-body">
@@ -262,11 +247,7 @@ export function productPage(p) {
             <button type="button" class="share" hidden>${icon("copy")}${icon("check")}${label("复制链接|Copy link")}</button>
             <span class="sr" role="status" id="copy-status"></span>
         </div>
-        <section class="product-hero">
-            ${pitch(p,true)}
-            ${p.art ? sculpture(p,"../../",true) : `<div class="object-stage">${appIcon(p,"../../")}</div>`}
-        </section>
-        ${demo(p)}
+        ${story(p, { pitch: pitch(p,true), demo: () => demo(p) })}
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
                 ${label(p.start,"p")}
