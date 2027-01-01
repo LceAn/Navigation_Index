@@ -361,7 +361,7 @@ img, svg { display: block; max-width: 100%; }
     .sculpture-view,.object-stage { width: min(100%,360px); order: -1; aspect-ratio: 1.32; }
     .object { width: 72%; }
     .orange .object { width: 63%; }
-    .glance { min-width: 158px; padding: 8px 12px; border-radius: 16px; bottom: 2%; right: -2%; }
+    .glance { min-width: 158px; padding: 8px 12px; border-radius: 16px; bottom: 2%; right: 0; }
     .art-chip .glance { max-width: 88%; }
     .glance strong { font-size: 21px; }
     .glance small { padding-left: 4px; }

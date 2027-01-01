@@ -4,19 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="CronExpression · Cron builder · LceAn">CronExpression · 定时表达式 · LceAn</title>
-    <meta name="description" content="在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。">
+    <meta name="description" content="预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。">
     <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
     <meta property="og:type" content="website">
     <meta property="og:title" content="CronExpression · 定时表达式 · LceAn">
-    <meta property="og:description" content="在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。">
+    <meta property="og:description" content="预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。">
     <meta property="og:url" content="https://projects.lcean.com/products/cron-expression/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/cron-expression/">
     <link rel="icon" type="image/svg+xml" href="../../mark.svg">
-    <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
-    <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script src="../../theme.js?v=20270101"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <script defer src="../../language.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101"></script>
 </head>
 <body class="detail indigo">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
@@ -47,28 +47,28 @@
             <div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg><span>Python · Tkinter</span><i></i><span data-en="Cron builder">定时表达式</span></div>
         <h1 class="long">CronExpression</h1>
-        <p class="promise" data-en="Schedule down to the second.">从第几秒开始，也能选。</p>
-        <p class="summary" data-en="Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。</p>
+        <p class="promise" data-en="Which trigger times would change?">改了计划，哪些时刻会变？</p>
+        <p class="summary" data-en="Preview five- or six-field cron schedules and compare shared, added and removed times.">预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。</p>
         <div class="ctas"><a class="pill" href="https://github.com/LceAn/CronExpression#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/CronExpression" data-en="Source code">GitHub 源码</a></div>
     </div>
             <div class="object-stage"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span></div>
         </section>
         <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Three everyday schedules">三种常用的执行时间</h2>
+        <h2 id="tour-title" data-en="From every 15 minutes to every 20">从每 15 分钟改成每 20 分钟</h2>
         <div class="tour-body">
             <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Hourly">每小时</strong><span data-en="Run on the hour.">在每小时的第零分零秒执行。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Daily">每天</strong><span data-en="Schedule a routine task for 8:30 each morning.">把每天的例行任务放在早上八点半。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Monthly">每月</strong><span data-en="Run a monthly review at 9 am on the first day of the month.">每月一号上午九点整理上月数据。</span></button>
+                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Window">区间</strong><span data-en="Compare runs after 09:00 through 10:00.">从早上九点后比较到十点整。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Original">原计划</strong><span data-en="An interval of 15 minutes produces four triggers.">每隔 15 分钟一次，一小时内触发 4 次。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Proposed">新计划</strong><span data-en="Add 09:20 and 09:40, keeping 10:00.">新增 09:20 和 09:40。十点整保留。</span></button>
             </div>
             <div class="preview-stage">
                 <div class="screen glass" data-demo="list">
                     <div class="bar"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span><strong>CronExpression</strong><small data-en="Sample data">示例数据</small></div>
 
                     <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Hourly">每小时</h3><dl><div><dt><span data-en="Seconds">秒</span></dt><dd>0</dd></div><div><dt><span data-en="Minutes">分</span></dt><dd>0</dd></div><div><dt><span>Cron</span></dt><dd>0 0 * * * *</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Daily">每天</h3><dl><div><dt><span data-en="Minutes">分</span></dt><dd>30</dd></div><div><dt><span data-en="Hours">时</span></dt><dd>8</dd></div><div><dt><span>Cron</span></dt><dd>0 30 8 * * *</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Monthly">每月</h3><dl><div><dt><span data-en="Hours">时</span></dt><dd>9</dd></div><div><dt><span data-en="Day">日</span></dt><dd>1</dd></div><div><dt><span>Cron</span></dt><dd>0 0 9 1 * *</dd></div></dl></div>
+                    <div class="frame" id="frame-0"><h3 data-en="Window">区间</h3><dl><div><dt><span data-en="After">开始后</span></dt><dd>09:00</dd></div><div><dt><span data-en="Through">截至</span></dt><dd>10:00</dd></div><div><dt><span data-en="Shared">共同</span></dt><dd>10:00</dd></div></dl></div>
+<div class="frame" id="frame-1" hidden><h3 data-en="Original">原计划</h3><dl><div><dt><span data-en="Minute">分</span></dt><dd>*/15</dd></div><div><dt><span data-en="Runs">次数</span></dt><dd>4</dd></div><div><dt><span data-en="Removed">移除</span></dt><dd>3</dd></div></dl></div>
+<div class="frame" id="frame-2" hidden><h3 data-en="Proposed">新计划</h3><dl><div><dt><span data-en="Minute">分</span></dt><dd>*/20</dd></div><div><dt><span data-en="Runs">次数</span></dt><dd>3</dd></div><div><dt><span data-en="Added">新增</span></dt><dd>2</dd></div></dl></div>
                     </div>
                 </div>
             </div>
@@ -76,7 +76,7 @@
     </section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
-                <p data-en="Requires Python and Tkinter. Seconds come first; don’t paste this format into a standard five-field crontab.">需要 Python 与 Tkinter。此格式以秒开头，不能原样填进标准的五字段 crontab。</p>
+                <p data-en="Compare in the desktop app, the CLI or read-only MCP. All calculations use local wall time.">桌面点击「比较两条计划」，也可以用命令行或只读 MCP。按本地时间计算，保留原有计划。</p>
 
             </div>
             <div class="ctas"><a class="pill" href="https://github.com/LceAn/CronExpression#readme" data-en="Read the guide">使用指南</a></div>
@@ -92,12 +92,12 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="代码片段|Code samples 取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。|Try a minimal Flask application factory or a startup banner, then adapt it to your own project.">
+<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="可运行示例|Runnable examples 选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。|Reuse Python and Bash startup examples or test a Flask app factory.">
         <a class="product-link" href="../../products/code-snippet/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span>
             <div>
                 <h3>CodeSnippet</h3>
-                <p data-en="Code samples">代码片段</p>
+                <p data-en="Runnable examples">可运行示例</p>
                 <small>Python · Bash</small>
             </div>
         </a>

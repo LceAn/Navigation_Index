@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, readdir, copyFile } from "node:fs/promises"
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { products, categories } from "./products/catalogue.mjs";
+import { publicIndex } from "./products/public-index.mjs";
 import { gallery, productPage, header } from "./products/render.mjs";
 
 const base = fileURLToPath(new URL("../projects/", import.meta.url));
@@ -15,25 +16,16 @@ const root = preview ? resolve(preview) : base;
 const origin = "https://projects.lcean.com";
 const source = file => readFile(join(base, file), "utf8");
 
-function validate(snapshot) {
-    const publicRepos = new Map(snapshot.repositories.map(repo => [repo.name,repo]));
-    const seen = new Set();
+function validateLayout() {
     const anchors = new Set();
-    const names = new Set();
     for (const p of products) {
-        const entry = publicRepos.get(p.repo);
-        if (!entry || entry.fork !== !!p.parent || names.has(p.repo)) throw new Error("Check public repository list and origins");
-        if (!Object.hasOwn(categories,p.category) || !/^[a-z0-9-]+$/.test(p.slug) || seen.has(p.slug)) throw new Error("Invalid category or slug");
+        if (!Object.hasOwn(categories,p.category)) throw new Error("Invalid category");
         if (anchors.has(p.anchor || p.slug) || p.steps.length !== 3 || p.steps.some(s=>s.length !== (["fan","tokens"].includes(p.art) ? 4 : 8))) {
             throw new Error("Invalid product entry: " + p.slug);
         }
-        if (p.parent && !/^[\w.-]+\/[\w.-]+$/.test(p.parent)) throw new Error("Unexpected upstream");
         if (p.site && !/^https:\/\/(www|token)\.lcean\.com\/$/.test(p.site)) throw new Error("Verify public product website");
-        seen.add(p.slug);
         anchors.add(p.anchor || p.slug);
-        names.add(p.repo);
     }
-    if (names.size !== publicRepos.size) throw new Error("Unreviewed projects in public snapshot. Update catalogue.mjs first.");
 }
 
 // Portable review copies contain no Worker, account API, or maintenance files.
@@ -53,7 +45,9 @@ async function emit(path, contents) {
 }
 
 async function main() {
-    validate(JSON.parse(await source("activity/github.json")));
+    const snapshot = JSON.parse(await source("activity/github.json"));
+    const index = publicIndex(products, snapshot);
+    validateLayout();
     if (preview) {
         await mkdir(root); // never overwrite a previous review
         await mkdir(join(root,"art"));
@@ -69,6 +63,7 @@ async function main() {
             throw new Error("Unexpected old product directory. Back it up and review before publishing.");
         }
     }
+    await emit("catalog.json",JSON.stringify(index,null,2) + "\n");
     await emit("index.html",gallery());
     for (const p of products) await emit("products/"+p.slug+"/index.html",productPage(p));
     if (!preview) {

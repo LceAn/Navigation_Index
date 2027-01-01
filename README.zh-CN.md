@@ -1,6 +1,6 @@
 # Navigation Index
 
-[![Version](https://img.shields.io/badge/Version-1.8.1-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.8.1)
+[![Version](https://img.shields.io/badge/Version-1.9.0-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.9.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-www.lcean.com-5e6ad2)](https://www.lcean.com)
 
@@ -9,6 +9,12 @@
 **个人网站导航入口页。** 以暖纸白、灰绿与山水笔触呈现的个人数字花园：全高山水首屏、每日诗句、可配置的站点卡片。站点数据、分类与功能开关集中在 `src/cfg/config.js`，改配置即可换成自己的导航，无需改动布局代码。纯静态 HTML / CSS / JavaScript，无需构建，支持中文与英文原地切换。
 
 在线预览：[https://www.lcean.com](https://www.lcean.com)。[项目展厅](https://projects.lcean.com/)独立部署在 Cloudflare Pages，源码位于 `projects/`。双语产品介绍、目录生成、离线预览与维护台的更新方式见[产品站维护指南](scripts/README.gallery.md)。
+
+## 从任务找项目
+
+在[展厅源码](projects/index.html)中搜索 `MCP 迁移`、`Flask --json` 或 `Cron 重叠`。搜索支持多词和中英文混合。带版本说明的项目会指向与示例对应的发布标签。离线预览用 `node scripts/build-products.mjs --preview ../gallery-review` 生成到新目录，再打开其中的 `index.html`。
+
+[公开 JSON 目录](projects/catalog.json)和详情页使用同一份来源。可以按仓库名核对用途、社区分支的上游和已标注的版本。更新方法见 [AI 协作指南](AGENTS.md)。
 
 ## 预览
 

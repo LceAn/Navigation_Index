@@ -2,7 +2,7 @@ import { products, categories } from "./catalogue.mjs";
 import { icon } from "./icons.mjs";
 
 const origin = "https://projects.lcean.com/";
-const rev = "20261231";
+const rev = "20270101";
 const github = "https://github.com/";
 const repo = p => github + "LceAn/" + p.repo;
 const feature = products.filter(p => p.featured);
@@ -65,7 +65,7 @@ function documentFor(p, main) {
     <meta property="og:description" content="${esc(desc)}">
     <meta property="og:url" content="${origin}${path}">
     ${art ? `<meta property="og:image" content="${origin}art/${art}.webp">` : ""}
-    <link rel="canonical" href="${origin}${path}">
+    <link rel="canonical" href="${origin}${path}">${p ? "" : `\n    <link rel="alternate" type="application/json" href="./catalog.json">`}
     <link rel="icon" type="image/svg+xml" href="${root}mark.svg">
     <script src="${root}theme.js?v=${rev}"></script>
     <link rel="stylesheet" href="${root}studio.css?v=${rev}">
@@ -104,6 +104,7 @@ function sculpture(p, root, active) {
 }
 
 function primary(p) {
+    if (p.guide) return `<a class="pill" href="${repo(p)}/tree/${p.guide.tag}#readme" data-en="Read the guide">使用指南</a>`;
     if (p.download) return `<a class="pill" href="${repo(p)}/releases/latest" data-en="Get the latest release">查看下载</a>`;
     if (p.site) return `<a class="pill" href="${p.site}" ${p.slug === "navigation-index" ? "data-home" : ""} data-en="Open website">访问网站</a>`;
     if (p.category === "community") return `<a class="pill" href="${github + p.parent}" data-en="Upstream project">上游项目</a>`;
@@ -124,7 +125,8 @@ function pitch(p, standalone) {
 }
 
 function entry(p, root, heading="h3") {
-    return `<article class="project ${p.color}" id="${p.anchor || p.slug}" data-kind="${p.category}" data-repo="${p.repo}" data-search="${esc(p.kind + " " + p.intro)}">
+    const terms = root === "./" ? [p.kind, p.intro, p.title, p.start, p.platform, p.guide?.tag] : [p.kind, p.intro];
+    return `<article class="project ${p.color}" id="${p.anchor || p.slug}" data-kind="${p.category}" data-repo="${p.repo}" data-search="${esc(terms.filter(Boolean).join(" "))}">
         <a class="product-link" href="${root}products/${p.slug}/" data-local-page>
             ${appIcon(p, root)}
             <div>
@@ -154,7 +156,7 @@ export function gallery() {
         <div class="catalogue-top">
             <h2 id="catalogue-title" data-en="All products">全部产品</h2>
             <label class="find" hidden>${icon("search")}<span data-en="Find a product" class="sr">查找产品</span>
-                <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索产品或功能" aria-keyshortcuts="/">
+                <input type="search" maxlength="120" autocomplete="off" spellcheck="false" placeholder="搜索产品或功能" aria-keyshortcuts="/">
                 <kbd>/</kbd>
             </label>
         </div>
@@ -270,7 +272,7 @@ export function productPage(p) {
                 ${label(p.start,"p")}
                 ${p.parent ? `<p>${label("上游作者与仓库：|Upstream: ")}<a href="${github + p.parent}">${esc(p.parent)}</a></p>` : ""}
             </div>
-            <div class="ctas">${primary(p)}${p.download && p.site ? `<a href="${p.site}" data-en="Web version">在线版</a>` : ""}</div>
+            <div class="ctas">${primary(p)}${p.guide ? `<a href="${repo(p)}/releases/tag/${p.guide.tag}" data-en="Release ${p.guide.tag}">版本记录 ${p.guide.tag}</a>` : ""}${p.download && p.site ? `<a href="${p.site}" data-en="Web version">在线版</a>` : ""}</div>
         </section>
         <section class="more"><h2 data-en="Related projects">相关项目</h2>
             <div class="product-grid">${related.map(q=>entry(q,"../../")).join("\n")}</div>

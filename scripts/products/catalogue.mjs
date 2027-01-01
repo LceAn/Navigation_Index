@@ -211,7 +211,7 @@ export const products = [
         slug: "navigation-index", repo: "Navigation_Index", name: "Navigation Index", category: "creative",
         platform: "Web", icon: "compass", color: "teal", site: "https://www.lcean.com/",
         kind: "个人主页|Personal homepage", title: "给互联网留一个自己的角落。|A personal corner of the internet.",
-        intro: "从一幅山海和一句诗开始，向下展开常用站点、作品与时间线。这是整个 LceAn 站点的入口。|Begin with a landscape and a line of poetry. Scroll to discover sites, projects and the timeline of LceAn.",
+        intro: "用中英文查找站点与项目，浏览作品示例和公开目录。|Search sites and projects in English or Chinese and explore working examples in the public gallery.",
         start: "直接访问线上主页体验。也可以从仓库复制静态模板，换成自己的内容。|Visit the live homepage or adapt the static template with your own content.",
         topic: "从首页出发|Start at the homepage",
         steps: [
@@ -236,14 +236,14 @@ export const products = [
     {
         slug: "cron-expression", repo: "CronExpression", name: "CronExpression", category: "developer",
         platform: "Python · Tkinter", icon: "calendar", color: "indigo",
-        kind: "定时表达式|Cron builder", title: "从第几秒开始，也能选。|Schedule down to the second.",
-        intro: "在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。|Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.",
-        start: "需要 Python 与 Tkinter。此格式以秒开头，不能原样填进标准的五字段 crontab。|Requires Python and Tkinter. Seconds come first; don’t paste this format into a standard five-field crontab.",
-        topic: "三种常用的执行时间|Three everyday schedules",
+        kind: "定时表达式|Cron builder", title: "改了计划，哪些时刻会变？|Which trigger times would change?",
+        intro: "预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。|Preview five- or six-field cron schedules and compare shared, added and removed times.",
+        start: "桌面点击「比较两条计划」，也可以用命令行或只读 MCP。按本地时间计算，保留原有计划。|Compare in the desktop app, the CLI or read-only MCP. All calculations use local wall time.",
+        topic: "从每 15 分钟改成每 20 分钟|From every 15 minutes to every 20",
         steps: [
-            ["每小时|Hourly", "在每小时的第零分零秒执行。|Run on the hour.", "秒|Seconds", "0", "分|Minutes", "0", "Cron", "0 0 * * * *"],
-            ["每天|Daily", "把每天的例行任务放在早上八点半。|Schedule a routine task for 8:30 each morning.", "分|Minutes", "30", "时|Hours", "8", "Cron", "0 30 8 * * *"],
-            ["每月|Monthly", "每月一号上午九点整理上月数据。|Run a monthly review at 9 am on the first day of the month.", "时|Hours", "9", "日|Day", "1", "Cron", "0 0 9 1 * *"]
+            ["区间|Window", "从早上九点后比较到十点整。|Compare runs after 09:00 through 10:00.", "开始后|After", "09:00", "截至|Through", "10:00", "共同|Shared", "10:00"],
+            ["原计划|Original", "每隔 15 分钟一次，一小时内触发 4 次。|An interval of 15 minutes produces four triggers.", "分|Minute", "*/15", "次数|Runs", "4", "移除|Removed", "3"],
+            ["新计划|Proposed", "新增 09:20 和 09:40。十点整保留。|Add 09:20 and 09:40, keeping 10:00.", "分|Minute", "*/20", "次数|Runs", "3", "新增|Added", "2"]
         ]
     },
     {
@@ -314,14 +314,15 @@ export const products = [
     {
         slug: "code-snippet", repo: "CodeSnippet", name: "CodeSnippet", category: "developer",
         platform: "Python · Bash", icon: "code", color: "indigo",
-        kind: "代码片段|Code samples", title: "小项目，从能运行的例子开始。|Start small, with working code.",
-        intro: "取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。|Try a minimal Flask application factory or a startup banner, then adapt it to your own project.",
-        start: "每个例子独立使用，复制需要的片段即可。|Use each example independently and copy only the pieces you need.",
-        topic: "挑一个起点|Choose a starting point",
+        guide: {tag:"v2.1.0", revision:"732a8c334a3d4c7e3613464b03205fa9ab34ef21"},
+        kind: "可运行示例|Runnable examples", title: "从一个用例开始。|Start with one working example.",
+        intro: "选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。|Reuse Python and Bash startup examples or test a Flask app factory.",
+        start: "先运行示例和测试。只需要结构化输出时，使用 Python 例子的 --json 选项即可。|Run the example and its tests. For structured output, use --json in the Python example.",
+        topic: "选择要复用的行为|Choose what to reuse",
         steps: [
-            ["Flask", "把创建应用与运行入口拆开。|Separate application creation from the entry point.", "框架|Framework", "Flask", "模式|Pattern", "Factory", "入口|Entry", "create_app"],
-            ["Python", "在程序启动时展示名称和版本。|Display a name and version at startup.", "名称|Name", "Sample", "版本|Version", "1.0", "运行时|Runtime", "Python"],
-            ["Bash", "给命令行脚本加一段简洁的启动提示。|Give a shell script a short startup message.", "脚本|Script", "demo.sh", "终端|Shell", "Bash", "提示|Banner", "Ready"]
+            ["Python", "离线查看版本，或把 JSON 输出交给下一步。|Read the version offline or pass JSON to the next step.", "版本|Version", "--version", "管道|Pipe", "--json", "联网|Network", "按需|Opt-in"],
+            ["Bash", "在已有脚本里加载提示函数，保留原来的 Shell 选项。|Source the status function without changing your shell options.", "加载|Load", "source", "提示|Function", "print_status", "重定向|Redirect", "纯文本|Text"],
+            ["Flask", "分别创建两个应用，检查配置和日志独立生效。|Create two apps and verify their settings and logging independently.", "入口|Entry", "create_app", "实例|Instances", "2", "数据库|Storage", "SQLite"]
         ]
     },
     {
@@ -379,14 +380,15 @@ export const products = [
     {
         slug: "md-link-check", repo: "md-link-check", name: "md-link-check", category: "developer",
         platform: "Python · CI", icon: "link", color: "cyan",
-        kind: "文档链接检查|Markdown link checker", title: "让坏链接停在发布前。|Catch dead links before publishing.",
-        intro: "扫描 Markdown 里的 HTTP 和 HTTPS 链接，用一个只依赖 Python 标准库的小工具检查链接是否仍然可用。|Check HTTP and HTTPS links in Markdown with a small tool that uses only the Python standard library.",
-        start: "可以在本地检查文档，也可以接入自己的提交检查或 CI 流程。|Check documentation locally or add a check to a pre-commit hook or CI job.",
-        topic: "一次文档检查|A documentation check",
+        guide: {tag:"v0.3.0", revision:"e481a4dd2bcd2df8f430e663e6253c022e128435"},
+        kind: "文档链接检查|Markdown link checker", title: "移动一页，会影响哪里？|What breaks if a page moves?",
+        intro: "查找引用、预演文档迁移，或用只读 MCP 核对 Markdown 链接。|Find backlinks, preview moves or check Markdown links with a read-only MCP server.",
+        start: "在项目根目录运行 md-link-check --offline . --backlinks README.md，先看哪些页面引用了它。|In the project root, run md-link-check --offline . --backlinks README.md to see which pages link to it.",
+        topic: "迁移一篇文档|Move a document",
         steps: [
-            ["扫描|Scan", "收集文档中的网页链接。|Collect web links from Markdown files.", "README.md", "6", "guide.md", "4", "faq.md", "2"],
-            ["检查|Check", "辨认返回错误的链接。|Flag URLs that return an error.", "首页|Home", "200", "示例|Example", "404", "指南|Guide", "200"],
-            ["复查|Recheck", "修改失效地址后重新运行，确认链接恢复。|Run again after editing a URL to make sure it works.", "检查|Checked", "12", "通过|Passed", "12", "错误|Errors", "0"]
+            ["引用|References", "查看哪些文档引用了旧路径，按原文件和行号定位。|Locate incoming links by file and line.", "页面|Page", "intro.md", "引用|Links", "5", "联网|Network", "关闭|Off"],
+            ["预演|Preview", "移动到另一个目录后，页内指向其他文件的路径也可能要改。|Check outgoing paths as well as links to the moved page.", "目标|Folder", "guide/", "需修改|Changes", "6", "已写入|Writes", "0"],
+            ["复查|Recheck", "按建议替换路径，保留参数和锚点，再检查变更后的目录。|Keep queries and anchors, then rescan the edited directory.", "检查|Check", "--offline", "新增问题|New issues", "0", "报告|Report", "JSON"]
         ]
     },
     {

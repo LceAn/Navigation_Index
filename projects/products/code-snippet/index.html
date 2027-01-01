@@ -3,20 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-en="CodeSnippet · Code samples · LceAn">CodeSnippet · 代码片段 · LceAn</title>
-    <meta name="description" content="取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。">
+    <title data-en="CodeSnippet · Runnable examples · LceAn">CodeSnippet · 可运行示例 · LceAn</title>
+    <meta name="description" content="选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。">
     <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CodeSnippet · 代码片段 · LceAn">
-    <meta property="og:description" content="取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。">
+    <meta property="og:title" content="CodeSnippet · 可运行示例 · LceAn">
+    <meta property="og:description" content="选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。">
     <meta property="og:url" content="https://projects.lcean.com/products/code-snippet/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/code-snippet/">
     <link rel="icon" type="image/svg+xml" href="../../mark.svg">
-    <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
-    <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script src="../../theme.js?v=20270101"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <script defer src="../../language.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101"></script>
 </head>
 <body class="detail indigo">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
@@ -45,30 +45,30 @@
         </div>
         <section class="product-hero">
             <div class="pitch">
-        <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>Python · Bash</span><i></i><span data-en="Code samples">代码片段</span></div>
+        <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>Python · Bash</span><i></i><span data-en="Runnable examples">可运行示例</span></div>
         <h1>CodeSnippet</h1>
-        <p class="promise" data-en="Start small, with working code.">小项目，从能运行的例子开始。</p>
-        <p class="summary" data-en="Try a minimal Flask application factory or a startup banner, then adapt it to your own project.">取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。</p>
-        <div class="ctas"><a class="pill" href="https://github.com/LceAn/CodeSnippet#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/CodeSnippet" data-en="Source code">GitHub 源码</a></div>
+        <p class="promise" data-en="Start with one working example.">从一个用例开始。</p>
+        <p class="summary" data-en="Reuse Python and Bash startup examples or test a Flask app factory.">选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。</p>
+        <div class="ctas"><a class="pill" href="https://github.com/LceAn/CodeSnippet/tree/v2.1.0#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/CodeSnippet" data-en="Source code">GitHub 源码</a></div>
     </div>
             <div class="object-stage"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span></div>
         </section>
         <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="Choose a starting point">挑一个起点</h2>
+        <h2 id="tour-title" data-en="Choose what to reuse">选择要复用的行为</h2>
         <div class="tour-body">
             <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong>Flask</strong><span data-en="Separate application creation from the entry point.">把创建应用与运行入口拆开。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong>Python</strong><span data-en="Display a name and version at startup.">在程序启动时展示名称和版本。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong>Bash</strong><span data-en="Give a shell script a short startup message.">给命令行脚本加一段简洁的启动提示。</span></button>
+                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong>Python</strong><span data-en="Read the version offline or pass JSON to the next step.">离线查看版本，或把 JSON 输出交给下一步。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong>Bash</strong><span data-en="Source the status function without changing your shell options.">在已有脚本里加载提示函数，保留原来的 Shell 选项。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong>Flask</strong><span data-en="Create two apps and verify their settings and logging independently.">分别创建两个应用，检查配置和日志独立生效。</span></button>
             </div>
             <div class="preview-stage">
                 <div class="screen glass" data-demo="list">
                     <div class="bar"><span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span><strong>CodeSnippet</strong><small data-en="Sample data">示例数据</small></div>
 
                     <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3>Flask</h3><dl><div><dt><span data-en="Framework">框架</span></dt><dd>Flask</dd></div><div><dt><span data-en="Pattern">模式</span></dt><dd>Factory</dd></div><div><dt><span data-en="Entry">入口</span></dt><dd>create_app</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3>Python</h3><dl><div><dt><span data-en="Name">名称</span></dt><dd>Sample</dd></div><div><dt><span data-en="Version">版本</span></dt><dd>1.0</dd></div><div><dt><span data-en="Runtime">运行时</span></dt><dd>Python</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3>Bash</h3><dl><div><dt><span data-en="Script">脚本</span></dt><dd>demo.sh</dd></div><div><dt><span data-en="Shell">终端</span></dt><dd>Bash</dd></div><div><dt><span data-en="Banner">提示</span></dt><dd>Ready</dd></div></dl></div>
+                    <div class="frame" id="frame-0"><h3>Python</h3><dl><div><dt><span data-en="Version">版本</span></dt><dd>--version</dd></div><div><dt><span data-en="Pipe">管道</span></dt><dd>--json</dd></div><div><dt><span data-en="Network">联网</span></dt><dd data-en="Opt-in">按需</dd></div></dl></div>
+<div class="frame" id="frame-1" hidden><h3>Bash</h3><dl><div><dt><span data-en="Load">加载</span></dt><dd>source</dd></div><div><dt><span data-en="Function">提示</span></dt><dd>print_status</dd></div><div><dt><span data-en="Redirect">重定向</span></dt><dd data-en="Text">纯文本</dd></div></dl></div>
+<div class="frame" id="frame-2" hidden><h3>Flask</h3><dl><div><dt><span data-en="Entry">入口</span></dt><dd>create_app</dd></div><div><dt><span data-en="Instances">实例</span></dt><dd>2</dd></div><div><dt><span data-en="Storage">数据库</span></dt><dd>SQLite</dd></div></dl></div>
                     </div>
                 </div>
             </div>
@@ -76,13 +76,13 @@
     </section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
-                <p data-en="Use each example independently and copy only the pieces you need.">每个例子独立使用，复制需要的片段即可。</p>
+                <p data-en="Run the example and its tests. For structured output, use --json in the Python example.">先运行示例和测试。只需要结构化输出时，使用 Python 例子的 --json 选项即可。</p>
 
             </div>
-            <div class="ctas"><a class="pill" href="https://github.com/LceAn/CodeSnippet#readme" data-en="Read the guide">使用指南</a></div>
+            <div class="ctas"><a class="pill" href="https://github.com/LceAn/CodeSnippet/tree/v2.1.0#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/CodeSnippet/releases/tag/v2.1.0" data-en="Release v2.1.0">版本记录 v2.1.0</a></div>
         </section>
         <section class="more"><h2 data-en="Related projects">相关项目</h2>
-            <div class="product-grid"><article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。|Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">
+            <div class="product-grid"><article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。|Preview five- or six-field cron schedules and compare shared, added and removed times.">
         <a class="product-link" href="../../products/cron-expression/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span>
             <div>

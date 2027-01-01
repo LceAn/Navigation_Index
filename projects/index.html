@@ -12,11 +12,12 @@
     <meta property="og:url" content="https://projects.lcean.com/">
     <meta property="og:image" content="https://projects.lcean.com/art/fan.webp">
     <link rel="canonical" href="https://projects.lcean.com/">
+    <link rel="alternate" type="application/json" href="./catalog.json">
     <link rel="icon" type="image/svg+xml" href="./mark.svg">
-    <script src="./theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="./studio.css?v=20261231">
-    <script defer src="./language.js?v=20261231"></script>
-    <script defer src="./showroom.js?v=20261231"></script>
+    <script src="./theme.js?v=20270101"></script>
+    <link rel="stylesheet" href="./studio.css?v=20270101">
+    <script defer src="./language.js?v=20270101"></script>
+    <script defer src="./showroom.js?v=20270101"></script>
 </head>
 <body class="gallery blue">
     <a class="skip" href="#catalogue" data-en="Skip to products">跳到全部产品</a>
@@ -95,7 +96,7 @@
         <div class="catalogue-top">
             <h2 id="catalogue-title" data-en="All products">全部产品</h2>
             <label class="find" hidden><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5"/></svg><span data-en="Find a product" class="sr">查找产品</span>
-                <input type="search" autocomplete="off" spellcheck="false" placeholder="搜索产品或功能" aria-keyshortcuts="/">
+                <input type="search" maxlength="120" autocomplete="off" spellcheck="false" placeholder="搜索产品或功能" aria-keyshortcuts="/">
                 <kbd>/</kbd>
             </label>
         </div>
@@ -110,7 +111,7 @@
             </div>
             <span role="status" class="count"></span>
         </div>
-        <div class="product-grid"><article class="project blue" id="fanspeed" data-kind="desktop" data-repo="FanSpeed" data-search="风扇控制|Fan control 把 CPU、GPU 温度和风扇转速放在一张图里。为每个风扇单独画一条曲线，在安静与散热之间找到平衡。|Watch CPU and GPU temperatures alongside fan speed. Shape a curve for each fan to balance cooling and quiet.">
+        <div class="product-grid"><article class="project blue" id="fanspeed" data-kind="desktop" data-repo="FanSpeed" data-search="风扇控制|Fan control 把 CPU、GPU 温度和风扇转速放在一张图里。为每个风扇单独画一条曲线，在安静与散热之间找到平衡。|Watch CPU and GPU temperatures alongside fan speed. Shape a curve for each fan to balance cooling and quiet. 让风扇，跟着温度走。|Cooling that follows the heat. 第一次打开只会监测。可用通道取决于硬件与驱动，确认设置后才会接管调速。|FanSpeed starts in monitor-only mode. Controls depend on hardware and drivers, and only take effect after confirmation. Windows">
         <a class="product-link" href="./products/fanspeed/" data-local-page>
             <img class="app-icon sculpture" src="./art/fan-small.webp" width="68" height="68" alt="">
             <div>
@@ -120,7 +121,7 @@
             </div>
         </a>
     </article>
-<article class="project violet" id="tokens" data-kind="desktop" data-repo="TokenTracker" data-search="AI 用量统计|AI usage 从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。|Bring local logs from Claude Code, Codex, Cursor and Gemini CLI together. See where tokens go and choose whether to sync.">
+<article class="project violet" id="tokens" data-kind="desktop" data-repo="TokenTracker" data-search="AI 用量统计|AI usage 从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。|Bring local logs from Claude Code, Codex, Cursor and Gemini CLI together. See where tokens go and choose whether to sync. 每一次调用，都有数。|Know what your AI work costs. 装好后照常使用编程工具，从菜单栏或托盘打开仪表盘。社区版可选云端，不登录也能在本机查看。|Keep using your coding tools and open the dashboard from the tray or menu bar. This community edition offers optional sync without requiring sign-in for local use. macOS · Windows · Linux">
         <a class="product-link" href="./products/tokentracker/" data-local-page>
             <img class="app-icon sculpture" src="./art/tokens-small.webp" width="68" height="68" alt="">
             <div>
@@ -130,7 +131,7 @@
             </div>
         </a>
     </article>
-<article class="project orange" id="rss" data-kind="service" data-repo="RSS-Reader" data-search="订阅与提醒|Feed monitoring 把分散的 RSS、Atom 和 JSON Feed 收到一处。文章标题命中关键词时，再把提醒送到你常用的聊天工具。|Collect RSS, Atom and JSON feeds in one place. Get a message only when a headline matches a keyword you follow.">
+<article class="project orange" id="rss" data-kind="service" data-repo="RSS-Reader" data-search="订阅与提醒|Feed monitoring 把分散的 RSS、Atom 和 JSON Feed 收到一处。文章标题命中关键词时，再把提醒送到你常用的聊天工具。|Collect RSS, Atom and JSON feeds in one place. Get a message only when a headline matches a keyword you follow. 只为在意的消息，响一声。|A quieter way to follow the news. 在自己的服务器上部署服务，添加订阅源和关键词。通知渠道可按需开启。|Run the service on your server, add feed URLs and set keywords. Enable only the notification channels you need. Web · Go">
         <a class="product-link" href="./products/rss-reader/" data-local-page>
             <img class="app-icon sculpture" src="./art/rss-small.webp" width="68" height="68" alt="">
             <div>
@@ -140,7 +141,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals.">
+<article class="project mint" id="assets" data-kind="service" data-repo="personal-erp" data-search="个人资产管理|Personal finance 日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。|A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals. 看见每一笔，也看清全局。|Every transaction. One balance sheet. 部署自己的实例，从一个账户和第一笔收支开始。下方均为虚构金额。|Start a self-hosted instance with one account and a first transaction. All amounts here are fictitious. Web">
         <a class="product-link" href="./products/personal-erp/" data-local-page>
             <img class="app-icon sculpture" src="./art/wallet-small.webp" width="68" height="68" alt="">
             <div>
@@ -150,7 +151,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="local" data-kind="service" data-repo="LocalNavigationPage" data-search="本地导航页|Local start page 把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。|Organize services, local models and tools on a browser start page for your home or studio. Embed the dashboards you open every day.">
+<article class="project blue" id="local" data-kind="service" data-repo="LocalNavigationPage" data-search="本地导航页|Local start page 把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。|Organize services, local models and tools on a browser start page for your home or studio. Embed the dashboards you open every day. 局域网里，只记一个入口。|One address for your whole network. 无需构建。按仓库示例填写自己的服务清单，再用静态服务器打开页面。|No build step. Edit the sample service list and open the page from a static web server. Web · LAN">
         <a class="product-link" href="./products/local-navigation/" data-local-page>
             <img class="app-icon sculpture" src="./art/compass-small.webp" width="68" height="68" alt="">
             <div>
@@ -160,7 +161,7 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="ggdesk" data-kind="desktop" data-repo="GGDesk" data-search="桌面启动器|App launcher 用 Ctrl + Alt + G 唤出搜索框。启动应用、找文件、切换窗口，顺手还能算个数。|Press Ctrl + Alt + G to launch apps, find a file, switch windows or run a quick calculation.">
+<article class="project indigo" id="ggdesk" data-kind="desktop" data-repo="GGDesk" data-search="桌面启动器|App launcher 用 Ctrl + Alt + G 唤出搜索框。启动应用、找文件、切换窗口，顺手还能算个数。|Press Ctrl + Alt + G to launch apps, find a file, switch windows or run a quick calculation. 按下快捷键，接着做事。|Your next task is a keystroke away. Windows 版基于 WebView2。首次使用可先扫描开始菜单，再添加自己的快捷方式目录。|The Windows app uses WebView2. Start with a scan of the Start Menu and add custom shortcut folders as needed. Windows">
         <a class="product-link" href="./products/ggdesk/" data-local-page>
             <img class="app-icon sculpture" src="./art/rocket-small.webp" width="68" height="68" alt="">
             <div>
@@ -170,7 +171,7 @@
             </div>
         </a>
     </article>
-<article class="project cyan" id="components" data-kind="service" data-repo="BOT_list" data-search="电子元器件看板|Components &amp; BOM 把元器件库存、出入库记录和项目 BOM 放在一起。按型号对照需求，弄清下一块板还缺什么。|Put stock, movements and project BOMs side by side. Compare part numbers and quantities before ordering your next board.">
+<article class="project cyan" id="components" data-kind="service" data-repo="BOT_list" data-search="电子元器件看板|Components &amp; BOM 把元器件库存、出入库记录和项目 BOM 放在一起。按型号对照需求，弄清下一块板还缺什么。|Put stock, movements and project BOMs side by side. Compare part numbers and quantities before ordering your next board. 下单之前，先看看抽屉。|Check the drawer before you order. 自托管后先录入常用器件，再建立项目物料表。这里使用虚构的型号和数量。|Host the dashboard, add parts, then build a bill of materials. The part names and quantities shown here are examples. Web · BOM">
         <a class="product-link" href="./products/bot-list/" data-local-page>
             <img class="app-icon sculpture" src="./art/chip-small.webp" width="68" height="68" alt="">
             <div>
@@ -180,7 +181,7 @@
             </div>
         </a>
     </article>
-<article class="project violet" id="solve-ai-ctf" data-kind="developer" data-repo="solve-ai-ctf" data-search="CTF 竞赛工作台|CTF workbench 把比赛题目、过程记录与赛后复盘串成一条时间线。重新打开一道题，还能知道当时为什么做了这个选择。|Keep challenge notes, decisions and post-contest reviews on one timeline. Revisit the reasoning behind each choice.">
+<article class="project violet" id="solve-ai-ctf" data-kind="developer" data-repo="solve-ai-ctf" data-search="CTF 竞赛工作台|CTF workbench 把比赛题目、过程记录与赛后复盘串成一条时间线。重新打开一道题，还能知道当时为什么做了这个选择。|Keep challenge notes, decisions and post-contest reviews on one timeline. Revisit the reasoning behind each choice. 比赛结束，思路还在。|Keep the reasoning after the contest. 参照仓库说明在本地运行工作台，用于有授权的竞赛或练习。|Follow the repository guide to run a local workspace for authorized competitions and practice. Web · Docker">
         <a class="product-link" href="./products/solve-ai-ctf/" data-local-page>
             <img class="app-icon sculpture" src="./art/flag-small.webp" width="68" height="68" alt="">
             <div>
@@ -190,7 +191,7 @@
             </div>
         </a>
     </article>
-<article class="project orange" id="ftp-studio" data-kind="desktop" data-repo="ftp-studio" data-search="文件共享|File sharing 在桌面窗口里选目录、分配 FTP 访问权限、查看实时传输。共享文件不用再手写配置。|Pick folders, set FTP permissions and watch transfers from a desktop window instead of editing configuration files.">
+<article class="project orange" id="ftp-studio" data-kind="desktop" data-repo="ftp-studio" data-search="文件共享|File sharing 在桌面窗口里选目录、分配 FTP 访问权限、查看实时传输。共享文件不用再手写配置。|Pick folders, set FTP permissions and watch transfers from a desktop window instead of editing configuration files. 共享哪个文件夹，自己说了算。|Choose exactly which folders to share. 在受信任的网络使用。仓库分别提供 Python 桌面版和实验中的 Rust 重写版。|Use on a trusted network. The repository separates the Python desktop version from its experimental Rust rewrite. Desktop · Python">
         <a class="product-link" href="./products/ftp-studio/" data-local-page>
             <span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q0-2 2-2h4l3 3h7q2 0 2 2v7q0 2-2 2H5q-2 0-2-2Zm0 4h18"/></svg></span>
             <div>
@@ -200,7 +201,7 @@
             </div>
         </a>
     </article>
-<article class="project teal" id="network" data-kind="service" data-repo="netpanel" data-search="交换机管理|Switch management 在同一个面板里管理多台局域网交换机。查看端口协商速率和历史变化，保留原厂管理页面。|Manage multiple LAN switches from one panel. Review port speeds and history while keeping each vendor’s interface available.">
+<article class="project teal" id="network" data-kind="service" data-repo="netpanel" data-search="交换机管理|Switch management 在同一个面板里管理多台局域网交换机。查看端口协商速率和历史变化，保留原厂管理页面。|Manage multiple LAN switches from one panel. Review port speeds and history while keeping each vendor’s interface available. 看清每一根线的另一头。|Know what’s on each port. 先核对支持的交换机型号。面板通过设备现有的管理界面连接，不需要刷写固件。|Check the supported switch models first. NetPanel talks to the existing admin UI without flashing firmware. Web · LAN">
         <a class="product-link" href="./products/netpanel/" data-local-page>
             <span class="app-icon enamel teal"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4m-6 4v-4h12v4"/></svg></span>
             <div>
@@ -210,7 +211,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="tailnet-panel" data-kind="service" data-repo="tailnet-panel" data-search="组网状态|Tailnet status 从本机的 tailscaled 读取设备和连接路径，在浏览器里对比直连、中继与各区域延迟。|Read device state from local tailscaled. Compare peer paths, relay regions and latency from a browser.">
+<article class="project blue" id="tailnet-panel" data-kind="service" data-repo="tailnet-panel" data-search="组网状态|Tailnet status 从本机的 tailscaled 读取设备和连接路径，在浏览器里对比直连、中继与各区域延迟。|Read device state from local tailscaled. Compare peer paths, relay regions and latency from a browser. 是直连，还是绕了一程？|Direct or relayed? 在已加入 Tailscale 网络的设备上运行。部分管理功能需要额外授权。|Start on a device already joined to Tailscale. Some administrative features need additional authorization. Web · Tailscale">
         <a class="product-link" href="./products/tailnet-panel/" data-local-page>
             <span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm-6 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 6h6M7 9l4 6m2 0 4-6"/></svg></span>
             <div>
@@ -220,7 +221,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="repair" data-kind="desktop" data-repo="FixStoreApps" data-search="商店应用修复|App repair 在 Windows 托盘里关注商店应用的启动失败。先尝试影响较小的修复，需要动到应用数据时再询问。|Watch for failed Store app launches from the Windows tray. Try lighter repairs first and ask before touching app data.">
+<article class="project blue" id="repair" data-kind="desktop" data-repo="FixStoreApps" data-search="商店应用修复|App repair 在 Windows 托盘里关注商店应用的启动失败。先尝试影响较小的修复，需要动到应用数据时再询问。|Watch for failed Store app launches from the Windows tray. Try lighter repairs first and ask before touching app data. 点了没反应？从启动记录找原因。|When a Store app won’t start. 安装前核对 Windows 版本与权限要求。重要数据请先备份。|Check Windows and permission requirements before installation. Back up important app data first. Windows · UWP / MSIX">
         <a class="product-link" href="./products/store-app-guard/" data-local-page>
             <span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5q0 12 8.5 16.5 8.5-4.5 8.5-16.5ZM8 12l3 3 5-6"/></svg></span>
             <div>
@@ -230,7 +231,7 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="ufi-tools" data-kind="creative" data-repo="UTools-Beautifier" data-search="随身路由器扩展|Router extensions 为中兴 F50 的 UFI-TOOLS 控制台换上更清晰的布局。按需添加插件管理、电话短信和运营商信息面板。|Refresh the ZTE F50 console with an updated interface, plugin organization, calls and messages, and carrier information.">
+<article class="project indigo" id="ufi-tools" data-kind="creative" data-repo="UTools-Beautifier" data-search="随身路由器扩展|Router extensions 为中兴 F50 的 UFI-TOOLS 控制台换上更清晰的布局。按需添加插件管理、电话短信和运营商信息面板。|Refresh the ZTE F50 console with an updated interface, plugin organization, calls and messages, and carrier information. 给随身路由器一张新面孔。|A new face for a pocket router. 仅适用于对应版本的 F50 管理页面。四个插件独立提供，按需选用。|Check F50 console compatibility. The four independent plugins can be installed separately. ZTE F50 · UFI-TOOLS">
         <a class="product-link" href="./products/ufi-tools/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/></svg></span>
             <div>
@@ -240,7 +241,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="xterminal" data-kind="service" data-repo="xterminal" data-search="Linux 系统面板|System dashboard 一个 Go 源文件，内含网页和 JSON 接口。打开浏览器就能查看主机负载、存储和网络状态。|One Go source file includes a web UI and JSON API for load, storage and network statistics.">
+<article class="project mint" id="xterminal" data-kind="service" data-repo="xterminal" data-search="Linux 系统面板|System dashboard 一个 Go 源文件，内含网页和 JSON 接口。打开浏览器就能查看主机负载、存储和网络状态。|One Go source file includes a web UI and JSON API for load, storage and network statistics. 一页看完主机近况。|Your Linux host at a glance. 在需要观察的 Linux 主机上运行，将管理界面留在自己的可信网络内。|Run on the Linux host you want to observe. Keep the dashboard inside your trusted network. Linux · Go">
         <a class="product-link" href="./products/xterminal/" data-local-page>
             <span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span>
             <div>
@@ -250,7 +251,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="docker-status" data-kind="service" data-repo="DockerStatusWeb" data-search="容器监测|Container monitor 把整机资源和每个 Docker 容器的用量放在同一页，找出 CPU、内存或网络开销来自哪里。|Compare host resources with individual Docker containers to see where CPU, memory and network traffic go.">
+<article class="project blue" id="docker-status" data-kind="service" data-repo="DockerStatusWeb" data-search="容器监测|Container monitor 把整机资源和每个 Docker 容器的用量放在同一页，找出 CPU、内存或网络开销来自哪里。|Compare host resources with individual Docker containers to see where CPU, memory and network traffic go. 主机忙，忙在哪个容器？|Which container is keeping the host busy? 需要访问本机 Docker Engine。只在可信的管理环境中运行。|Requires access to the local Docker Engine. Run in a trusted administration environment. Web · Flask">
         <a class="product-link" href="./products/docker-status/" data-local-page>
             <span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10m-5-17 9 5"/></svg></span>
             <div>
@@ -260,7 +261,7 @@
             </div>
         </a>
     </article>
-<article class="project teal" id="navigation-index" data-kind="creative" data-repo="Navigation_Index" data-search="个人主页|Personal homepage 从一幅山海和一句诗开始，向下展开常用站点、作品与时间线。这是整个 LceAn 站点的入口。|Begin with a landscape and a line of poetry. Scroll to discover sites, projects and the timeline of LceAn.">
+<article class="project teal" id="navigation-index" data-kind="creative" data-repo="Navigation_Index" data-search="个人主页|Personal homepage 用中英文查找站点与项目，浏览作品示例和公开目录。|Search sites and projects in English or Chinese and explore working examples in the public gallery. 给互联网留一个自己的角落。|A personal corner of the internet. 直接访问线上主页体验。也可以从仓库复制静态模板，换成自己的内容。|Visit the live homepage or adapt the static template with your own content. Web">
         <a class="product-link" href="./products/navigation-index/" data-local-page>
             <span class="app-icon enamel teal"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 16l2-6 6-2-2 6Z"/></svg></span>
             <div>
@@ -270,7 +271,7 @@
             </div>
         </a>
     </article>
-<article class="project violet" id="countdown" data-kind="creative" data-repo="Countdown" data-search="新年倒计时|New Year countdown 在浏览器里看新年倒计时和本年度进度。无需服务端，也不用手工改下一年的日期。|Watch the time to New Year and the progress of this year. No backend or manual date changes.">
+<article class="project violet" id="countdown" data-kind="creative" data-repo="Countdown" data-search="新年倒计时|New Year countdown 在浏览器里看新年倒计时和本年度进度。无需服务端，也不用手工改下一年的日期。|Watch the time to New Year and the progress of this year. No backend or manual date changes. 这一年，走到了哪一秒？|How much of this year is left? 打开静态页面即可，显示时间以访问设备的本地时钟为准。|Open the static page. It uses the local clock on the viewing device. Web">
         <a class="product-link" href="./products/countdown/" data-local-page>
             <span class="app-icon enamel violet"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 3"/></svg></span>
             <div>
@@ -280,7 +281,7 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。|Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">
+<article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。|Preview five- or six-field cron schedules and compare shared, added and removed times. 改了计划，哪些时刻会变？|Which trigger times would change? 桌面点击「比较两条计划」，也可以用命令行或只读 MCP。按本地时间计算，保留原有计划。|Compare in the desktop app, the CLI or read-only MCP. All calculations use local wall time. Python · Tkinter">
         <a class="product-link" href="./products/cron-expression/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span>
             <div>
@@ -290,7 +291,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="steam-library" data-kind="creative" data-repo="Steam_Inventory_List" data-search="游戏库整理|Library export 按游玩时长整理公开 Steam 游戏库。也可以读取保存的页面，把游戏和成就信息带进 CSV。|Sort a public Steam library by playtime or turn a saved library page into a CSV with game and achievement data.">
+<article class="project blue" id="steam-library" data-kind="creative" data-repo="Steam_Inventory_List" data-search="游戏库整理|Library export 按游玩时长整理公开 Steam 游戏库。也可以读取保存的页面，把游戏和成就信息带进 CSV。|Sort a public Steam library by playtime or turn a saved library page into a CSV with game and achievement data. 把游戏时光，存成一张表。|Your game library in a spreadsheet. 仅处理可公开查看的游戏库。选择在线读取脚本，或用本地保存的页面转换。|Use a publicly visible library. Choose the online reader or convert a previously saved page. Python · CSV">
         <a class="product-link" href="./products/steam-library/" data-local-page>
             <span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6Q21 4 22 17q0 5-6-1H8q-6 6-6 1Q3 4 9 7Zm-4 5h5m-2.5-2.5v5M15 13h.1m2-2h.1"/></svg></span>
             <div>
@@ -300,7 +301,7 @@
             </div>
         </a>
     </article>
-<article class="project orange" id="selection-menu" data-kind="creative" data-repo="EnhancedTextSelectionMenu" data-search="浏览器划词菜单|Selection menu 选中文字后，就地搜索、复制、翻译或打开链接。少在阅读页、剪贴板和新标签之间来回切换。|Search, copy, translate or open links directly from selected text. Stay close to what you’re reading.">
+<article class="project orange" id="selection-menu" data-kind="creative" data-repo="EnhancedTextSelectionMenu" data-search="浏览器划词菜单|Selection menu 选中文字后，就地搜索、复制、翻译或打开链接。少在阅读页、剪贴板和新标签之间来回切换。|Search, copy, translate or open links directly from selected text. Stay close to what you’re reading. 选中一句话，下一步就在手边。|Select text and act on it. 需要兼容的浏览器用户脚本管理器。安装前检查脚本适用的网站范围。|Use a compatible userscript manager and review the site permissions before installing. Tampermonkey · Violentmonkey">
         <a class="product-link" href="./products/selection-menu/" data-local-page>
             <span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3 20 10l-7 2.5 5 5-3 3-5-5L8 21Z"/></svg></span>
             <div>
@@ -310,7 +311,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="linux-clean" data-kind="developer" data-repo="LinuxClean" data-search="系统清理|System cleanup 从系统状态报告开始，预览候选文件、核对影响范围，再确认要执行的清理。|Start with a system report, inspect eligible files and review the scope before confirming a cleanup.">
+<article class="project mint" id="linux-clean" data-kind="developer" data-repo="LinuxClean" data-search="系统清理|System cleanup 从系统状态报告开始，预览候选文件、核对影响范围，再确认要执行的清理。|Start with a system report, inspect eligible files and review the scope before confirming a cleanup. 先看清，再清理。|See what goes before it goes. 适用于 Debian、Ubuntu 等系统。首次建议只运行预览，确认计划符合预期。|For Debian and Ubuntu-like systems. Start with a dry run and check the plan before proceeding. Debian · Ubuntu">
         <a class="product-link" href="./products/linux-clean/" data-local-page>
             <span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2 10 11m-3-1 7 6-5 5-7-6Zm5 11h9M18 8v4m-2-2h4"/></svg></span>
             <div>
@@ -320,7 +321,7 @@
             </div>
         </a>
     </article>
-<article class="project cyan" id="init-system" data-kind="developer" data-repo="initsystem" data-search="终端初始化|Shell setup 检测可用包管理器和镜像，安装 Zsh、Oh My Zsh 与常用插件，同时记录哪些内容由脚本管理。|Detect the available package manager and mirror, install Zsh with Oh My Zsh and plugins, and track the changes.">
+<article class="project cyan" id="init-system" data-kind="developer" data-repo="initsystem" data-search="终端初始化|Shell setup 检测可用包管理器和镜像，安装 Zsh、Oh My Zsh 与常用插件，同时记录哪些内容由脚本管理。|Detect the available package manager and mirror, install Zsh with Oh My Zsh and plugins, and track the changes. 换台机器，还是熟悉的终端。|A familiar shell on a new machine. 先查看脚本会管理的内容，并备份已有终端配置。|Review the managed changes and back up existing shell settings before starting. Linux · Zsh">
         <a class="product-link" href="./products/init-system/" data-local-page>
             <span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3Zm4 4 3 3-3 3m6 0h4"/></svg></span>
             <div>
@@ -330,7 +331,7 @@
             </div>
         </a>
     </article>
-<article class="project violet" id="upload-to-github" data-kind="developer" data-repo="UploadToGithub" data-search="Git 提交助手|Git assistant 在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。|Check your repository, inspect changes, then stage, commit and push in one interactive command-line flow.">
+<article class="project violet" id="upload-to-github" data-kind="developer" data-repo="UploadToGithub" data-search="Git 提交助手|Git assistant 在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。|Check your repository, inspect changes, then stage, commit and push in one interactive command-line flow. 推送之前，先过一遍改动。|Review the diff before you push. 在自己的 Git 工作副本中使用。推送前确认目标分支与文件清单。|Use inside your Git checkout. Double-check the target branch and file list before pushing. Python · Git">
         <a class="product-link" href="./products/upload-to-github/" data-local-page>
             <span class="app-icon enamel violet"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a5 5 0 0 1 0-9.8A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1 .5 9M12 21V10m-4 4 4-4 4 4"/></svg></span>
             <div>
@@ -340,17 +341,17 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="代码片段|Code samples 取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。|Try a minimal Flask application factory or a startup banner, then adapt it to your own project.">
+<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="可运行示例|Runnable examples 选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。|Reuse Python and Bash startup examples or test a Flask app factory. 从一个用例开始。|Start with one working example. 先运行示例和测试。只需要结构化输出时，使用 Python 例子的 --json 选项即可。|Run the example and its tests. For structured output, use --json in the Python example. Python · Bash v2.1.0">
         <a class="product-link" href="./products/code-snippet/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span>
             <div>
                 <h3>CodeSnippet</h3>
-                <p data-en="Code samples">代码片段</p>
+                <p data-en="Runnable examples">可运行示例</p>
                 <small>Python · Bash</small>
             </div>
         </a>
     </article>
-<article class="project orange" id="random-characters" data-kind="developer" data-repo="RandomCharacterGeneration" data-search="随机字符生成|Random strings 通过命令行、桌面窗口或 Python 函数生成随机字符串。三种入口使用相同的生成逻辑。|Generate random strings from a terminal, desktop window or Python function, all backed by the same generator.">
+<article class="project orange" id="random-characters" data-kind="developer" data-repo="RandomCharacterGeneration" data-search="随机字符生成|Random strings 通过命令行、桌面窗口或 Python 函数生成随机字符串。三种入口使用相同的生成逻辑。|Generate random strings from a terminal, desktop window or Python function, all backed by the same generator. 长度、字符集，按需组合。|Choose the alphabet and the length. 在本地运行 Python 工具。页面只展示选项，不在这里生成或收集密码。|Run locally with Python. The examples here show settings only and never collect or generate passwords. Python · Tkinter">
         <a class="product-link" href="./products/random-characters/" data-local-page>
             <span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2ZM8 8h.1m8 0h.1m-4 4h.1M8 16h.1m8 0h.1"/></svg></span>
             <div>
@@ -360,7 +361,7 @@
             </div>
         </a>
     </article>
-<article class="project teal" id="openclaw-sync" data-kind="developer" data-repo="openclaw-sync" data-search="工作区同步|Workspace sync 预览 OpenClaw 配置目录的变化，再用 Git 在设备间同步。随时知道本地与远端相差几次提交。|Preview OpenClaw configuration changes and sync them with Git. Check how far the local and remote histories differ.">
+<article class="project teal" id="openclaw-sync" data-kind="developer" data-repo="openclaw-sync" data-search="工作区同步|Workspace sync 预览 OpenClaw 配置目录的变化，再用 Git 在设备间同步。随时知道本地与远端相差几次提交。|Preview OpenClaw configuration changes and sync them with Git. Check how far the local and remote histories differ. 给配置也留一份变更记录。|A revision history for your workspace. 使用自己控制的私有仓库。先排除凭据和个人数据，再预览将要同步的文件。|Use a private repository you control. Exclude secrets and personal data before previewing the files. Git · OpenClaw">
         <a class="product-link" href="./products/openclaw-sync/" data-local-page>
             <span class="app-icon enamel teal"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9a8.5 8.5 0 0 0-15-2L3 9m0-5v5h5m-4 6a8.5 8.5 0 0 0 15 2l2-2m0 5v-5h-5"/></svg></span>
             <div>
@@ -370,7 +371,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="routing-lists" data-kind="developer" data-repo="proxy-filter-rules" data-search="规则清单|Rule library 把常用网络服务的规则分门别类，按客户端格式和用途查阅对应的列表。|Browse service-specific network lists by category and client format.">
+<article class="project blue" id="routing-lists" data-kind="developer" data-repo="proxy-filter-rules" data-search="规则清单|Rule library 把常用网络服务的规则分门别类，按客户端格式和用途查阅对应的列表。|Browse service-specific network lists by category and client format. 按服务整理网络规则。|Network lists organized by service. 使用前核对清单来源、更新时间及客户端支持的格式。|Check each list’s source, update time and supported client format. Surge · Quantumult X">
         <a class="product-link" href="./products/routing-lists/" data-local-page>
             <span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg></span>
             <div>
@@ -380,7 +381,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="qinglong-scripts" data-kind="developer" data-repo="qinglong-scripts" data-search="定时脚本|Scheduled scripts 一组面向青龙面板的独立脚本，分别给出运行环境和任务调度说明。|A collection of independent scripts for QingLong Panel with per-task setup and schedule notes.">
+<article class="project mint" id="qinglong-scripts" data-kind="developer" data-repo="qinglong-scripts" data-search="定时脚本|Scheduled scripts 一组面向青龙面板的独立脚本，分别给出运行环境和任务调度说明。|A collection of independent scripts for QingLong Panel with per-task setup and schedule notes. 把日常任务放进日程。|Put routine tasks on a schedule. 按需查看单个脚本及其依赖，只运行你有权执行且符合服务条款的任务。|Review each script and its dependencies. Run only permitted tasks in accordance with service terms. Python · JavaScript">
         <a class="product-link" href="./products/qinglong-scripts/" data-local-page>
             <span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V8q0-3 3-3h12l-3-3m0 6 3-3m3 9v2q0 3-3 3H6l3 3m0-6-3 3"/></svg></span>
             <div>
@@ -390,7 +391,7 @@
             </div>
         </a>
     </article>
-<article class="project cyan" id="md-link-check" data-kind="developer" data-repo="md-link-check" data-search="文档链接检查|Markdown link checker 扫描 Markdown 里的 HTTP 和 HTTPS 链接，用一个只依赖 Python 标准库的小工具检查链接是否仍然可用。|Check HTTP and HTTPS links in Markdown with a small tool that uses only the Python standard library.">
+<article class="project cyan" id="md-link-check" data-kind="developer" data-repo="md-link-check" data-search="文档链接检查|Markdown link checker 查找引用、预演文档迁移，或用只读 MCP 核对 Markdown 链接。|Find backlinks, preview moves or check Markdown links with a read-only MCP server. 移动一页，会影响哪里？|What breaks if a page moves? 在项目根目录运行 md-link-check --offline . --backlinks README.md，先看哪些页面引用了它。|In the project root, run md-link-check --offline . --backlinks README.md to see which pages link to it. Python · CI v0.3.0">
         <a class="product-link" href="./products/md-link-check/" data-local-page>
             <span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M9 15l6-6"/></svg></span>
             <div>
@@ -403,7 +404,7 @@
         <section class="community" aria-labelledby="upstream">
             <h2 id="upstream" data-en="Community projects">社区项目</h2>
             <p data-en="These are forks. Find the original authors, documentation and releases on each project page.">这些项目来自社区，详情页列出了原作者和上游仓库。</p>
-            <div class="product-grid"><article class="project cyan" id="dashplay" data-kind="community" data-repo="DashPlay" data-search="车载浏览器|In-car browser DashPlay 探索通过车载浏览器使用 CarPlay，提供面向玩客云与斐讯 N1 的方案。|DashPlay brings CarPlay to an in-car browser, with options for OneCloud and Phicomm N1.">
+            <div class="product-grid"><article class="project cyan" id="dashplay" data-kind="community" data-repo="DashPlay" data-search="车载浏览器|In-car browser DashPlay 探索通过车载浏览器使用 CarPlay，提供面向玩客云与斐讯 N1 的方案。|DashPlay brings CarPlay to an in-car browser, with options for OneCloud and Phicomm N1. 从车机浏览器了解 CarPlay。|CarPlay in a car browser. 设备兼容性和固件说明以上游为准。请在停车状态下了解和设置。|Refer to the upstream project for firmware and device compatibility. Set up only while parked. Web · CarPlay">
         <a class="product-link" href="./products/dashplay/" data-local-page>
             <span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v6H3Zm1 0 3-7h10l3 7M6 18v2m12-2v2M6 15h2m8 0h2"/></svg></span>
             <div>
@@ -413,7 +414,7 @@
             </div>
         </a>
     </article>
-<article class="project mint" id="lite-monitor" data-kind="community" data-repo="LiteMonitor" data-search="任务栏监控|Taskbar monitor 在 Windows 桌面或任务栏常驻显示 CPU、GPU、内存和网络指标，可自定义显示内容。|Keep CPU, GPU, memory and network readings visible on the Windows desktop or taskbar. Choose the metrics you want.">
+<article class="project mint" id="lite-monitor" data-kind="community" data-repo="LiteMonitor" data-search="任务栏监控|Taskbar monitor 在 Windows 桌面或任务栏常驻显示 CPU、GPU、内存和网络指标，可自定义显示内容。|Keep CPU, GPU, memory and network readings visible on the Windows desktop or taskbar. Choose the metrics you want. 把硬件状态放进任务栏。|Hardware stats in the taskbar. 请前往上游查看 Windows 版本要求、插件说明与正式下载。|See the upstream release for Windows requirements, downloads and plugin documentation. Windows">
         <a class="product-link" href="./products/lite-monitor/" data-local-page>
             <span class="app-icon enamel mint"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3Zm9 13v4m-4 0h8M6 12h3l2-4 3 6 2-4h2"/></svg></span>
             <div>
@@ -423,7 +424,7 @@
             </div>
         </a>
     </article>
-<article class="project orange" id="hermes-agent" data-kind="community" data-repo="hermes-agent" data-search="个人 AI 助手|Personal AI agent Nous Research 的开源智能助手，围绕会话、记忆和能反复使用的技能组织日常工作。|An open-source agent by Nous Research that organizes work around conversations, memory and reusable skills.">
+<article class="project orange" id="hermes-agent" data-kind="community" data-repo="hermes-agent" data-search="个人 AI 助手|Personal AI agent Nous Research 的开源智能助手，围绕会话、记忆和能反复使用的技能组织日常工作。|An open-source agent by Nous Research that organizes work around conversations, memory and reusable skills. 让常做的任务，留下经验。|Carry lessons from one task to the next. 安装前请阅读上游文档，了解模型要求以及工具的访问范围。|Review the upstream guide for model requirements and tool permissions before setup. Python · AI">
         <a class="product-link" href="./products/hermes-agent/" data-local-page>
             <span class="app-icon enamel orange"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3Q10 11 2 12q8 1 9 9 1-8 9-9-8-1-9-9Zm8-1v5m-2.5-2.5h5"/></svg></span>
             <div>
@@ -433,7 +434,7 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="riscv-boards" data-kind="community" data-repo="riscv-board-wandering" data-search="开发板漂流|Board sharing 甲辰计划的一部分。用开发板漂流的方式，让更多人有机会接触真实的 RISC-V 硬件。|Part of the Jiachen Project. Shared development boards give more people a chance to try real RISC-V hardware.">
+<article class="project indigo" id="riscv-boards" data-kind="community" data-repo="riscv-board-wandering" data-search="开发板漂流|Board sharing 甲辰计划的一部分。用开发板漂流的方式，让更多人有机会接触真实的 RISC-V 硬件。|Part of the Jiachen Project. Shared development boards give more people a chance to try real RISC-V hardware. 一块开发板，接力去往下一站。|A development board on the move. 参与要求、板卡清单与最新安排请前往上游项目确认。|Check the upstream project for participation details, available boards and current arrangements. RISC-V">
         <a class="product-link" href="./products/riscv-boards/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3Zm4 5h6v6H7Zm10-2v3m0 4v3M9 4v2m3-2v2"/></svg></span>
             <div>
@@ -443,7 +444,7 @@
             </div>
         </a>
     </article>
-<article class="project blue" id="mountmate" data-kind="community" data-repo="mountmate" data-search="外置磁盘管理|External drives 一款轻量的 macOS 菜单栏工具，让外置磁盘的日常管理更顺手。|A small macOS menu bar utility that keeps external drives within easy reach.">
+<article class="project blue" id="mountmate" data-kind="community" data-repo="mountmate" data-search="外置磁盘管理|External drives 一款轻量的 macOS 菜单栏工具，让外置磁盘的日常管理更顺手。|A small macOS menu bar utility that keeps external drives within easy reach. 菜单栏里的外置磁盘。|External drives in your menu bar. 请从上游项目确认支持的 macOS 版本和安装方式。|Check the upstream project for supported macOS versions and installation. macOS">
         <a class="product-link" href="./products/mountmate/" data-local-page>
             <span class="app-icon enamel blue"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14 6 5h12l3 9v5H3Zm0 0h18m-4 2.5h.1m-3 0h.1"/></svg></span>
             <div>

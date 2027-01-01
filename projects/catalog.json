@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "owner": "LceAn",
+  "items": [
+    {
+      "name": "FanSpeed",
+      "slug": "fanspeed",
+      "upstream": null,
+      "description": {
+        "zh": "把 CPU、GPU 温度和风扇转速放在一张图里。为每个风扇单独画一条曲线，在安静与散热之间找到平衡。",
+        "en": "Watch CPU and GPU temperatures alongside fan speed. Shape a curve for each fan to balance cooling and quiet."
+      }
+    },
+    {
+      "name": "TokenTracker",
+      "slug": "tokentracker",
+      "upstream": "xiufengsun/TokenTracker",
+      "description": {
+        "zh": "从本地记录汇总 Claude Code、Codex、Cursor 和 Gemini CLI 的用量。看清 token 花在哪里，再决定是否同步到云端。",
+        "en": "Bring local logs from Claude Code, Codex, Cursor and Gemini CLI together. See where tokens go and choose whether to sync."
+      }
+    },
+    {
+      "name": "RSS-Reader",
+      "slug": "rss-reader",
+      "upstream": null,
+      "description": {
+        "zh": "把分散的 RSS、Atom 和 JSON Feed 收到一处。文章标题命中关键词时，再把提醒送到你常用的聊天工具。",
+        "en": "Collect RSS, Atom and JSON feeds in one place. Get a message only when a headline matches a keyword you follow."
+      }
+    },
+    {
+      "name": "personal-erp",
+      "slug": "personal-erp",
+      "upstream": null,
+      "description": {
+        "zh": "日常收支、资产与负债记在同一本账里。记完今天的消费，也能一眼看到净资产和接下来的续费。",
+        "en": "A self-hosted ledger for spending, assets and debt. Move from today’s purchases to net worth and upcoming renewals."
+      }
+    },
+    {
+      "name": "LocalNavigationPage",
+      "slug": "local-navigation",
+      "upstream": null,
+      "description": {
+        "zh": "把家里或工作室的服务、本地模型和工具整理在浏览器首页。常看的仪表盘也能直接嵌进去。",
+        "en": "Organize services, local models and tools on a browser start page for your home or studio. Embed the dashboards you open every day."
+      }
+    },
+    {
+      "name": "GGDesk",
+      "slug": "ggdesk",
+      "upstream": null,
+      "description": {
+        "zh": "用 Ctrl + Alt + G 唤出搜索框。启动应用、找文件、切换窗口，顺手还能算个数。",
+        "en": "Press Ctrl + Alt + G to launch apps, find a file, switch windows or run a quick calculation."
+      }
+    },
+    {
+      "name": "BOT_list",
+      "slug": "bot-list",
+      "upstream": null,
+      "description": {
+        "zh": "把元器件库存、出入库记录和项目 BOM 放在一起。按型号对照需求，弄清下一块板还缺什么。",
+        "en": "Put stock, movements and project BOMs side by side. Compare part numbers and quantities before ordering your next board."
+      }
+    },
+    {
+      "name": "solve-ai-ctf",
+      "slug": "solve-ai-ctf",
+      "upstream": null,
+      "description": {
+        "zh": "把比赛题目、过程记录与赛后复盘串成一条时间线。重新打开一道题，还能知道当时为什么做了这个选择。",
+        "en": "Keep challenge notes, decisions and post-contest reviews on one timeline. Revisit the reasoning behind each choice."
+      }
+    },
+    {
+      "name": "ftp-studio",
+      "slug": "ftp-studio",
+      "upstream": null,
+      "description": {
+        "zh": "在桌面窗口里选目录、分配 FTP 访问权限、查看实时传输。共享文件不用再手写配置。",
+        "en": "Pick folders, set FTP permissions and watch transfers from a desktop window instead of editing configuration files."
+      }
+    },
+    {
+      "name": "netpanel",
+      "slug": "netpanel",
+      "upstream": null,
+      "description": {
+        "zh": "在同一个面板里管理多台局域网交换机。查看端口协商速率和历史变化，保留原厂管理页面。",
+        "en": "Manage multiple LAN switches from one panel. Review port speeds and history while keeping each vendor’s interface available."
+      }
+    },
+    {
+      "name": "tailnet-panel",
+      "slug": "tailnet-panel",
+      "upstream": null,
+      "description": {
+        "zh": "从本机的 tailscaled 读取设备和连接路径，在浏览器里对比直连、中继与各区域延迟。",
+        "en": "Read device state from local tailscaled. Compare peer paths, relay regions and latency from a browser."
+      }
+    },
+    {
+      "name": "FixStoreApps",
+      "slug": "store-app-guard",
+      "upstream": null,
+      "description": {
+        "zh": "在 Windows 托盘里关注商店应用的启动失败。先尝试影响较小的修复，需要动到应用数据时再询问。",
+        "en": "Watch for failed Store app launches from the Windows tray. Try lighter repairs first and ask before touching app data."
+      }
+    },
+    {
+      "name": "UTools-Beautifier",
+      "slug": "ufi-tools",
+      "upstream": null,
+      "description": {
+        "zh": "为中兴 F50 的 UFI-TOOLS 控制台换上更清晰的布局。按需添加插件管理、电话短信和运营商信息面板。",
+        "en": "Refresh the ZTE F50 console with an updated interface, plugin organization, calls and messages, and carrier information."
+      }
+    },
+    {
+      "name": "xterminal",
+      "slug": "xterminal",
+      "upstream": null,
+      "description": {
+        "zh": "一个 Go 源文件，内含网页和 JSON 接口。打开浏览器就能查看主机负载、存储和网络状态。",
+        "en": "One Go source file includes a web UI and JSON API for load, storage and network statistics."
+      }
+    },
+    {
+      "name": "DockerStatusWeb",
+      "slug": "docker-status",
+      "upstream": null,
+      "description": {
+        "zh": "把整机资源和每个 Docker 容器的用量放在同一页，找出 CPU、内存或网络开销来自哪里。",
+        "en": "Compare host resources with individual Docker containers to see where CPU, memory and network traffic go."
+      }
+    },
+    {
+      "name": "Navigation_Index",
+      "slug": "navigation-index",
+      "upstream": null,
+      "description": {
+        "zh": "用中英文查找站点与项目，浏览作品示例和公开目录。",
+        "en": "Search sites and projects in English or Chinese and explore working examples in the public gallery."
+      }
+    },
+    {
+      "name": "Countdown",
+      "slug": "countdown",
+      "upstream": null,
+      "description": {
+        "zh": "在浏览器里看新年倒计时和本年度进度。无需服务端，也不用手工改下一年的日期。",
+        "en": "Watch the time to New Year and the progress of this year. No backend or manual date changes."
+      }
+    },
+    {
+      "name": "CronExpression",
+      "slug": "cron-expression",
+      "upstream": null,
+      "description": {
+        "zh": "预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。",
+        "en": "Preview five- or six-field cron schedules and compare shared, added and removed times."
+      }
+    },
+    {
+      "name": "Steam_Inventory_List",
+      "slug": "steam-library",
+      "upstream": null,
+      "description": {
+        "zh": "按游玩时长整理公开 Steam 游戏库。也可以读取保存的页面，把游戏和成就信息带进 CSV。",
+        "en": "Sort a public Steam library by playtime or turn a saved library page into a CSV with game and achievement data."
+      }
+    },
+    {
+      "name": "EnhancedTextSelectionMenu",
+      "slug": "selection-menu",
+      "upstream": null,
+      "description": {
+        "zh": "选中文字后，就地搜索、复制、翻译或打开链接。少在阅读页、剪贴板和新标签之间来回切换。",
+        "en": "Search, copy, translate or open links directly from selected text. Stay close to what you’re reading."
+      }
+    },
+    {
+      "name": "LinuxClean",
+      "slug": "linux-clean",
+      "upstream": null,
+      "description": {
+        "zh": "从系统状态报告开始，预览候选文件、核对影响范围，再确认要执行的清理。",
+        "en": "Start with a system report, inspect eligible files and review the scope before confirming a cleanup."
+      }
+    },
+    {
+      "name": "initsystem",
+      "slug": "init-system",
+      "upstream": null,
+      "description": {
+        "zh": "检测可用包管理器和镜像，安装 Zsh、Oh My Zsh 与常用插件，同时记录哪些内容由脚本管理。",
+        "en": "Detect the available package manager and mirror, install Zsh with Oh My Zsh and plugins, and track the changes."
+      }
+    },
+    {
+      "name": "UploadToGithub",
+      "slug": "upload-to-github",
+      "upstream": null,
+      "description": {
+        "zh": "在一个交互式命令行流程里，检查仓库、预览变更，再依次暂存、提交和推送。",
+        "en": "Check your repository, inspect changes, then stage, commit and push in one interactive command-line flow."
+      }
+    },
+    {
+      "name": "CodeSnippet",
+      "slug": "code-snippet",
+      "upstream": null,
+      "description": {
+        "zh": "选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。",
+        "en": "Reuse Python and Bash startup examples or test a Flask app factory."
+      },
+      "guide": {
+        "tag": "v2.1.0",
+        "revision": "732a8c334a3d4c7e3613464b03205fa9ab34ef21"
+      }
+    },
+    {
+      "name": "RandomCharacterGeneration",
+      "slug": "random-characters",
+      "upstream": null,
+      "description": {
+        "zh": "通过命令行、桌面窗口或 Python 函数生成随机字符串。三种入口使用相同的生成逻辑。",
+        "en": "Generate random strings from a terminal, desktop window or Python function, all backed by the same generator."
+      }
+    },
+    {
+      "name": "openclaw-sync",
+      "slug": "openclaw-sync",
+      "upstream": null,
+      "description": {
+        "zh": "预览 OpenClaw 配置目录的变化，再用 Git 在设备间同步。随时知道本地与远端相差几次提交。",
+        "en": "Preview OpenClaw configuration changes and sync them with Git. Check how far the local and remote histories differ."
+      }
+    },
+    {
+      "name": "proxy-filter-rules",
+      "slug": "routing-lists",
+      "upstream": null,
+      "description": {
+        "zh": "把常用网络服务的规则分门别类，按客户端格式和用途查阅对应的列表。",
+        "en": "Browse service-specific network lists by category and client format."
+      }
+    },
+    {
+      "name": "qinglong-scripts",
+      "slug": "qinglong-scripts",
+      "upstream": null,
+      "description": {
+        "zh": "一组面向青龙面板的独立脚本，分别给出运行环境和任务调度说明。",
+        "en": "A collection of independent scripts for QingLong Panel with per-task setup and schedule notes."
+      }
+    },
+    {
+      "name": "md-link-check",
+      "slug": "md-link-check",
+      "upstream": null,
+      "description": {
+        "zh": "查找引用、预演文档迁移，或用只读 MCP 核对 Markdown 链接。",
+        "en": "Find backlinks, preview moves or check Markdown links with a read-only MCP server."
+      },
+      "guide": {
+        "tag": "v0.3.0",
+        "revision": "e481a4dd2bcd2df8f430e663e6253c022e128435"
+      }
+    },
+    {
+      "name": "DashPlay",
+      "slug": "dashplay",
+      "upstream": "yizhixiaoheigou/DashPlay",
+      "description": {
+        "zh": "DashPlay 探索通过车载浏览器使用 CarPlay，提供面向玩客云与斐讯 N1 的方案。",
+        "en": "DashPlay brings CarPlay to an in-car browser, with options for OneCloud and Phicomm N1."
+      }
+    },
+    {
+      "name": "LiteMonitor",
+      "slug": "lite-monitor",
+      "upstream": "Diorser/LiteMonitor",
+      "description": {
+        "zh": "在 Windows 桌面或任务栏常驻显示 CPU、GPU、内存和网络指标，可自定义显示内容。",
+        "en": "Keep CPU, GPU, memory and network readings visible on the Windows desktop or taskbar. Choose the metrics you want."
+      }
+    },
+    {
+      "name": "hermes-agent",
+      "slug": "hermes-agent",
+      "upstream": "NousResearch/hermes-agent",
+      "description": {
+        "zh": "Nous Research 的开源智能助手，围绕会话、记忆和能反复使用的技能组织日常工作。",
+        "en": "An open-source agent by Nous Research that organizes work around conversations, memory and reusable skills."
+      }
+    },
+    {
+      "name": "riscv-board-wandering",
+      "slug": "riscv-boards",
+      "upstream": "rv2036/riscv-board-wandering",
+      "description": {
+        "zh": "甲辰计划的一部分。用开发板漂流的方式，让更多人有机会接触真实的 RISC-V 硬件。",
+        "en": "Part of the Jiachen Project. Shared development boards give more people a chance to try real RISC-V hardware."
+      }
+    },
+    {
+      "name": "mountmate",
+      "slug": "mountmate",
+      "upstream": "homielab/mountmate",
+      "description": {
+        "zh": "一款轻量的 macOS 菜单栏工具，让外置磁盘的日常管理更顺手。",
+        "en": "A small macOS menu bar utility that keeps external drives within easy reach."
+      }
+    }
+  ]
+}

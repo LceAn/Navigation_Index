@@ -59,13 +59,13 @@
         const norm = text => text.normalize("NFKC").toLowerCase().replace(/[\s_.-]/g, "");
         const keywords = items.map(card => norm([card.dataset.repo,card.dataset.search,card.textContent].join(" ")));
         let category = active.dataset.filter;
-        input.value = params.get("q") || "";
+        input.value = (params.get("q") || "").slice(0,input.maxLength);
         function refresh(save = false) {
-            const query = norm(input.value);
+            const terms = input.value.normalize("NFKC").split(/\s+/).map(norm).filter(Boolean);
             let total = 0;
             let communityCount = 0;
             items.forEach((card,i) => {
-                card.hidden = !((category === "all" || category === card.dataset.kind) && keywords[i].includes(query));
+                card.hidden = !((category === "all" || category === card.dataset.kind) && terms.every(word => keywords[i].includes(word)));
                 if (!card.hidden) {
                     total++;
                     if (card.dataset.kind === "community") communityCount++;
@@ -78,7 +78,7 @@
             input.placeholder = say("搜索产品或功能", "Find a product or feature");
             if (!save || local) return;
             const url = new URL(location.href);
-            if (query) url.searchParams.set("q",input.value);
+            if (terms.length) url.searchParams.set("q",input.value);
             else url.searchParams.delete("q");
             if (category !== "all") url.searchParams.set("category", category);
             else url.searchParams.delete("category");
@@ -101,7 +101,8 @@
             category = button.dataset.filter;
             refresh(true);
         });
-        input.addEventListener("input",()=>refresh(true));
+        input.addEventListener("input",event => { if (!event.isComposing) refresh(true); });
+        input.addEventListener("compositionend",()=>refresh(true));
         select(".empty button").addEventListener("click",()=>{
             category = "all";
             input.value = "";

@@ -1,0 +1,8 @@
+# Navigation and the public product gallery
+
+- Keep the main site editable through `src/cfg/config.js`. The root page and the gallery under `projects/` have separate deployments. Preserve existing bookmarks, theme choices, language switching, keyboard operation and reduced motion.
+- Read [the gallery workflow](scripts/README.gallery.md). Update `scripts/products/catalogue.mjs` for product content and `scripts/products/render.mjs` for markup. Build with Node 22.18+ from the repository root. Leave generated files to the builder.
+- Use the anonymous activity snapshot as the public allowlist. Keep the owner desk, browser state, personal data, credentials and private project names out of sample content and the public JSON feed. Preserve upstream attribution for community forks.
+- When a guide is tied to one release, verify the GitHub tag and full commit before setting `guide`. Copy the reviewed descriptions into the public profile and check both indexes against the same revision. The release is a reference for the example and can precede the latest tag.
+- Run `node scripts/build-products.mjs`, `node scripts/build-products.mjs --check` and `node --test tests/*.test.mjs`. Create a fresh offline preview and check a mixed-language search, a narrow display, theme and language changes and the three interactive steps. An unavailable network should not prevent reading examples.
+- Keep version changes in both READMEs, the site configuration, changelog, timeline and tests together. A source release and a site deployment are separate operations. Never upload an offline preview as a production deployment.

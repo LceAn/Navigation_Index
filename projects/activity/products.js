@@ -188,8 +188,8 @@ export const catalogue = {
         "slug": "code-snippet",
         "name": "CodeSnippet",
         "kind": [
-            "代码片段",
-            "Code samples"
+            "可运行示例",
+            "Runnable examples"
         ]
     },
     "RandomCharacterGeneration": {

@@ -67,8 +67,8 @@ test("all local homepage source references resolve", async () => {
 test("timeline records the landscape reveal and keeps previous milestones", async () => {
     const timeline = await read("src/b_html/timeline.html");
     const dates = [...timeline.matchAll(/datetime="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(dates.slice(0, 12), ["2026-12-14", "2026-12-07", "2026-11-30", "2026-11-29", "2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
-    assert.equal(dates.length, 38);
+    assert.deepEqual(dates.slice(0, 13), ["2027-01-01", "2026-12-14", "2026-12-07", "2026-11-30", "2026-11-29", "2026-11-29", "2026-11-26", "2026-11-09", "2026-10-25", "2026-10-24", "2026-10-21", "2026-10-20", "2026-08-30"]);
+    assert.equal(dates.length, 39);
 });
 
 test("hero leads to the directory without duplicating the three bookmarked sites", async () => {
@@ -113,7 +113,7 @@ test("theme icons are inline SVG and never require an external icon font", async
 });
 
 test("displayed version and documentation agree with the current release", async () => {
-    assert.equal(config.site.version, "1.8.1");
+    assert.equal(config.site.version, "1.9.0");
     for (const file of ["README.md", "README.zh-CN.md"]) {
         assert.ok((await read(file)).includes(`releases/tag/v${config.site.version}`));
     }

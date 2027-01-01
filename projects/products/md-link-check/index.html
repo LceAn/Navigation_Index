@@ -4,19 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="md-link-check · Markdown link checker · LceAn">md-link-check · 文档链接检查 · LceAn</title>
-    <meta name="description" content="扫描 Markdown 里的 HTTP 和 HTTPS 链接，用一个只依赖 Python 标准库的小工具检查链接是否仍然可用。">
+    <meta name="description" content="查找引用、预演文档迁移，或用只读 MCP 核对 Markdown 链接。">
     <meta name="theme-color" data-light="#f9fbff" data-dark="#0e1119" content="#f9fbff">
     <meta property="og:type" content="website">
     <meta property="og:title" content="md-link-check · 文档链接检查 · LceAn">
-    <meta property="og:description" content="扫描 Markdown 里的 HTTP 和 HTTPS 链接，用一个只依赖 Python 标准库的小工具检查链接是否仍然可用。">
+    <meta property="og:description" content="查找引用、预演文档迁移，或用只读 MCP 核对 Markdown 链接。">
     <meta property="og:url" content="https://projects.lcean.com/products/md-link-check/">
 
     <link rel="canonical" href="https://projects.lcean.com/products/md-link-check/">
     <link rel="icon" type="image/svg+xml" href="../../mark.svg">
-    <script src="../../theme.js?v=20261231"></script>
-    <link rel="stylesheet" href="../../studio.css?v=20261231">
-    <script defer src="../../language.js?v=20261231"></script>
-    <script defer src="../../showroom.js?v=20261231"></script>
+    <script src="../../theme.js?v=20270101"></script>
+    <link rel="stylesheet" href="../../studio.css?v=20270101">
+    <script defer src="../../language.js?v=20270101"></script>
+    <script defer src="../../showroom.js?v=20270101"></script>
 </head>
 <body class="detail cyan">
     <a class="skip" href="#tour" data-en="Skip to overview">跳到功能介绍</a>
@@ -47,28 +47,28 @@
             <div class="pitch">
         <div class="platform"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M9 15l6-6"/></svg><span>Python · CI</span><i></i><span data-en="Markdown link checker">文档链接检查</span></div>
         <h1 class="long">md-link-check</h1>
-        <p class="promise" data-en="Catch dead links before publishing.">让坏链接停在发布前。</p>
-        <p class="summary" data-en="Check HTTP and HTTPS links in Markdown with a small tool that uses only the Python standard library.">扫描 Markdown 里的 HTTP 和 HTTPS 链接，用一个只依赖 Python 标准库的小工具检查链接是否仍然可用。</p>
-        <div class="ctas"><a class="pill" href="https://github.com/LceAn/md-link-check#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/md-link-check" data-en="Source code">GitHub 源码</a></div>
+        <p class="promise" data-en="What breaks if a page moves?">移动一页，会影响哪里？</p>
+        <p class="summary" data-en="Find backlinks, preview moves or check Markdown links with a read-only MCP server.">查找引用、预演文档迁移，或用只读 MCP 核对 Markdown 链接。</p>
+        <div class="ctas"><a class="pill" href="https://github.com/LceAn/md-link-check/tree/v0.3.0#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/md-link-check" data-en="Source code">GitHub 源码</a></div>
     </div>
             <div class="object-stage"><span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M9 15l6-6"/></svg></span></div>
         </section>
         <section id="tour" tabindex="-1" aria-labelledby="tour-title" class="tour">
-        <h2 id="tour-title" data-en="A documentation check">一次文档检查</h2>
+        <h2 id="tour-title" data-en="Move a document">迁移一篇文档</h2>
         <div class="tour-body">
             <div class="choices" role="group" aria-labelledby="tour-title">
-                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="Scan">扫描</strong><span data-en="Collect web links from Markdown files.">收集文档中的网页链接。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Check">检查</strong><span data-en="Flag URLs that return an error.">辨认返回错误的链接。</span></button>
-<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Recheck">复查</strong><span data-en="Run again after editing a URL to make sure it works.">修改失效地址后重新运行，确认链接恢复。</span></button>
+                <button type="button" aria-pressed="true" aria-controls="frame-0" disabled><strong data-en="References">引用</strong><span data-en="Locate incoming links by file and line.">查看哪些文档引用了旧路径，按原文件和行号定位。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-1" disabled><strong data-en="Preview">预演</strong><span data-en="Check outgoing paths as well as links to the moved page.">移动到另一个目录后，页内指向其他文件的路径也可能要改。</span></button>
+<button type="button" aria-pressed="false" aria-controls="frame-2" disabled><strong data-en="Recheck">复查</strong><span data-en="Keep queries and anchors, then rescan the edited directory.">按建议替换路径，保留参数和锚点，再检查变更后的目录。</span></button>
             </div>
             <div class="preview-stage">
                 <div class="screen glass" data-demo="list">
                     <div class="bar"><span class="app-icon enamel cyan"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M9 15l6-6"/></svg></span><strong>md-link-check</strong><small data-en="Sample data">示例数据</small></div>
 
                     <div aria-live="polite">
-                    <div class="frame" id="frame-0"><h3 data-en="Scan">扫描</h3><dl><div><dt><span>README.md</span></dt><dd>6</dd></div><div><dt><span>guide.md</span></dt><dd>4</dd></div><div><dt><span>faq.md</span></dt><dd>2</dd></div></dl></div>
-<div class="frame" id="frame-1" hidden><h3 data-en="Check">检查</h3><dl><div><dt><span data-en="Home">首页</span></dt><dd>200</dd></div><div><dt><span data-en="Example">示例</span></dt><dd>404</dd></div><div><dt><span data-en="Guide">指南</span></dt><dd>200</dd></div></dl></div>
-<div class="frame" id="frame-2" hidden><h3 data-en="Recheck">复查</h3><dl><div><dt><span data-en="Checked">检查</span></dt><dd>12</dd></div><div><dt><span data-en="Passed">通过</span></dt><dd>12</dd></div><div><dt><span data-en="Errors">错误</span></dt><dd>0</dd></div></dl></div>
+                    <div class="frame" id="frame-0"><h3 data-en="References">引用</h3><dl><div><dt><span data-en="Page">页面</span></dt><dd>intro.md</dd></div><div><dt><span data-en="Links">引用</span></dt><dd>5</dd></div><div><dt><span data-en="Network">联网</span></dt><dd data-en="Off">关闭</dd></div></dl></div>
+<div class="frame" id="frame-1" hidden><h3 data-en="Preview">预演</h3><dl><div><dt><span data-en="Folder">目标</span></dt><dd>guide/</dd></div><div><dt><span data-en="Changes">需修改</span></dt><dd>6</dd></div><div><dt><span data-en="Writes">已写入</span></dt><dd>0</dd></div></dl></div>
+<div class="frame" id="frame-2" hidden><h3 data-en="Recheck">复查</h3><dl><div><dt><span data-en="Check">检查</span></dt><dd>--offline</dd></div><div><dt><span data-en="New issues">新增问题</span></dt><dd>0</dd></div><div><dt><span data-en="Report">报告</span></dt><dd>JSON</dd></div></dl></div>
                     </div>
                 </div>
             </div>
@@ -76,13 +76,13 @@
     </section>
         <section class="starter">
             <div><h2 data-en="Getting started">开始使用</h2>
-                <p data-en="Check documentation locally or add a check to a pre-commit hook or CI job.">可以在本地检查文档，也可以接入自己的提交检查或 CI 流程。</p>
+                <p data-en="In the project root, run md-link-check --offline . --backlinks README.md to see which pages link to it.">在项目根目录运行 md-link-check --offline . --backlinks README.md，先看哪些页面引用了它。</p>
 
             </div>
-            <div class="ctas"><a class="pill" href="https://github.com/LceAn/md-link-check#readme" data-en="Read the guide">使用指南</a></div>
+            <div class="ctas"><a class="pill" href="https://github.com/LceAn/md-link-check/tree/v0.3.0#readme" data-en="Read the guide">使用指南</a><a href="https://github.com/LceAn/md-link-check/releases/tag/v0.3.0" data-en="Release v0.3.0">版本记录 v0.3.0</a></div>
         </section>
         <section class="more"><h2 data-en="Related projects">相关项目</h2>
-            <div class="product-grid"><article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 在桌面界面选择秒、分、时、日、月和星期，组合适用于六字段调度器的 Cron 表达式。|Set seconds, minutes, hours, day, month and weekday to build a six-field cron expression in a desktop UI.">
+            <div class="product-grid"><article class="project indigo" id="cron-expression" data-kind="developer" data-repo="CronExpression" data-search="定时表达式|Cron builder 预览五或六字段 Cron，比较两条计划的新增、移除和重叠时刻。|Preview five- or six-field cron schedules and compare shared, added and removed times.">
         <a class="product-link" href="../../products/cron-expression/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3Zm0 5h18M8 3v4m8-4v4M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg></span>
             <div>
@@ -102,12 +102,12 @@
             </div>
         </a>
     </article>
-<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="代码片段|Code samples 取用 Flask 应用工厂或启动横幅的小例子。在新项目里跑通后，再按自己的需要修改。|Try a minimal Flask application factory or a startup banner, then adapt it to your own project.">
+<article class="project indigo" id="code-snippet" data-kind="developer" data-repo="CodeSnippet" data-search="可运行示例|Runnable examples 选用独立的 Python、Bash 启动示例，或验证 Flask 应用工厂。|Reuse Python and Bash startup examples or test a Flask app factory.">
         <a class="product-link" href="../../products/code-snippet/" data-local-page>
             <span class="app-icon enamel indigo"><svg class="glyph " aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span>
             <div>
                 <h3>CodeSnippet</h3>
-                <p data-en="Code samples">代码片段</p>
+                <p data-en="Runnable examples">可运行示例</p>
                 <small>Python · Bash</small>
             </div>
         </a>

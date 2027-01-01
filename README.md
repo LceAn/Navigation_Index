@@ -1,6 +1,6 @@
 # Navigation Index
 
-[![Version](https://img.shields.io/badge/Version-1.8.1-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.8.1)
+[![Version](https://img.shields.io/badge/Version-1.9.0-blue)](https://github.com/LceAn/Navigation_Index/releases/tag/v1.9.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-www.lcean.com-5e6ad2)](https://www.lcean.com)
 
@@ -9,6 +9,12 @@ English · [简体中文](README.zh-CN.md)
 **Personal website navigation landing page.** A quiet digital garden set in warm paper tones, with a full-height brush-edged landscape and a daily poem. One configuration file drives the site cards, categories and feature toggles, so the page can be forked and personalised without touching the layout code. It is plain static HTML, CSS and JavaScript with no build step, and switches between Chinese and English in place.
 
 Live demo: [https://www.lcean.com](https://www.lcean.com). The [Project Gallery](https://projects.lcean.com/?lang=en) is a separate static site deployed from `projects/` on Cloudflare Pages. See the [product studio guide](scripts/README.gallery.md) for bilingual product pages, the offline preview and the maintenance desk.
+
+## Find a project by task
+
+Search the gallery for `MCP backlinks`, `Flask --json` or `Cron shared`. Versioned guides link to the release used in each example. For an offline preview run `node scripts/build-products.mjs --preview ../gallery-review` and open that new folder's `index.html`.
+
+The [public JSON catalog](projects/catalog.json) is built with the product pages. Use it to check repository names, bilingual descriptions, fork attribution and selected releases. See [AGENTS.md](AGENTS.md) for maintenance steps.
 
 ## Preview
 

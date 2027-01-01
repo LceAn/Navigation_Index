@@ -35,6 +35,12 @@ not permission to publish. Tracking and review-plan records remain local to
 the owner’s browser.
 
 
+## Public JSON index
+
+`projects/catalog.json` is generated with the product pages. The schema has version 1, owner `LceAn` and one item per reviewed public repository. Each item supplies `name`, a stable `slug`, `upstream` (or null) and a bilingual `description`. Resolve the product at `products/<slug>/`. A selected example may include an optional `guide` with a verified release `tag` and full commit `revision`. Use the tag for the example, even if another release is newer. Do not infer a release from the snapshot date.
+
+The generator outputs only selected fields and rejects duplicates, unexpected visibility and mismatched forks. The public activity snapshot is required. The owner's desk is never a publication source. For a versioned example, the two languages, release and revision match the corresponding public profile record. From a sibling LceAn profile checkout, run `python tools/catalog.py --check --gallery ../Navigation_Index/projects/catalog.json` to verify the two directories offline.
+
 ## Maintenance desk
 
 The private desk at `/maintenance/` requires the owner's Cloudflare Access
